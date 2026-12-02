@@ -22,7 +22,7 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - Never show a destination name before a trip is sealed. Sample envelopes give clues only. The reveal happens only after "Seal this trip". City Pick (traveler chooses the city) is the one exception.
 - No fake reviews, press logos, or traveler counts. Keep the footer line saying it is a class prototype with no real bookings.
 - No em dashes in copy. Plain, short sentences.
-- Colors come from CSS tokens in `:root`. The team chose `midnight` (Dec 1, 2026). It is set with `data-scheme="midnight"` on `<html>`, and the Colors picker is gone. The other four schemes (`chart`, `sunset`, `evergreen`, `electric`) are still defined as tokens, so switching is a one-word change to that attribute.
+- Colors come from CSS tokens in `:root`. `midnight` is the default, set with `data-scheme="midnight"` on `<html>`. The team is still comparing three: `chart` (light), `midnight` (dark), and `evergreen`. A temporary "Colors" picker in the corner switches between them and remembers the choice per browser. A link ending in `#chart`, `#midnight`, or `#evergreen` opens that scheme. Once one is chosen, set it on `<html>` and remove the picker. `sunset` and `electric` are still defined as tokens but are not offered.
 - Avoid generic class names that can collide (a `.route` clash once broke the ticket, and `.band` and `.hint` clashes once hid the labels on the sample envelopes).
 - The envelope letter (`#l-name` and friends) is only filled once a trip is sealed. Keep it that way so the name is never in the page early.
 - Changing the ring, or any price cell, after sealing unseals the trip (`unseal()`). A sealed trip never changes destination silently.

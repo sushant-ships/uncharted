@@ -17,7 +17,7 @@
 <style>
 /* Layout idea: a nautical chart centered on Washington, DC. The three distance rings are the product,
    so the map is the hero and everything else stays quiet around it.
-   The team chose the midnight scheme (data-scheme on <html>). The other schemes stay here as tokens only. */
+   Midnight is the default (data-scheme on <html>). The Colors picker offers three to compare: chart, midnight, evergreen. */
 :root {
   color-scheme: light;
   --water: #DCE8EA;
@@ -409,6 +409,10 @@ footer b { color: var(--on-deep); }
 .allow span { font-size: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 12px; }
 .allow span b { font-weight: 800; }
 
+/* Scheme picker (temporary, three options) */
+.schemes { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--ink); border-radius: 999px; padding: 7px 10px 7px 14px; box-shadow: 4px 4px 0 var(--ink); font-size: 14px; font-weight: 600; }
+.schemes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--paper); outline: 1.5px solid var(--line); padding: 0; }
+.schemes button[aria-pressed="true"] { outline: 2.5px solid var(--ink); }
 .pay4 { margin-top: 6px; font-size: 14.5px; color: var(--deep-mute); }
 .pay4 b { color: var(--on-deep); }
 /* Waitlist */
@@ -444,6 +448,9 @@ footer b { color: var(--on-deep); }
 .after { scroll-margin-top: 84px; }
 .wl-err { flex-basis: 100%; margin: 0 !important; font-size: 15.5px !important; font-weight: 700; color: var(--on-accent) !important; }
 @media (max-width: 900px) { .running { display: block; } }
+/* On phones the picker would cover the Back and Next buttons, so it sits above the footer instead. */
+@media (max-width: 600px) { .schemes { position: static; width: max-content; margin: 18px auto; } }
+@media (min-width: 601px) { footer { padding-bottom: 84px !important; } }
 @media (prefers-reduced-motion: reduce) { .home .ping, .env.ready .seal, .clues p, .stub .where .clue { animation: none !important; } .home .ping { display: none; } }
 
 @media (max-width: 900px) {
@@ -731,6 +738,13 @@ footer b { color: var(--on-deep); }
   </div>
 </div>
 </main>
+
+<div class="schemes" role="group" aria-label="Color scheme">
+  <span>Colors</span>
+  <button type="button" data-scheme="chart" aria-label="Light: chart, teal and magenta" title="Light" style="background:linear-gradient(135deg,#DCE8EA 50%,#D1246E 50%)"></button>
+  <button type="button" data-scheme="midnight" aria-label="Dark: midnight, navy and coral" title="Dark" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
+  <button type="button" data-scheme="evergreen" aria-label="Evergreen: sage and burnt orange" title="Evergreen" style="background:linear-gradient(135deg,#DFE9DB 50%,#D4501B 50%)"></button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -1212,6 +1226,17 @@ $('#wl').addEventListener('submit', e => { e.preventDefault(); const v = $('#wl-
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $('#wl-err').hidden = false; $('#wl-email').setAttribute('aria-invalid', 'true'); $('#wl-email').focus(); return; }
   $('#wl').outerHTML = '<div class="wl-done">You are on the list. This is a prototype, so nothing was sent.</div>'; });
 renderStubs();
+const SCHEMES = ['chart', 'midnight', 'evergreen'];
+function setScheme(k, keep) {
+  document.documentElement.dataset.scheme = k;
+  $$('.schemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === k)));
+  const tc = $('meta[name="theme-color"]'); if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue('--water').trim() || tc.content;
+  if (keep) try { localStorage.setItem('uncharted-scheme-3', k); } catch (e) {}
+}
+$$('.schemes button').forEach(b => b.addEventListener('click', () => setScheme(b.dataset.scheme, true)));
+let saved = 'midnight'; try { saved = localStorage.getItem('uncharted-scheme-3') || saved; } catch (e) {}
+const hs = (location.hash || '').replace('#', ''); if (SCHEMES.includes(hs)) saved = hs;
+setScheme(SCHEMES.includes(saved) ? saved : 'midnight');
 $('#go-citypick').onclick = () => { unseal(); S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
 renderAll();
 
