@@ -350,6 +350,8 @@ footer b { color: var(--on-deep); }
 .stub .where { margin-top: 10px; min-height: 62px; }
 .stub .where .bar { height: 26px; width: 150px; background: var(--ink); display: block; border-radius: 3px; }
 .stub .where .hint { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.stub .where .clue { display: block; margin-top: 8px; font-family: var(--chart); font-style: italic; font-size: 16.5px; line-height: 1.3; color: var(--ink); }
+.stub .where { min-height: 92px; }
 .stub .where b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 .stub .where small { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink-2); }
 .stub .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
@@ -623,7 +625,7 @@ footer b { color: var(--on-deep); }
   <div class="wrap">
     <div class="sec-head">
       <h2>Six envelopes from our drawer.</h2>
-      <p>Sample trips we planned for this prototype. Tap one to unseal it, then build your own.</p>
+      <p>Sample trips, still sealed. Tap one for a clue. The destination stays hidden until departure day.</p>
     </div>
     <div class="stubs" id="stubs"></div>
   </div>
@@ -666,6 +668,7 @@ footer b { color: var(--on-deep); }
         </div>
         <div class="acts">
           <button type="button" class="btn" id="open-env">Open the envelope</button>
+          <a class="btn ghost onDeep" id="locked" href="#build">Seal a trip to unlock this</a>
           <button type="button" class="btn ghost onDeep" id="reseal" hidden>Seal it again</button>
         </div>
       </div>
@@ -749,7 +752,7 @@ function breakdown(ring, tier) {
 const VIBES = ['Food', 'Outdoors', 'Art', 'History', 'Live music', 'Nightlife', 'Quiet', 'Thrills'];
 const LIMITS = ['No flights', 'No heights', 'Vegetarian', 'Halal', 'Step-free access'];
 const MONTHS = ['March', 'April', 'May', 'June', 'July', 'August'];
-const BLOCK_SUGGEST = ['New York', 'Pittsburgh', 'Ocean City', 'Asheville', 'New Orleans'];
+const BLOCK_SUGGEST = ['New York', 'Las Vegas', 'Orlando', 'Chicago', 'Miami'];
 
 const DEST = [
   { id: 'pit', clue: 'This city has more bridges than you can count in a weekend.', code: 'PIT', name: 'Pittsburgh', state: 'Pennsylvania', dot: 'Pittsburgh', ring: 'near', mi: 189, dir: 'northwest', flight: false,
@@ -1017,10 +1020,10 @@ function renderReveal() {
   const d = pickDest(), rank = TIERS[S.tier].rank;
   $('#reveal-sub').textContent = S.sealed
     ? `Trip ${S.code}. You have had the hint card for a week. Now the envelope unlocks.`
-    : 'This is what a traveler sees on the morning they leave. It follows whatever trip is on the ticket above.';
+    : 'This is what a traveler sees on the morning they leave. The envelope stays locked until a trip is sealed, because nobody finds out early.';
   const note = (when, h, p, cls) => `<div class="note${cls || ''}"><div class="top"><b>Uncharted</b><span>${when}</span></div><h4>${h}</h4><p>${p}</p></div>`;
   $('#hints').innerHTML =
-    note('now', S.opened ? 'Envelope opened' : 'Your envelope is ready', S.opened ? 'Have a great trip. The trip line is open all day and night.' : 'Open it when you are ready to find out.', ' now') +
+    note('now', S.opened ? 'Envelope opened' : S.sealed ? 'Your envelope is ready' : 'Envelope locked', S.opened ? 'Have a great trip. The trip line is open all day and night.' : S.sealed ? 'Open it when you are ready to find out.' : 'Seal a trip and it unlocks on departure day.', ' now') +
     note('yesterday', 'Be at: ' + d.meet, d.meetNote) +
     note('3 days ago', 'Clue 2 of 3', d.clue) +
     note('7 days ago', 'What to pack', d.pack) +
@@ -1030,7 +1033,7 @@ function renderReveal() {
   $('#l-st').textContent = d.state;
   $('#l-dist').textContent = `${d.mi.toLocaleString("en-US")} miles ${d.dir} of DC`;
   $('#env').classList.toggle('open', S.opened);
-  $('#open-env').hidden = S.opened; $('#reseal').hidden = !S.opened;
+  $('#open-env').hidden = S.opened || !S.sealed; $('#reseal').hidden = !S.opened; $('#locked').hidden = S.sealed;
   const it = $('#itin');
   $('#after').hidden = !S.opened;
   if (S.opened) {
@@ -1106,7 +1109,7 @@ const unsealed = {};
 function renderStubs() {
   $('#stubs').innerHTML = DEST.map(d => `<button type="button" class="stub" data-stub="${d.id}" aria-pressed="${!!unsealed[d.id]}">
     <span class="band">${RINGS[d.ring].title}</span>
-    <span class="where">${unsealed[d.id] ? `<b>${esc(d.name)}</b><small>${esc(d.state)}, ${d.mi.toLocaleString('en-US')} miles ${d.dir}</small>` : `<i class="bar"></i><span class="hint">Tap to unseal</span>`}</span>
+    <span class="where"><i class="bar"></i>${unsealed[d.id] ? `<span class="clue">${d.clue}</span>` : `<span class="hint">Tap for a clue</span>`}</span>
     <span class="tags">${d.tags.slice(0, 3).map(t => `<span>${t}</span>`).join('')}</span>
     <span class="foot"><span>${RINGS[d.ring].days} days</span><span>from <b>${money(PRICE[d.ring].silver)}</b></span></span></button>`).join('');
   $$('#stubs .stub').forEach(b => b.addEventListener('click', () => { unsealed[b.dataset.stub] = !unsealed[b.dataset.stub]; const x = $('#stubs').scrollLeft; renderStubs(); $('#stubs').scrollLeft = x; }));
