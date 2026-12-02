@@ -23,10 +23,26 @@
   --deep: #0B2731;
   --deep-2: #143844;
   --sun: #EDB24A;
+  --card: #FFFFFF;
+  --land: #E9ECE2;
+  --on-accent: #FFFFFF;
+  --on-deep: #F7F5EE;
+  --phone: #05161C;
+  --deep-line: color-mix(in srgb, var(--on-deep) 22%, var(--deep));
+  --deep-line2: color-mix(in srgb, var(--on-deep) 42%, var(--deep));
+  --deep-mute: color-mix(in srgb, var(--on-deep) 66%, var(--deep));
+  --tint: color-mix(in srgb, var(--magenta) 14%, var(--card));
+  --on-accent-mute: color-mix(in srgb, var(--on-accent) 84%, var(--magenta));
   --display: "Bricolage Grotesque", "Avenir Next", "Segoe UI", system-ui, sans-serif;
   --chart: "Newsreader", Georgia, "Times New Roman", serif;
   --wrap: 1180px;
 }
+:root[data-scheme="sunset"] { --water: #FBE9DD; --water-2: #F5D9C8; --paper: #FFF8F1; --ink: #2B1B3D; --ink-2: #6B5A78; --line: #E2C4B2; --magenta: #E8431F; --magenta-deep: #B8320F; --deep: #24122F; --deep-2: #3A2148; --sun: #F6B21B; --land: #F7EEE4; --on-deep: #FFF8F1; --phone: #150A1C; }
+:root[data-scheme="evergreen"] { --water: #DFE9DB; --water-2: #CFDDCB; --paper: #F8F6EA; --ink: #14342B; --ink-2: #4C6A5E; --line: #B5C9B4; --magenta: #D4501B; --magenta-deep: #A63C10; --deep: #0C2A21; --deep-2: #17402F; --sun: #E9B949; --land: #ECEFDF; --on-deep: #F8F6EA; --phone: #061710; }
+:root[data-scheme="electric"] { --water: #E8E6FB; --water-2: #D9D6F7; --paper: #FBFAFF; --ink: #17123F; --ink-2: #57528A; --line: #C3BEEB; --magenta: #5A3BF2; --magenta-deep: #3F24C4; --deep: #100B33; --deep-2: #1E1752; --sun: #FFB703; --land: #F1F0FC; --on-deep: #FBFAFF; --phone: #07051C; }
+:root[data-scheme="midnight"] { color-scheme: dark; --water: #0F1730; --water-2: #263362; --paper: #18213F; --card: #232E58; --ink: #F1ECDD; --ink-2: #AAB4D0; --line: #36437A; --magenta: #FF6B4A; --magenta-deep: #FF917A; --deep: #070B1C; --deep-2: #121A38; --sun: #FFC857; --land: #131B36; --on-accent: #220A04; --on-deep: #F1ECDD; --phone: #02040C; }
+[fill="#D1246E"] { fill: var(--magenta); } [stroke="#D1246E"] { stroke: var(--magenta); }
+[fill="#10303A"] { fill: var(--ink); } [stroke="#10303A"] { stroke: var(--ink); }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 html { scroll-behavior: smooth; }
@@ -55,14 +71,14 @@ a { color: inherit; }
 .nav nav { display: flex; gap: 24px; margin-left: auto; font-size: 15px; font-weight: 500; }
 .nav nav a { text-decoration: none; padding: 6px 0; border-bottom: 2px solid transparent; }
 .nav nav a:hover { border-bottom-color: var(--magenta); }
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: var(--magenta); color: #fff; font-weight: 700; padding: 13px 24px; text-decoration: none; transition: background .15s, transform .15s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; background: var(--magenta); color: var(--on-accent); font-weight: 700; padding: 13px 24px; text-decoration: none; transition: background .15s, transform .15s; }
 .btn:hover { background: var(--magenta-deep); }
 .btn:active { transform: translateY(1px); }
 .btn.small { padding: 9px 18px; font-size: 15px; }
 .btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .btn.ghost:hover { background: var(--ink); color: var(--paper); }
-.btn.onDeep.ghost { color: var(--paper); box-shadow: inset 0 0 0 1.5px rgba(247,245,238,.5); }
-.btn.onDeep.ghost:hover { background: var(--paper); color: var(--deep); }
+.btn.onDeep.ghost { color: var(--on-deep); box-shadow: inset 0 0 0 1.5px rgba(247,245,238,.5); }
+.btn.onDeep.ghost:hover { background: var(--on-deep); color: var(--deep); }
 
 /* Hero */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -77,7 +93,7 @@ a { color: inherit; }
 .mapbox { position: relative; min-width: 0; margin-right: -24px; }
 .mapbox svg { display: block; width: 100%; height: auto; }
 #map { -webkit-mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 16%), linear-gradient(to bottom, transparent, #000 10%, #000 88%, transparent); mask-composite: intersect; }
-.land { fill: #E9ECE2; }
+.land { fill: var(--land); }
 .nation { fill: var(--paper); stroke: var(--ink); stroke-width: .8; stroke-linejoin: round; }
 .borders { fill: none; stroke: var(--line); stroke-width: .7; }
 .band { fill: var(--magenta); opacity: 0; transition: opacity .25s; cursor: pointer; }
@@ -110,6 +126,7 @@ a { color: inherit; }
 
 /* Sections */
 section { padding: 88px 0; }
+section[id], main[id] { scroll-margin-top: 64px; }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 44px; }
 .sec-head h2 { font-size: clamp(34px, 4.2vw, 56px); font-weight: 800; letter-spacing: -0.04em; }
 .sec-head p { color: var(--ink-2); font-size: 18px; max-width: 34em; }
@@ -138,10 +155,10 @@ section { padding: 88px 0; }
 .promises p { color: var(--ink-2); }
 
 /* City pick band */
-.citypick { background: var(--ink); color: var(--paper); padding: 56px 0; }
+.citypick { background: var(--deep); color: var(--on-deep); padding: 56px 0; }
 .citypick .wrap { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; align-items: center; }
 .citypick h2 { font-size: clamp(30px, 3.6vw, 46px); font-weight: 800; letter-spacing: -0.035em; }
-.citypick p { margin-top: 14px; color: #B9CFD4; font-size: 18px; max-width: 32em; }
+.citypick p { margin-top: 14px; color: var(--deep-mute); font-size: 18px; max-width: 32em; }
 .citypick .side { justify-self: end; }
 
 /* Pricing */
@@ -159,8 +176,8 @@ table.ptable { width: 100%; min-width: 760px; border-collapse: collapse; font-va
 .pcell { display: block; width: 100%; text-align: left; border: 1.5px solid transparent; border-radius: 12px; background: transparent; padding: 10px 12px; margin: -10px -12px; }
 .pcell b { display: block; font-size: 30px; font-weight: 800; letter-spacing: -0.03em; }
 .pcell span { font-size: 14.5px; color: var(--ink-2); }
-.pcell:hover { border-color: var(--ink); background: #fff; }
-.pcell[aria-pressed="true"] { border-color: var(--magenta); background: #fff; box-shadow: 4px 4px 0 var(--magenta); }
+.pcell:hover { border-color: var(--ink); background: var(--card); }
+.pcell[aria-pressed="true"] { border-color: var(--magenta); background: var(--card); box-shadow: 4px 4px 0 var(--magenta); }
 .pnote { margin-top: 18px; color: var(--ink-2); font-size: 15.5px; }
 
 /* Builder */
@@ -175,50 +192,50 @@ table.ptable { width: 100%; min-width: 760px; border-collapse: collapse; font-va
 .panel .help { margin-top: 6px; color: var(--ink-2); }
 .field { margin-top: 22px; }
 .field > label, .field > .lab { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); background: #fff; border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; }
+select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; }
 .opts { display: grid; gap: 10px; }
 .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.opt { text-align: left; background: #fff; border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; min-width: 0; }
+.opt { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; min-width: 0; }
 .opt:hover { border-color: var(--ink); }
 .opt[aria-pressed="true"] { border-color: var(--magenta); box-shadow: 4px 4px 0 var(--magenta); }
 .opt b { display: block; font-size: 19px; font-weight: 700; line-height: 1.15; }
 .opt span { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink-2); line-height: 1.35; }
 .opt em { display: block; margin-top: 10px; font-style: normal; font-weight: 800; font-size: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { background: #fff; border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 15px; font-size: 15px; font-weight: 500; }
+.chip { background: var(--card); border: 1.5px solid var(--line); border-radius: 999px; padding: 8px 15px; font-size: 15px; font-weight: 500; }
 .chip:hover { border-color: var(--ink); }
 .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 .chip.block { background: var(--ink); color: var(--paper); border-color: var(--ink); text-decoration: line-through; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; }
-.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; }
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--card); }
 .stepper button { border: 0; background: transparent; width: 44px; height: 44px; font-size: 22px; font-weight: 600; border-radius: 50%; }
 .stepper output { min-width: 34px; text-align: center; font-weight: 800; font-size: 19px; font-variant-numeric: tabular-nums; }
 .addrow { display: flex; gap: 8px; }
 .addrow input { flex: 1; min-width: 0; }
-.err { margin-top: 16px; background: #FBE4EC; border-left: 4px solid var(--magenta); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 15.5px; }
+.err { margin-top: 16px; background: var(--tint); border-left: 4px solid var(--magenta); padding: 12px 14px; border-radius: 0 8px 8px 0; font-size: 15.5px; }
 .navrow { margin-top: 28px; display: flex; justify-content: space-between; gap: 12px; }
 .navrow .btn[disabled] { opacity: .35; cursor: not-allowed; }
 
 /* Ticket */
-.ticket { position: sticky; top: 88px; background: var(--ink); color: var(--paper); border-radius: 18px; overflow: hidden; }
+.ticket { position: sticky; top: 88px; background: var(--deep); color: var(--on-deep); border-radius: 18px; overflow: hidden; }
 .ticket .top { padding: 24px 26px 22px; }
 .ticket .route { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 14px; }
 .ticket .code { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
-.ticket .code small { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: #9FBAC0; margin-top: 6px; }
-.ticket .dash { height: 0; border-top: 2px dashed #5E7F88; position: relative; }
-.ticket .dash::after { content: ""; position: absolute; right: -2px; top: -6px; width: 9px; height: 9px; border-top: 2px solid #5E7F88; border-right: 2px solid #5E7F88; transform: rotate(45deg); }
+.ticket .code small { display: block; font-size: 13.5px; font-weight: 500; letter-spacing: 0; color: var(--deep-mute); margin-top: 6px; }
+.ticket .dash { height: 0; border-top: 2px dashed var(--deep-line2); position: relative; }
+.ticket .dash::after { content: ""; position: absolute; right: -2px; top: -6px; width: 9px; height: 9px; border-top: 2px solid var(--deep-line2); border-right: 2px solid var(--deep-line2); transform: rotate(45deg); }
 .ticket .redact { display: inline-block; width: 104px; height: 34px; background: var(--magenta); border-radius: 3px; vertical-align: top; }
 .ticket .to { text-align: right; }
 .ticket dl { margin: 22px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 18px; }
-.ticket dt { font-family: var(--chart); font-style: italic; font-size: 15px; color: #9FBAC0; }
+.ticket dt { font-family: var(--chart); font-style: italic; font-size: 15px; color: var(--deep-mute); }
 .ticket dd { margin: 2px 0 0; font-weight: 600; font-size: 16.5px; line-height: 1.3; }
-.tear { position: relative; height: 0; border-top: 2px dashed #5E7F88; margin: 0 14px; }
+.tear { position: relative; height: 0; border-top: 2px dashed var(--deep-line2); margin: 0 14px; }
 .tear::before, .tear::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--water); }
 .tear::before { left: -27px; } .tear::after { right: -27px; }
 .ticket .bottom { padding: 20px 26px 26px; }
 .ticket .total { display: flex; justify-content: space-between; align-items: baseline; }
-.ticket .total span { color: #9FBAC0; font-size: 15px; }
+.ticket .total span { color: var(--deep-mute); font-size: 15px; }
 .ticket .total b { font-size: 40px; font-weight: 800; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
-.ticket .incl { margin-top: 8px; font-size: 14.5px; color: #9FBAC0; }
+.ticket .incl { margin-top: 8px; font-size: 14.5px; color: var(--deep-mute); }
 .sealed h3 { font-size: 34px; }
 .sealed ol { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 0; }
 .sealed ol li { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
@@ -227,23 +244,23 @@ select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); back
 .demo-tag { display: inline-block; font-family: var(--chart); font-style: italic; font-size: 14.5px; color: var(--ink-2); margin-top: 10px; }
 
 /* Reveal */
-.reveal { background: var(--deep); color: var(--paper); }
-.reveal .sec-head p { color: #A9C2C8; }
+.reveal { background: var(--deep); color: var(--on-deep); }
+.reveal .sec-head p { color: var(--deep-mute); }
 .reveal .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
 .hints { display: grid; gap: 0; }
-.hint { padding: 18px 0; border-top: 1px solid #2B4E59; display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
-.hint:last-child { border-bottom: 1px solid #2B4E59; }
-.hint dt { font-family: var(--chart); font-style: italic; color: #F29BBF; font-size: 17px; }
+.hint { padding: 18px 0; border-top: 1px solid var(--deep-line); display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
+.hint:last-child { border-bottom: 1px solid var(--deep-line); }
+.hint dt { font-family: var(--chart); font-style: italic; color: var(--tint); font-size: 17px; }
 .hint dd { margin: 0; font-size: 17px; }
-.hint dd small { display: block; color: #A9C2C8; font-size: 14.5px; margin-top: 3px; }
+.hint dd small { display: block; color: var(--deep-mute); font-size: 14.5px; margin-top: 3px; }
 .stage { display: grid; justify-items: center; gap: 30px; padding-top: 110px; }
 .env { position: relative; width: min(440px, 100%); aspect-ratio: 44 / 28; perspective: 1200px; }
 .env .back { position: absolute; inset: 0; background: #E4DFD0; border-radius: 10px; }
-.env .letter { position: absolute; left: 5%; right: 5%; top: 6%; height: 100%; background: #fff; color: var(--ink); border-radius: 8px; padding: 22px 22px 0; text-align: center; transition: transform .9s cubic-bezier(.2,.8,.2,1) .45s; z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
-.env .letter .pre { font-family: var(--chart); font-style: italic; font-size: 19px; color: var(--ink-2); }
+.env .letter { position: absolute; left: 5%; right: 5%; top: 6%; height: 100%; background: #FFFFFF; color: #10303A; border-radius: 8px; padding: 22px 22px 0; text-align: center; transition: transform .9s cubic-bezier(.2,.8,.2,1) .45s; z-index: 1; box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+.env .letter .pre { font-family: var(--chart); font-style: italic; font-size: 19px; color: #4A656D; }
 .env .letter .name { margin-top: 2px; font-size: clamp(30px, 5vw, 46px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
 .env .letter .st { margin-top: 6px; font-size: 16px; font-weight: 600; }
-.env .letter .dist { margin-top: 8px; font-family: var(--chart); font-style: italic; font-size: 16px; color: var(--magenta-deep); }
+.env .letter .dist { margin-top: 8px; font-family: var(--chart); font-style: italic; font-size: 16px; color: #A2134F; }
 .env .front { position: absolute; inset: 0; z-index: 2; background: var(--paper); border-radius: 10px; clip-path: polygon(0 0, 50% 52%, 100% 0, 100% 100%, 0 100%); }
 .env .front::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top right, transparent 49.7%, #D9D3C2 50%, transparent 50.3%), linear-gradient(to top left, transparent 49.7%, #D9D3C2 50%, transparent 50.3%); }
 .env .flap { position: absolute; left: 0; right: 0; top: 0; height: 56%; z-index: 3; background: #EFEBDD; clip-path: polygon(0 0, 100% 0, 50% 100%); transform-origin: top; transition: transform .7s ease, z-index 0s .35s; border-radius: 10px 10px 0 0; }
@@ -280,14 +297,136 @@ summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-s
 details[open] summary::after { content: "\2212"; }
 details p { padding: 0 40px 22px 0; color: var(--ink-2); max-width: 40em; }
 
-.closer { background: var(--magenta); color: #fff; padding: 72px 0; }
+.closer { background: var(--magenta); color: var(--on-accent); padding: 72px 0; }
+.wl input { background: #FFFFFF; color: #10303A; }
 .closer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
 .closer h2 { font-size: clamp(34px, 5vw, 64px); font-weight: 800; letter-spacing: -0.045em; }
-.closer .btn { background: var(--ink); }
+.closer .btn { background: var(--deep); color: var(--on-deep); }
 .closer .btn:hover { background: var(--deep); }
-footer { background: var(--deep); color: #A9C2C8; padding: 36px 0; font-size: 15px; }
+footer { background: var(--deep); color: var(--deep-mute); padding: 36px 0 84px; font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
-footer b { color: var(--paper); }
+footer b { color: var(--on-deep); }
+
+
+/* ===== v2 ===== */
+.sweep { transform-box: view-box; transform-origin: 500px 250px; animation: sweep 10s linear infinite; pointer-events: none; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+.dot.on { animation: blink 2.6s ease-in-out infinite; }
+.dot.on:nth-of-type(3n) { animation-delay: .7s; } .dot.on:nth-of-type(3n+1) { animation-delay: 1.5s; }
+@keyframes blink { 50% { opacity: .45; } }
+.rose line, .rose circle { stroke: var(--ink-2); stroke-width: 1; fill: none; }
+.rose path { fill: var(--magenta); }
+.rose text { font-family: var(--chart); font-style: italic; font-size: 14px; fill: var(--ink-2); }
+.link-btn { background: none; border: 0; padding: 0; font-weight: 700; text-decoration: underline; text-decoration-color: var(--magenta); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link-btn:hover { color: var(--magenta-deep); }
+.hero .from { flex-basis: 100%; }
+
+/* Compare */
+.compare { background: var(--paper); border-bottom: 1px solid var(--line); }
+.ctable { width: 100%; min-width: 680px; border-collapse: collapse; }
+.ctable th, .ctable td { text-align: left; padding: 16px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.ctable thead th { font-size: 18px; font-weight: 700; border-bottom: 2px solid var(--ink); }
+.ctable tbody th { font-weight: 600; width: 28%; }
+.ctable td { color: var(--ink-2); }
+.ctable .us { background: var(--deep); color: var(--on-deep); font-weight: 600; }
+.ctable thead .us { border-radius: 12px 12px 0 0; border-bottom-color: var(--deep); }
+.ctable tbody tr:last-child .us { border-radius: 0 0 12px 12px; border-bottom: 0; }
+.ctable tbody .us { border-bottom-color: var(--deep-line); }
+
+/* Safety net */
+.net .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; border-top: 2px solid var(--ink); }
+.net .cols div { padding: 24px 28px 0 0; }
+.net .cols div + div { padding-left: 28px; border-left: 1px solid var(--line); }
+.net svg { width: 44px; height: 44px; }
+.net h3 { margin-top: 14px; font-size: 24px; font-weight: 700; line-height: 1.1; }
+.net p { margin-top: 8px; color: var(--ink-2); }
+
+/* Sample envelopes */
+.drawer { padding-bottom: 72px; }
+.stubs { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 24px 22px; margin: 0 -24px; scrollbar-width: thin; }
+.stub { flex: 0 0 270px; scroll-snap-align: start; text-align: left; background: var(--paper); border: 1px solid var(--ink); border-radius: 14px; padding: 18px 18px 16px; position: relative; min-width: 0; transition: transform .2s, box-shadow .2s; }
+.stub:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--ink); }
+.stub .band { font-family: var(--chart); font-style: italic; color: var(--magenta-deep); font-size: 16px; }
+.stub .where { margin-top: 10px; min-height: 62px; }
+.stub .where .bar { height: 26px; width: 150px; background: var(--ink); display: block; border-radius: 3px; }
+.stub .where .hint { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.stub .where b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
+.stub .where small { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink-2); }
+.stub .tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
+.stub .tags span { font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; background: var(--card); }
+.stub .foot { margin-top: 14px; padding-top: 12px; border-top: 1px dashed var(--line); display: flex; justify-content: space-between; font-size: 14.5px; }
+.stub .foot b { font-weight: 800; }
+.stub[aria-pressed="true"] { border-color: var(--magenta); box-shadow: 5px 5px 0 var(--magenta); }
+
+/* Price breakdown */
+.split { margin-top: 18px; }
+.split summary { padding: 0; font-size: 15px; font-weight: 600; color: var(--on-deep); text-decoration: underline; text-decoration-color: var(--magenta); text-underline-offset: 4px; }
+.ticket details.split summary::after { content: none !important; }
+.ticket details { border: 0; }
+.split .rows { margin-top: 14px; display: grid; gap: 9px; }
+.split .row { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; font-size: 14.5px; }
+.split .row span:last-of-type { font-variant-numeric: tabular-nums; font-weight: 600; }
+.split .row i { grid-column: 1 / -1; height: 5px; border-radius: 3px; background: var(--deep-line); overflow: hidden; }
+.split .row i b { display: block; height: 100%; background: var(--deep-mute); border-radius: 3px; }
+.split .row.us i b { background: var(--magenta); }
+.split p { margin-top: 12px; font-size: 13.5px; color: var(--deep-mute); }
+
+/* Phone */
+.phone { width: min(340px, 100%); justify-self: center; background: var(--phone); border: 2px solid var(--deep-line); border-radius: 38px; padding: 14px 14px 22px; box-shadow: 0 30px 60px rgba(0,0,0,.35); }
+.phone .island { width: 92px; height: 24px; background: #000; border-radius: 14px; margin: 0 auto; }
+.phone .clock { text-align: center; margin-top: 22px; font-size: 64px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; color: var(--on-deep); font-variant-numeric: tabular-nums; }
+.phone .date { text-align: center; margin-top: 6px; color: var(--deep-mute); font-size: 15.5px; }
+.notes { margin-top: 22px; display: grid; gap: 8px; }
+.note { background: rgba(247,245,238,.1); border-radius: 18px; padding: 11px 14px 12px; backdrop-filter: blur(8px); }
+.note .top { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--deep-mute); }
+.note .top b { color: var(--on-deep); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.note .top b::before { content: ""; width: 14px; height: 14px; border-radius: 4px; background: var(--magenta); display: inline-block; }
+.note h4 { margin: 5px 0 0; font-size: 15px; font-weight: 700; color: var(--on-deep); line-height: 1.25; }
+.note p { font-size: 14px; color: var(--deep-mute); line-height: 1.35; margin-top: 2px; }
+.note.now { background: var(--magenta); } .note.now h4, .note.now .top b { color: var(--on-accent); }
+.note.now .top, .note.now p { color: var(--on-accent-mute); }
+.note.now .top b::before { background: var(--on-accent); }
+.stage { position: relative; }
+#confetti { position: absolute; inset: -40px 0 0 0; width: 100%; height: calc(100% + 40px); pointer-events: none; z-index: 6; }
+.env .seal b { color: #fff; font-size: 40px; font-weight: 800; line-height: 1; }
+.after { margin-top: 64px; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px; align-items: stretch; }
+.after[hidden] { display: none; }
+.after .itin { margin-top: 0; }
+.route { background: var(--water); border-radius: 18px; overflow: hidden; position: sticky; top: 84px; align-self: start; aspect-ratio: 1 / 1; }
+.route svg { display: block; width: 100%; height: 100%; position: absolute; inset: 0; }
+.route .cap { position: absolute; left: 18px; top: 16px; z-index: 2; background: var(--paper); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 5px 14px; font-size: 14.5px; font-weight: 600; }
+.route .arc { fill: none; stroke: var(--magenta); stroke-linecap: round; }
+.route .plane { fill: var(--ink); }
+.route .end { fill: var(--magenta); stroke: var(--paper); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.route .rl { font-weight: 800; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-linejoin: round; }
+.route .ringline { opacity: .45; vector-effect: non-scaling-stroke; }
+.route .nation, .route .borders { vector-effect: non-scaling-stroke; }
+.allow { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+.allow span { font-size: 14px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 3px 12px; }
+.allow span b { font-weight: 800; }
+
+/* Scheme picker */
+.schemes { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; align-items: center; gap: 8px; background: var(--paper); border: 1px solid var(--ink); border-radius: 999px; padding: 7px 10px 7px 14px; box-shadow: 4px 4px 0 var(--ink); font-size: 14px; font-weight: 600; }
+.schemes button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--paper); outline: 1.5px solid var(--line); padding: 0; }
+.schemes button[aria-pressed="true"] { outline: 2.5px solid var(--ink); }
+.pay4 { margin-top: 6px; font-size: 14.5px; color: var(--deep-mute); }
+.pay4 b { color: var(--on-deep); }
+/* Waitlist */
+.closer p { margin-top: 12px; font-size: 19px; max-width: 28em; color: var(--on-accent-mute); }
+.wl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.wl input { width: 280px; max-width: 100%; border-color: var(--on-accent); }
+.wl-done { font-size: 19px; font-weight: 700; color: var(--on-deep); background: var(--deep); padding: 14px 22px; border-radius: 14px; }
+
+@media (max-width: 900px) {
+  .net .cols { grid-template-columns: minmax(0, 1fr); }
+  .net .cols div { padding: 22px 0; }
+  .net .cols div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+  .after { grid-template-columns: minmax(0, 1fr); }
+  .route { position: relative; top: auto; aspect-ratio: 4 / 3; }
+  .stage { padding-top: 130px; }
+}
+@media (max-width: 480px) { .stubs { padding: 6px 18px 22px; margin: 0 -18px; } .phone .clock { font-size: 56px; } }
+@media (prefers-reduced-motion: reduce) { .sweep, .dot.on { animation: none; } }
 
 @media (max-width: 900px) {
   section { padding: 64px 0; }
@@ -357,6 +496,7 @@ footer b { color: var(--paper); }
       <p class="lede">Uncharted plans your whole trip out of the DC area and keeps the destination sealed until departure day. You set the distance, the budget, and the limits. We book everything else.</p>
       <div class="cta">
         <a class="btn" href="#build">Build my trip</a>
+        <button type="button" class="link-btn" id="surprise">Or surprise me in one tap</button>
         <span class="from">Trips from <b>$589 per person</b>, everything included</span>
       </div>
     </div>
@@ -386,7 +526,7 @@ footer b { color: var(--paper); }
     <ol class="steps">
       <li><span class="num">1</span><h3>Set your limits</h3><p>Distance, tier, dates, what you love, and where you refuse to go.</p></li>
       <li><span class="num">2</span><h3>We book all of it</h3><p>Travel, hotel, food allowance, and activities, for one price you see before you pay.</p></li>
-      <li><span class="num">3</span><h3>Hints arrive</h3><p>A week out you get the forecast, a packing list, and where to be at what time.</p></li>
+      <li><span class="num">3</span><h3>Clues arrive</h3><p>Three clues while you wait. A week out, the forecast, a packing list, and where to be.</p></li>
       <li><span class="num">4</span><h3>Open the envelope</h3><p>On departure day the destination unlocks with your full itinerary.</p></li>
     </ol>
   </div>
@@ -405,6 +545,43 @@ footer b { color: var(--paper); }
       <div><h3>Your limits hold</h3><p>Block cities you have already seen. Skip flights. Flag dietary needs or step-free access. We plan inside the lines you draw.</p></div>
       <div><h3>Start close to home</h3><p>Our closest ring stays within 250 miles of DC. That is a long weekend by car or train, with no airport involved.</p></div>
       <div><h3>A person on call</h3><p>Every trip comes with a 24/7 trip line. If a train is late or a plan falls through, we rebook it while you get lunch.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What you are choosing between.</h2>
+      <p>Most people plan trips themselves or piece one together on booking sites. Here is how that stacks up.</p>
+    </div>
+    <div class="ptable-wrap">
+      <table class="ctable">
+        <thead><tr><th scope="col"><span class="chartnote" style="font-weight:400;color:var(--ink-2)">For one trip</span></th><th scope="col">Plan it yourself</th><th scope="col">Booking site package</th><th scope="col" class="us">Uncharted</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Your time</th><td>About 16 hours</td><td>A few hours of comparing</td><td class="us">About 4 minutes</td></tr>
+          <tr><th scope="row">What the price covers</th><td>Whatever you remember to book</td><td>Flight and hotel</td><td class="us">Travel, hotel, food allowance, local transport, activities</td></tr>
+          <tr><th scope="row">Price known up front</th><td>No. It adds up as you go.</td><td>Partly. Food and activities come later.</td><td class="us">Yes. One number before you pay.</td></tr>
+          <tr><th scope="row">Itinerary</th><td>You build it</td><td>You build it</td><td class="us">Built around your interests and limits</td></tr>
+          <tr><th scope="row">The surprise</th><td>None</td><td>None</td><td class="us">The destination, until departure day</td></tr>
+          <tr><th scope="row">The wait</th><td>Tabs, spreadsheets, group chats</td><td>A confirmation email</td><td class="us">Three clues, then a hint card</td></tr>
+          <tr><th scope="row">If something goes wrong</th><td>You fix it</td><td>A call center</td><td class="us">A person on the 24/7 trip line</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="net">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>A surprise, with a safety net.</h2>
+      <p>The people we surveyed liked the idea and worried about two things: safety and ending up somewhere they would hate. So we built for both.</p>
+    </div>
+    <div class="cols">
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#10303A" stroke-width="1.6"/><circle cx="22" cy="17" r="6" fill="#D1246E"/><path d="M10 35c2-8 22-8 24 0" fill="none" stroke="#10303A" stroke-width="1.6" stroke-linecap="round"/></svg><h3>Someone you trust knows first</h3><p>Name a trusted contact. They get your destination, hotel, and flight details the moment we book, so one person always knows where you are.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#10303A" stroke-width="1.6"/><path d="M13 22a9 9 0 0 1 15-6.5M31 22a9 9 0 0 1-15 6.5" fill="none" stroke="#D1246E" stroke-width="2.2" stroke-linecap="round"/><path d="M28 10v6h-6M16 34v-6h6" fill="none" stroke="#D1246E" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h3>One free swap</h3><p>If the hint card makes you nervous, swap once at no cost. We rebook a different sealed trip in the same ring and tier.</p></div>
+      <div><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#10303A" stroke-width="1.6"/><rect x="11" y="18" width="22" height="8" rx="2" fill="#10303A"/><path d="M9 34L35 10" stroke="#D1246E" stroke-width="2.2" stroke-linecap="round"/></svg><h3>Your blocklist is final</h3><p>Any city you block stays blocked on every trip. Add dietary needs, a no-flights rule, or step-free access and we plan inside them.</p></div>
     </div>
   </div>
 </section>
@@ -442,6 +619,16 @@ footer b { color: var(--paper); }
   </div>
 </section>
 
+<section class="drawer">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Six envelopes from our drawer.</h2>
+      <p>Sample trips we planned for this prototype. Tap one to unseal it, then build your own.</p>
+    </div>
+    <div class="stubs" id="stubs"></div>
+  </div>
+</section>
+
 <section class="builder" id="build">
   <div class="wrap">
     <div class="sec-head">
@@ -462,8 +649,9 @@ footer b { color: var(--paper); }
       <p id="reveal-sub"></p>
     </div>
     <div class="grid">
-      <dl class="hints" id="hints"></dl>
+      <div class="phone" aria-label="Phone lock screen with trip hints"><div class="island"></div><div class="clock">6:02</div><div class="date">Departure day</div><div class="notes" id="hints"></div></div>
       <div class="stage">
+        <canvas id="confetti" aria-hidden="true"></canvas>
         <div class="env" id="env">
           <div class="back"></div>
           <div class="letter">
@@ -474,7 +662,7 @@ footer b { color: var(--paper); }
           </div>
           <div class="front"></div>
           <div class="flap"></div>
-          <div class="seal" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.5 3.2" stroke-linecap="round"/><circle cx="13" cy="13" r="6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="13" cy="13" r="2.2" fill="#fff"/></svg></div>
+          <div class="seal" id="seal" aria-hidden="true"><svg viewBox="0 0 26 26"><circle cx="13" cy="13" r="11" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="1.5 3.2" stroke-linecap="round"/><circle cx="13" cy="13" r="6" fill="none" stroke="#fff" stroke-width="1.6"/><circle cx="13" cy="13" r="2.2" fill="#fff"/></svg></div>
         </div>
         <div class="acts">
           <button type="button" class="btn" id="open-env">Open the envelope</button>
@@ -482,7 +670,10 @@ footer b { color: var(--paper); }
         </div>
       </div>
     </div>
-    <div class="itin" id="itin" hidden></div>
+    <div class="after" id="after" hidden>
+      <div class="route"><span class="cap" id="route-cap"></span><div id="route"></div></div>
+      <div class="itin" id="itin"></div>
+    </div>
   </div>
 </section>
 
@@ -502,11 +693,20 @@ footer b { color: var(--paper); }
 
 <div class="closer">
   <div class="wrap">
-    <h2>Your next trip is already out there.</h2>
-    <a class="btn" href="#build">Build my trip</a>
+    <div><h2>Be one of our first travelers.</h2><p>We are opening with a small pilot group from Maryland, DC, and Virginia. Join the list and you get first pick of dates.</p></div>
+    <form class="wl" id="wl"><label for="wl-email" style="position:absolute;left:-9999px">Email address</label><input type="text" id="wl-email" placeholder="you@email.com" autocomplete="off"><button class="btn" type="submit">Join the waitlist</button></form>
   </div>
 </div>
 </main>
+
+<div class="schemes" role="group" aria-label="Color scheme">
+  <span>Colors</span>
+  <button type="button" data-scheme="chart" aria-label="Chart: teal and magenta" style="background:linear-gradient(135deg,#DCE8EA 50%,#D1246E 50%)"></button>
+  <button type="button" data-scheme="sunset" aria-label="Sunset: peach and vermilion" style="background:linear-gradient(135deg,#FBE9DD 50%,#E8431F 50%)"></button>
+  <button type="button" data-scheme="evergreen" aria-label="Evergreen: sage and burnt orange" style="background:linear-gradient(135deg,#DFE9DB 50%,#D4501B 50%)"></button>
+  <button type="button" data-scheme="electric" aria-label="Electric: lavender and violet" style="background:linear-gradient(135deg,#E8E6FB 50%,#5A3BF2 50%)"></button>
+  <button type="button" data-scheme="midnight" aria-label="Midnight: navy and coral" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
+</div>
 
 <footer>
   <div class="wrap">
@@ -533,13 +733,26 @@ const PRICE = {
   mid:  { silver: 1019, gold: 1889, plat: 3619 },
   far:  { silver: 1439, gold: 2489, plat: 4699 }
 };
+const COST = {
+  room: { silver: 100, gold: 200, plat: 350 }, food: { silver: 40, gold: 80, plat: 150 },
+  local: { silver: 15, gold: 30, plat: 75 }, act: { silver: 20, gold: 50, plat: 125 }, perks: { silver: 25, gold: 60, plat: 150 },
+  travel: { near: { silver: 40, gold: 140, plat: 250 }, mid: { silver: 225, gold: 325, plat: 500 }, far: { silver: 400, gold: 500, plat: 750 } }
+};
+function breakdown(ring, tier) {
+  const R = RINGS[ring], price = PRICE[ring][tier];
+  const rows = [['Hotel', COST.room[tier] * R.nights / 2], ['Getting there and back', COST.travel[ring][tier]], ['Food allowance', COST.food[tier] * R.days],
+    ['Local transport', COST.local[tier] * R.days], ['Activities', COST.act[tier] * R.days], ['Planning, support, and the reveal', COST.perks[tier] + 30]];
+  const cost = rows.reduce((a, r) => a + r[1], 0);
+  rows.push(['Card fees and what Uncharted keeps', price - cost]);
+  return { rows, price };
+}
 const VIBES = ['Food', 'Outdoors', 'Art', 'History', 'Live music', 'Nightlife', 'Quiet', 'Thrills'];
 const LIMITS = ['No flights', 'No heights', 'Vegetarian', 'Halal', 'Step-free access'];
 const MONTHS = ['March', 'April', 'May', 'June', 'July', 'August'];
 const BLOCK_SUGGEST = ['New York', 'Pittsburgh', 'Ocean City', 'Asheville', 'New Orleans'];
 
 const DEST = [
-  { id: 'pit', code: 'PIT', name: 'Pittsburgh', state: 'Pennsylvania', dot: 'Pittsburgh', ring: 'near', mi: 189, dir: 'northwest', flight: false,
+  { id: 'pit', clue: 'This city has more bridges than you can count in a weekend.', code: 'PIT', name: 'Pittsburgh', state: 'Pennsylvania', dot: 'Pittsburgh', ring: 'near', mi: 189, dir: 'northwest', flight: false,
     tags: ['Food', 'Art', 'Live music', 'Nightlife', 'History'],
     wx: 'High 57, low 41. Showers Saturday morning.', pack: 'A rain layer, comfortable shoes, something for a night out.', meet: 'Your front door, 7:30 AM', meetNote: 'A rental car is delivered to you. About 4 hours on the road.',
     days: [
@@ -547,7 +760,7 @@ const DEST = [
       ['Saturday', [['10:00 AM', 'Duquesne Incline and Mount Washington', 'The view the city is known for.', 0], ['1:00 PM', 'Kayak the three rivers', 'Boats and guide booked.', 0], ['8:00 PM', 'Live music night', 'Two venues picked for you.', 0]]],
       ['Sunday', [['9:30 AM', 'Phipps Conservatory', 'Tickets booked.', 0], ['12:00 PM', 'Private tour of Fallingwater', 'On the drive home. Just your group.', 2], ['3:00 PM', 'Drive home', 'Late checkout on Gold and Platinum.', 0]]]
     ] },
-  { id: 'shen', code: 'SHD', name: 'Shenandoah Valley', state: 'Virginia', dot: 'Luray', ring: 'near', mi: 78, dir: 'west', flight: false,
+  { id: 'shen', clue: 'You will go underground before you go uphill.', code: 'SHD', name: 'Shenandoah Valley', state: 'Virginia', dot: 'Luray', ring: 'near', mi: 78, dir: 'west', flight: false,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 58, low 39. Clear, cold after sunset.', pack: 'Hiking shoes, a warm layer, a headlamp.', meet: 'Your front door, 8:00 AM', meetNote: 'A rental car is delivered to you. The route unlocks when you start it.',
     days: [
@@ -555,7 +768,7 @@ const DEST = [
       ['Saturday', [['8:30 AM', 'Guided hike to Dark Hollow Falls', 'Small group, about 2 hours.', 0], ['1:30 PM', 'Paddle the Shenandoah River', 'Kayaks and shuttle booked.', 0], ['9:00 PM', 'Private stargazing with a guide', 'Telescopes and hot cider provided.', 2]]],
       ['Sunday', [['6:40 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['12:30 PM', 'Lunch stop in Sperryville', 'Three picks on the way out.', 0], ['2:00 PM', 'Drive home', 'Back by late afternoon.', 0]]]
     ] },
-  { id: 'avl', code: 'AVL', name: 'Asheville', state: 'North Carolina', dot: 'Asheville', ring: 'mid', mi: 380, dir: 'southwest', flight: true,
+  { id: 'avl', clue: 'The mountains here look blue from a distance.', code: 'AVL', name: 'Asheville', state: 'North Carolina', dot: 'Asheville', ring: 'mid', mi: 380, dir: 'southwest', flight: true,
     tags: ['Outdoors', 'Quiet', 'Art', 'Food'],
     wx: 'High 66, low 45. Sunny, cool mornings.', pack: 'Trail shoes, layers, a swimsuit just in case.', meet: 'Reagan National, Terminal 2, 6:15 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -564,7 +777,7 @@ const DEST = [
       ['Saturday', [['9:30 AM', 'Rafting on the French Broad', 'Half day, gear and guide included.', 0], ['6:30 PM', 'Private fly-fishing evening', 'Gear and guide included.', 2], ['9:00 PM', 'Live music in West Asheville', 'Two venues picked for you.', 0]]],
       ['Sunday', [['6:45 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['3:10 PM', 'Flight home', 'Back in DC before dinner.', 0]]]
     ] },
-  { id: 'acad', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
+  { id: 'acad', clue: 'You could be among the first people in the country to see the sunrise.', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 63, low 47. Fog early, clear by noon.', pack: 'Layers, a windproof shell, shoes that can get wet.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -573,7 +786,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Guided sea kayak', 'Half day, gear included.', 0], ['2:00 PM', 'E-bikes on the carriage roads', 'Bikes delivered to your stay.', 0], ['6:30 PM', 'Private sunset sail', 'Just your group and a captain.', 2]]],
       ['Sunday', [['9:00 AM', 'Schoodic Peninsula drive', 'The quiet side of the park.', 0], ['3:40 PM', 'Flight home', 'Back in DC by evening.', 0]]]
     ] },
-  { id: 'nola', code: 'MSY', name: 'New Orleans', state: 'Louisiana', dot: 'New Orleans', ring: 'far', mi: 965, dir: 'southwest', flight: true,
+  { id: 'nola', clue: 'The music starts after dark and does not stop.', code: 'MSY', name: 'New Orleans', state: 'Louisiana', dot: 'New Orleans', ring: 'far', mi: 965, dir: 'southwest', flight: true,
     tags: ['Food', 'Live music', 'Nightlife', 'History', 'Art'],
     wx: 'High 78, low 64. Warm and humid.', pack: 'Light clothes, comfortable shoes, room in your bag.', meet: 'Reagan National, Terminal 2, 5:45 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -583,7 +796,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Swamp kayak tour', 'Transport, boats, and guide booked.', 0], ['3:00 PM', 'Private Creole cooking class', 'Just your group, then you eat it.', 2], ['8:00 PM', 'Preservation Hall', 'Seats reserved.', 0]]],
       ['Sunday', [['10:00 AM', 'City Park and the sculpture garden', 'Easy last morning.', 0], ['4:20 PM', 'Flight home', 'Back in DC by 8:00 PM.', 0]]]
     ] },
-  { id: 'keys', code: 'EYW', name: 'Florida Keys', state: 'Florida', dot: 'Key West', ring: 'far', mi: 1029, dir: 'south', flight: true,
+  { id: 'keys', clue: 'You will drive over more water than land.', code: 'EYW', name: 'Florida Keys', state: 'Florida', dot: 'Key West', ring: 'far', mi: 1029, dir: 'south', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 82, low 73. Sunny, light breeze.', pack: 'Swimsuit, reef-safe sunscreen, sandals, a hat.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -596,7 +809,7 @@ const DEST = [
 ];
 
 const S = { ring: 'near', tier: 'silver', travelers: 2, home: 'Washington, DC', mode: 'surprise', city: 'pit',
-  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172' };
+  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172', reveal: 'app', gift: false };
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -607,6 +820,10 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 function annulus(r0, r1) {
   const c = (r, sweep) => `M${MAP.CX - r},${MAP.CY}a${r},${r} 0 1,${sweep} ${2 * r},0a${r},${r} 0 1,${sweep} ${-2 * r},0`;
   return c(r1, 1) + (r0 ? c(r0, 0) : '');
+}
+function sector(deg, op) {
+  const R = MAP.r.far, a = deg * Math.PI / 180;
+  return `<path d="M${MAP.CX},${MAP.CY}L${MAP.CX + R},${MAP.CY}A${R},${R} 0 0,0 ${(MAP.CX + R * Math.cos(a)).toFixed(1)},${(MAP.CY - R * Math.sin(a)).toFixed(1)}Z" fill="#D1246E" opacity="${op}"/>`;
 }
 function buildMap() {
   const r = MAP.r, order = ['near', 'mid', 'far'], inner = { near: 0, mid: r.near, far: r.mid };
@@ -620,6 +837,8 @@ function buildMap() {
     const x = MAP.CX + rr * Math.cos(rad), y = MAP.CY - rr * Math.sin(rad);
     s += `<text class="ringlabel" x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${far ? 'start' : 'end'}">${lab[k]}</text>`;
   });
+  s += `<g class="sweep">${sector(34, .05)}${sector(12, .08)}</g>`;
+  s += `<g class="rose" transform="translate(668,74)"><circle r="22"/><line x1="-28" x2="28"/><line y1="-28" y2="28"/><path d="M0,-30L5,-6L0,-10L-5,-6Z"/><text y="-36" text-anchor="middle">N</text></g>`;
   MAP.dots.forEach(d => { s += `<circle class="dot" data-ring="${d.ring}" data-name="${esc(d.name)}" cx="${d.x}" cy="${d.y}" r="3.2"/>`; });
   s += `<g class="picked" id="picked"></g>`;
   s += `<g class="home"><circle class="h2" cx="${MAP.CX}" cy="${MAP.CY}" r="9"/><circle class="h1" cx="${MAP.CX}" cy="${MAP.CY}" r="4.5"/><text x="${MAP.CX + 16}" y="${MAP.CY - 12}">Washington, DC</text></g>`;
@@ -677,18 +896,19 @@ function renderPanel() {
   if (S.sealed) {
     const d = pickDest();
     p.className = 'panel sealed';
-    p.innerHTML = `<span class="stepcount">Trip ${S.code}</span><h3>Your trip is sealed.</h3>
+    p.innerHTML = `<span class="stepcount">Trip ${S.code}</span><h3>${S.gift ? 'Your gift is sealed.' : 'Your trip is sealed.'}</h3>
       <p class="help">${S.travelers} ${S.travelers === 1 ? 'traveler' : 'travelers'}, ${TIERS[S.tier].name}, ${RINGS[S.ring].title.toLowerCase()}, in ${S.month}. We start booking now.</p>
       <ol>
         <li><span>Today</span><span>You get a receipt for ${money(PRICE[S.ring][S.tier] * S.travelers)}. That is the last number you will see from us.</span></li>
-        <li><span>Within 3 days</span><span>We confirm your exact dates in ${S.month}.</span></li>
-        <li><span>7 days out</span><span>Your hint card arrives: forecast, packing list, and meeting point.</span></li>
+        <li><span>Within 24 hours</span><span>You get a sealed proposal: exact dates in ${S.month}, departure times, and the style of the trip. Approve it or ask for one redo.</span></li>
+        <li><span>While you wait</span><span>Three clues, one at a time.${S.gift ? ' They go to the person you are gifting.' : ''}</span></li>
+        <li><span>7 days out</span><span>The hint card arrives: forecast, packing list, and meeting point.${S.reveal === 'mail' ? ' The paper envelope follows by mail. No peeking.' : ''}</span></li>
         <li><span>Departure day</span><span>${S.mode === 'city' ? 'Your ' + esc(d.name) + ' itinerary unlocks.' : 'The envelope unlocks.'}</span></li>
       </ol>
       <div class="navrow"><button type="button" class="btn" id="jump">Skip ahead to departure day</button><button type="button" class="btn ghost" id="edit">Change this trip</button></div>
       <span class="demo-tag">The skip button is here for the demo. Real travelers wait.</span>`;
     $('#jump').onclick = () => { $('#reveal').scrollIntoView(); };
-    $('#edit').onclick = () => { S.sealed = false; S.opened = false; S.step = 0; renderAll(); };
+    $('#edit').onclick = () => { S.sealed = false; S.opened = false; routeKey = ''; S.step = 0; renderAll(); };
     return;
   }
   p.className = 'panel';
@@ -698,6 +918,9 @@ function renderPanel() {
       <select id="f-home">${['Washington, DC', 'Arlington, VA', 'Alexandria, VA', 'Silver Spring, MD', 'Bethesda, MD', 'Baltimore, MD'].map(h => `<option${h === S.home ? ' selected' : ''}>${h}</option>`).join('')}</select></div>
       <div class="field"><span class="lab" id="lab-trav">Travelers</span>
       <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div></div>
+      <div class="field"><span class="lab">Who is it for?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <button type="button" class="opt" data-gift="0" aria-pressed="${!S.gift}"><b>Me or us</b><span>You travel. You get the clues and the envelope.</span></button>
+        <button type="button" class="opt" data-gift="1" aria-pressed="${S.gift}"><b>A gift</b><span>Birthday, anniversary, graduation. They get the envelope.</span></button></div></div>
       <div class="field"><span class="lab">How much surprise?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <button type="button" class="opt" data-mode="surprise" aria-pressed="${S.mode === 'surprise'}"><b>Full surprise</b><span>We choose the destination and everything in it.</span></button>
         <button type="button" class="opt" data-mode="city" aria-pressed="${S.mode === 'city'}"><b>City Pick</b><span>You choose the city. We surprise the itinerary.</span></button></div></div>`;
@@ -723,6 +946,9 @@ function renderPanel() {
   } else {
     body = `<div class="field"><span class="lab">Which month in 2027?</span><div class="chips">` +
       MONTHS.map(m => `<button type="button" class="chip" data-month="${m}" aria-pressed="${S.month === m}">${m}</button>`).join('') + `</div></div>
+      <div class="field"><span class="lab">How do you want to find out?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+        <button type="button" class="opt" data-reveal="app" aria-pressed="${S.reveal === 'app'}"><b>In the app</b><span>The envelope unlocks on your phone on departure morning.</span></button>
+        <button type="button" class="opt" data-reveal="mail" aria-pressed="${S.reveal === 'mail'}"><b>Paper envelope</b><span>Mailed to your door a few days before. Open it at the gate.</span></button></div></div>
       <p class="help" style="margin-top:18px">We confirm exact dates within 3 days. ${RINGS[S.ring].days} days, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}, around a weekend.</p>`;
     if (flightConflict()) body += `<p class="err" role="alert">Trips past 250 miles need a flight. Go back and remove "No flights" or choose the closest ring.</p>`;
   }
@@ -752,6 +978,8 @@ function renderPanel() {
   on('[data-unblock]', el => { S.block = S.block.filter(x => x !== el.dataset.unblock); renderAll(); });
   const add = () => { const v = $('#f-block').value.trim(); if (v && !S.block.includes(v)) { S.block.push(v); renderAll(); } };
   if ($('#b-add')) { $('#b-add').onclick = add; $('#f-block').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; }
+  on('[data-gift]', el => { S.gift = el.dataset.gift === '1'; renderPanel(); renderTicket(); });
+  on('[data-reveal]', el => { S.reveal = el.dataset.reveal; renderPanel(); renderTicket(); });
   on('[data-month]', el => { S.month = el.dataset.month; renderPanel(); renderTicket(); });
 }
 
@@ -770,11 +998,18 @@ function renderTicket() {
         <div><dt>When</dt><dd>${S.month} 2027, ${RINGS[S.ring].days} days</dd></div>
         <div><dt>You like</dt><dd>${S.vibes.length ? S.vibes.map(esc).join(', ') : 'Surprise me'}</dd></div>
         <div><dt>Limits</dt><dd>${lims.length ? lims.map(esc).join(', ') : 'None set'}</dd></div>
+        <div><dt>For</dt><dd>${S.gift ? 'A gift' : 'You'}</dd></div>
+        <div><dt>Reveal</dt><dd>${S.reveal === 'mail' ? 'Paper envelope' : 'In the app'}</dd></div>
         <div style="grid-column:1/-1"><dt>Stay</dt><dd>${TIERS[S.tier].stay}, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}</dd></div>
       </dl></div>
     <div class="tear"></div>
     <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}</span><b>${money(total)}</b></div>
-    <p class="incl">Travel, hotel, daily allowance, and activities included.</p></div>`;
+    <p class="pay4">or <b>4 payments of ${money(Math.ceil(total / 4))}</b>, all before you travel</p>
+    <p class="incl">Travel, hotel, daily allowance, and activities included.</p>
+    <details class="split"${S.splitOpen ? ' open' : ''}><summary>See where your ${money(PRICE[S.ring][S.tier])} goes</summary><div class="rows">` +
+      (b => b.rows.map((r, i) => `<div class="row${i === b.rows.length - 1 ? ' us' : ''}"><span>${r[0]}</span><span>${money(r[1])}</span><i><b style="width:${(r[1] / b.price * 100).toFixed(1)}%"></b></i></div>`).join(''))(breakdown(S.ring, S.tier)) +
+      `</div><p>Per person, two sharing a room. We show this because a price is easier to trust when you can see inside it.</p></details></div>`;
+  const sp = $('#ticket .split'); if (sp) sp.addEventListener('toggle', () => { S.splitOpen = sp.open; });
 }
 
 /* ---------- Reveal ---------- */
@@ -783,11 +1018,13 @@ function renderReveal() {
   $('#reveal-sub').textContent = S.sealed
     ? `Trip ${S.code}. You have had the hint card for a week. Now the envelope unlocks.`
     : 'This is what a traveler sees on the morning they leave. It follows whatever trip is on the ticket above.';
+  const note = (when, h, p, cls) => `<div class="note${cls || ''}"><div class="top"><b>Uncharted</b><span>${when}</span></div><h4>${h}</h4><p>${p}</p></div>`;
   $('#hints').innerHTML =
-    `<div class="hint"><dt>Forecast</dt><dd>${d.wx}<small>Sample forecast for the prototype.</small></dd></div>
-     <div class="hint"><dt>Pack</dt><dd>${d.pack}</dd></div>
-     <div class="hint"><dt>Be at</dt><dd>${d.meet}<small>${d.meetNote}</small></dd></div>
-     <div class="hint"><dt>Trip line</dt><dd>Call or text any time<small>A person answers, day or night.</small></dd></div>`;
+    note('now', S.opened ? 'Envelope opened' : 'Your envelope is ready', S.opened ? 'Have a great trip. The trip line is open all day and night.' : 'Open it when you are ready to find out.', ' now') +
+    note('yesterday', 'Be at: ' + d.meet, d.meetNote) +
+    note('3 days ago', 'Clue 2 of 3', d.clue) +
+    note('7 days ago', 'What to pack', d.pack) +
+    note('7 days ago', 'Forecast where you are going', d.wx + ' (Sample forecast.)');
   $('#l-pre').textContent = S.mode === 'city' ? 'Your weekend in' : 'You are going to';
   $('#l-name').textContent = d.name;
   $('#l-st').textContent = d.state;
@@ -795,25 +1032,114 @@ function renderReveal() {
   $('#env').classList.toggle('open', S.opened);
   $('#open-env').hidden = S.opened; $('#reseal').hidden = !S.opened;
   const it = $('#itin');
-  it.hidden = !S.opened;
+  $('#after').hidden = !S.opened;
   if (S.opened) {
     it.innerHTML = `<div class="ihead"><div><h3>${esc(d.name)}, ${TIERS[S.tier].name}</h3><p>${RINGS[S.ring].days} days for ${S.travelers}. Staying at ${/^[aeiou]/i.test(TIERS[S.tier].stay) ? 'an' : 'a'} ${TIERS[S.tier].stay.toLowerCase()}.</p></div>
-      <p class="chartnote">Everything listed is booked and paid.</p></div><div class="days">` +
+      <p class="chartnote">Everything listed is booked and paid.</p></div>
+      <div class="allow"><span>Daily allowance per person</span><span><b>${money(COST.food[S.tier])}</b> food</span><span><b>${money(COST.local[S.tier])}</b> local transport</span><span><b>${money(COST.act[S.tier])}</b> activities</span></div><div class="days">` +
       d.days.map(([day, items], i) => `<div class="day"><h4>Day ${i + 1}, ${day}</h4><ul>` +
         items.filter(x => x[3] <= rank).map(x => `<li><time>${x[0]}</time><div><b>${x[1]}</b>${x[3] === 1 ? '<span class="tag gold">Gold</span>' : x[3] === 2 ? '<span class="tag plat">Platinum</span>' : ''}<small>${x[2]}</small></div></li>`).join('') +
         `</ul></div>`).join('') + `</div>`;
   }
+  if (S.opened) drawRoute(d);
   const g = $('#picked'), dot = MAP.dots.find(x => x.name === d.dot);
   g.innerHTML = (S.opened || S.mode === 'city') && dot
     ? `<line x1="${MAP.CX}" y1="${MAP.CY}" x2="${dot.x}" y2="${dot.y}"/><circle cx="${dot.x}" cy="${dot.y}" r="8"/><text x="${dot.x - 13}" y="${dot.y + 5}" text-anchor="end">${esc(d.name)}</text>` : '';
+}
+
+/* ---------- Route map ---------- */
+let routeKey = '';
+function drawRoute(d) {
+  const dot = MAP.dots.find(x => x.name === d.dot); if (!dot) return;
+  $('#route-cap').textContent = `${d.mi.toLocaleString('en-US')} miles ${d.dir}`;
+  if (routeKey === d.id) return; routeKey = d.id;
+  const hx = MAP.CX, hy = MAP.CY, dx = dot.x - hx, dy = dot.y - hy, len = Math.hypot(dx, dy);
+  const mx = (hx + dot.x) / 2 - dy * .22, my = (hy + dot.y) / 2 + dx * .22 - len * .08;
+  const pad = Math.max(70, len * .3), ar = matchMedia('(max-width: 900px)').matches ? 4 / 3 : 1;
+  let x0 = Math.min(hx, dot.x, mx) - pad, x1 = Math.max(hx, dot.x, mx) + pad, y0 = Math.min(hy, dot.y, my) - pad, y1 = Math.max(hy, dot.y, my) + pad;
+  let w = x1 - x0, h = y1 - y0; if (w / h < ar) { const nw = h * ar; x0 -= (nw - w) / 2; w = nw; } else { const nh = w / ar; y0 -= (nh - h) / 2; h = nh; }
+  const u = w / 500, fs = (15 * u).toFixed(1);
+  $('#route').innerHTML = `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Route from Washington, DC to ${esc(d.name)}">
+    <path class="land" d="${MAP.land}"/><path class="nation" d="${MAP.nation}"/><path class="borders" d="${MAP.borders}"/>
+    ${['near', 'mid', 'far'].map(k => `<circle class="ringline" cx="${hx}" cy="${hy}" r="${MAP.r[k]}"/>`).join('')}
+    <path class="arc" id="arc" d="M${hx},${hy}Q${mx.toFixed(1)},${my.toFixed(1)} ${dot.x},${dot.y}" stroke-width="${(3 * u).toFixed(2)}"/>
+    <circle cx="${hx}" cy="${hy}" r="${(5 * u).toFixed(1)}" fill="#10303A"/>
+    <circle class="end" id="r-end" cx="${dot.x}" cy="${dot.y}" r="${(7 * u).toFixed(1)}" opacity="0"/>
+    <circle class="plane" id="r-plane" r="${(4.5 * u).toFixed(1)}" cx="${hx}" cy="${hy}"/>
+    <text class="rl" x="${hx + 9 * u}" y="${hy - 9 * u}" font-size="${fs}" stroke-width="${(4 * u).toFixed(1)}">DC</text>
+    <text class="rl" id="r-lab" x="${dot.x + 11 * u}" y="${dot.y + 5 * u}" font-size="${fs}" stroke-width="${(4 * u).toFixed(1)}" opacity="0">${esc(d.name)}</text></svg>`;
+  const arc = $('#arc'), plane = $('#r-plane'), total = arc.getTotalLength();
+  arc.setAttribute('stroke-dasharray', total); arc.setAttribute('stroke-dashoffset', total);
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, dur = still ? 1 : 1900, t0 = performance.now() + (still ? 0 : 1100);
+  (function step(now) {
+    const t = Math.min(1, Math.max(0, (now - t0) / dur)), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+    if (!arc.isConnected) return;
+    arc.setAttribute('stroke-dashoffset', (total * (1 - e)).toFixed(2));
+    const pt = arc.getPointAtLength(total * e); plane.setAttribute('cx', pt.x); plane.setAttribute('cy', pt.y);
+    if (t < 1) requestAnimationFrame(step); else { $('#r-end').setAttribute('opacity', 1); $('#r-lab').setAttribute('opacity', 1); plane.setAttribute('opacity', 0); }
+  })(performance.now());
+}
+
+/* ---------- Confetti ---------- */
+function confetti() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#confetti'), r = c.getBoundingClientRect(); c.width = r.width; c.height = r.height;
+  const x = c.getContext('2d'), cs = getComputedStyle(document.documentElement), cols = ['--magenta', '--sun', '--on-deep', '--deep-mute'].map(v => cs.getPropertyValue(v).trim() || '#D1246E');
+  const P = Array.from({ length: 130 }, () => ({ x: r.width / 2, y: r.height * .52, vx: (Math.random() - .5) * 15, vy: -Math.random() * 13 - 4, s: Math.random() * 7 + 4, a: Math.random() * 6, va: (Math.random() - .5) * .5, c: cols[Math.floor(Math.random() * 4)] }));
+  const t0 = performance.now();
+  (function f(now) {
+    const t = (now - t0) / 2400; x.clearRect(0, 0, c.width, c.height); if (t >= 1) return;
+    P.forEach(p => { p.vy += .38; p.x += p.vx; p.y += p.vy; p.vx *= .985; p.a += p.va; x.save(); x.globalAlpha = 1 - t * t; x.translate(p.x, p.y); x.rotate(p.a); x.fillStyle = p.c; x.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); x.restore(); });
+    requestAnimationFrame(f);
+  })(t0);
+}
+function openEnvelope() {
+  const seal = $('#seal'), btn = $('#open-env'), svg = seal.innerHTML;
+  const finish = () => { seal.innerHTML = svg; btn.disabled = false; S.opened = true; renderAll(); setTimeout(confetti, 500); };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
+  btn.disabled = true; let n = 3;
+  (function tick() { if (n === 0) return finish(); seal.innerHTML = `<b>${n}</b>`; n--; setTimeout(tick, 650); })();
+}
+
+/* ---------- Sample envelopes ---------- */
+const unsealed = {};
+function renderStubs() {
+  $('#stubs').innerHTML = DEST.map(d => `<button type="button" class="stub" data-stub="${d.id}" aria-pressed="${!!unsealed[d.id]}">
+    <span class="band">${RINGS[d.ring].title}</span>
+    <span class="where">${unsealed[d.id] ? `<b>${esc(d.name)}</b><small>${esc(d.state)}, ${d.mi.toLocaleString('en-US')} miles ${d.dir}</small>` : `<i class="bar"></i><span class="hint">Tap to unseal</span>`}</span>
+    <span class="tags">${d.tags.slice(0, 3).map(t => `<span>${t}</span>`).join('')}</span>
+    <span class="foot"><span>${RINGS[d.ring].days} days</span><span>from <b>${money(PRICE[d.ring].silver)}</b></span></span></button>`).join('');
+  $$('#stubs .stub').forEach(b => b.addEventListener('click', () => { unsealed[b.dataset.stub] = !unsealed[b.dataset.stub]; const x = $('#stubs').scrollLeft; renderStubs(); $('#stubs').scrollLeft = x; }));
+}
+
+function surpriseMe() {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  S.mode = 'surprise'; S.ring = pick(['near', 'near', 'mid', 'mid', 'far']); S.tier = pick(['silver', 'silver', 'gold']);
+  S.vibes = VIBES.slice().sort(() => Math.random() - .5).slice(0, 2); S.limits = []; S.block = []; S.month = pick(MONTHS); S.travelers = 2;
+  S.sealed = true; S.opened = false; S.code = 'UC-' + (1000 + Math.floor(Math.random() * 9000));
+  renderAll(); $('#build').scrollIntoView();
 }
 
 function renderAll() { paintRing(); renderPricing(); renderPanel(); renderTicket(); renderReveal(); }
 
 buildMap();
 $$('.seg button').forEach(b => b.addEventListener('click', () => setRing(b.dataset.ring)));
-$('#open-env').onclick = () => { S.opened = true; renderReveal(); };
-$('#reseal').onclick = () => { S.opened = false; renderReveal(); };
+$('#open-env').onclick = openEnvelope;
+$('#reseal').onclick = () => { S.opened = false; routeKey = ''; renderAll(); };
+$('#surprise').onclick = surpriseMe;
+$('#wl').addEventListener('submit', e => { e.preventDefault(); const v = $('#wl-email').value.trim();
+  if (!/^\S+@\S+\.\S+$/.test(v)) { $('#wl-email').focus(); $('#wl-email').placeholder = 'Enter a full email address'; return; }
+  $('#wl').outerHTML = '<div class="wl-done">You are on the list. This is a prototype, so nothing was sent.</div>'; });
+renderStubs();
+function setScheme(k) {
+  if (k === 'chart') delete document.documentElement.dataset.scheme; else document.documentElement.dataset.scheme = k;
+  $$('.schemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === k)));
+  try { localStorage.setItem('uncharted-scheme', k); } catch (e) {}
+}
+$$('.schemes button').forEach(b => b.addEventListener('click', () => setScheme(b.dataset.scheme)));
+let saved = 'chart'; try { saved = localStorage.getItem('uncharted-scheme') || 'chart'; } catch (e) {}
+const hs = (location.hash || '').replace('#', ''); if (['chart', 'sunset', 'evergreen', 'electric', 'midnight'].includes(hs)) saved = hs;
+setScheme(saved);
 $('#go-citypick').onclick = () => { S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.sealed = false; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
 renderAll();
 </script>
