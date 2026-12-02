@@ -4,11 +4,11 @@ Class prototype for ENTR 200 (UMBC), Team D: Stuthi, Frankie, Sushant, Ini. Fina
 Uncharted is a surprise-trip company: you pick distance, tier, and limits; the destination stays sealed until departure day.
 
 - Live: https://sushant-ships.github.io/uncharted/ (GitHub Pages, `main` branch, root). Pushing to `main` redeploys in about a minute.
-- Restore point: `/v1/index.html` is the first pitch-ready version. Do not edit it.
+- Restore points: `/v1/index.html` is the first pitch-ready version. `/v2/index.html` is the site as of Dec 1, 2026, before the v3 polish pass (also tagged `v2-restore`). Do not edit either.
 
 ## How it is built
 - `index.html` is the whole site: one self-contained file (inline CSS and JS, Google Fonts only). It is generated.
-- Edit `build/template.html`, then run `node build/build.js` to regenerate `index.html`. Commit both.
+- Edit `build/template.html`, then run `node build/build.js` to regenerate `index.html`. Commit both. `python build/build.py` does the same job if Node is not installed.
 - `build/map.js` generates `build/map.json` (US map projected around Washington, DC so the distance rings are true circles). Only rerun it if the home city or ring distances change (`cd build && npm install && node map.js`).
 
 ## Source of truth for numbers
@@ -23,7 +23,9 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - No fake reviews, press logos, or traveler counts. Keep the footer line saying it is a class prototype with no real bookings.
 - No em dashes in copy. Plain, short sentences.
 - Colors come from CSS tokens in `:root`. Five schemes exist (`chart` default, `sunset`, `evergreen`, `electric`, `midnight`) via `data-scheme` on `<html>`. The "Colors" picker in the corner is temporary: once a scheme is chosen, make it the default and remove the picker.
-- Avoid generic class names that can collide (a `.route` clash once broke the ticket).
+- Avoid generic class names that can collide (a `.route` clash once broke the ticket, and `.band` and `.hint` clashes once hid the labels on the sample envelopes).
+- The envelope letter (`#l-name` and friends) is only filled once a trip is sealed. Keep it that way so the name is never in the page early.
+- Changing the ring, or any price cell, after sealing unseals the trip (`unseal()`). A sealed trip never changes destination silently.
 
 ## Invented features the team still needs to confirm
-Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the six sample destinations and itineraries, "4 minutes" to build a trip.
+Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the six sample destinations and itineraries, the three clues per destination (`c1`, `clue`, `c3` in `DEST`), "4 minutes" to build a trip.

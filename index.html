@@ -4,11 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uncharted Surprise Trips</title>
+<meta name="description" content="Uncharted plans your whole trip from the DC area and keeps the destination sealed until departure day. Class prototype for ENTR 200 at UMBC.">
+<meta name="theme-color" content="#DCE8EA">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Uncharted Surprise Trips">
+<meta property="og:description" content="You choose how far. We choose where. Surprise trips from the DC area, sealed until departure day.">
+<meta property="og:url" content="https://sushant-ships.github.io/uncharted/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='11.5' fill='none' stroke='%23D1246E' stroke-width='1.6' stroke-dasharray='1.5 3.2' stroke-linecap='round'/%3E%3Ccircle cx='13' cy='13' r='6.5' fill='none' stroke='%23D1246E' stroke-width='1.6'/%3E%3Ccircle cx='13' cy='13' r='2.4' fill='%2310303A'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: a nautical chart centered on Baltimore. The three distance rings are the product,
+/* Layout idea: a nautical chart centered on Washington, DC. The three distance rings are the product,
    so the map is the hero and everything else stays quiet around it. Single light theme by choice. */
 :root {
   color-scheme: light;
@@ -192,7 +199,7 @@ table.ptable { width: 100%; min-width: 760px; border-collapse: collapse; font-va
 .panel .help { margin-top: 6px; color: var(--ink-2); }
 .field { margin-top: 22px; }
 .field > label, .field > .lab { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
-select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; }
+select, input[type="text"], input[type="email"] { width: 100%; font: inherit; color: var(--ink); background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px; padding: 12px 14px; }
 .opts { display: grid; gap: 10px; }
 .opts.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .opt { text-align: left; background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 14px 16px; min-width: 0; }
@@ -247,12 +254,6 @@ select, input[type="text"] { width: 100%; font: inherit; color: var(--ink); back
 .reveal { background: var(--deep); color: var(--on-deep); }
 .reveal .sec-head p { color: var(--deep-mute); }
 .reveal .grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: center; }
-.hints { display: grid; gap: 0; }
-.hint { padding: 18px 0; border-top: 1px solid var(--deep-line); display: grid; grid-template-columns: 110px 1fr; gap: 16px; }
-.hint:last-child { border-bottom: 1px solid var(--deep-line); }
-.hint dt { font-family: var(--chart); font-style: italic; color: var(--tint); font-size: 17px; }
-.hint dd { margin: 0; font-size: 17px; }
-.hint dd small { display: block; color: var(--deep-mute); font-size: 14.5px; margin-top: 3px; }
 .stage { display: grid; justify-items: center; gap: 30px; padding-top: 110px; }
 .env { position: relative; width: min(440px, 100%); aspect-ratio: 44 / 28; perspective: 1200px; }
 .env .back { position: absolute; inset: 0; background: #E4DFD0; border-radius: 10px; }
@@ -346,11 +347,11 @@ footer b { color: var(--on-deep); }
 .stubs { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 6px 24px 22px; margin: 0 -24px; scrollbar-width: thin; }
 .stub { flex: 0 0 270px; scroll-snap-align: start; text-align: left; background: var(--paper); border: 1px solid var(--ink); border-radius: 14px; padding: 18px 18px 16px; position: relative; min-width: 0; transition: transform .2s, box-shadow .2s; }
 .stub:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 var(--ink); }
-.stub .band { font-family: var(--chart); font-style: italic; color: var(--magenta-deep); font-size: 16px; }
+.stub .sring { font-family: var(--chart); font-style: italic; color: var(--magenta-deep); font-size: 16px; }
 .stub .where { margin-top: 10px; min-height: 62px; }
 .stub .where .bar { height: 26px; width: 150px; background: var(--ink); display: block; border-radius: 3px; }
-.stub .where .hint { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
-.stub .where .clue { display: block; margin-top: 8px; font-family: var(--chart); font-style: italic; font-size: 16.5px; line-height: 1.3; color: var(--ink); }
+.stub .where .tap { display: block; margin-top: 8px; font-size: 14px; color: var(--ink-2); }
+.stub .where .clue { display: none; margin-top: 8px; font-family: var(--chart); font-style: italic; font-size: 16.5px; line-height: 1.3; color: var(--ink); }
 .stub .where { min-height: 92px; }
 .stub .where b { display: block; font-size: 26px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; }
 .stub .where small { display: block; margin-top: 4px; font-size: 14.5px; color: var(--ink-2); }
@@ -419,6 +420,37 @@ footer b { color: var(--on-deep); }
 .wl input { width: 280px; max-width: 100%; border-color: var(--on-accent); }
 .wl-done { font-size: 19px; font-weight: 700; color: var(--on-deep); background: var(--deep); padding: 14px 22px; border-radius: 14px; }
 
+/* ===== v3 ===== */
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+.skip:focus { left: 8px; }
+.sprog { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--magenta); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+.rv { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+.home .ping { fill: none; stroke: var(--magenta); stroke-width: 1.5; transform-box: fill-box; transform-origin: center; animation: ping 2.8s ease-out infinite; }
+@keyframes ping { from { transform: scale(1); opacity: .9; } to { transform: scale(4.2); opacity: 0; } }
+.stub[aria-pressed="true"] .where .clue { display: block; animation: clue-in .35s ease; }
+.stub[aria-pressed="true"] .where .tap { display: none; }
+.stub[aria-pressed="true"] .where .bar { background: var(--magenta); }
+@keyframes clue-in { from { opacity: 0; transform: translateY(6px); } }
+.stepper-note { margin-top: 8px; font-size: 14.5px; color: var(--ink-2); }
+.running { display: none; margin-top: 14px; font-size: 15px; color: var(--ink-2); text-align: right; }
+.running b { color: var(--ink); font-weight: 800; }
+.panel h3:focus { outline: none; }
+.clues { margin-top: 10px; display: grid; gap: 8px; }
+.clues p { background: var(--tint); border-left: 3px solid var(--magenta); border-radius: 0 8px 8px 0; padding: 9px 12px; font-family: var(--chart); font-style: italic; font-size: 17px; line-height: 1.3; animation: clue-in .35s ease; }
+.clues p b { display: block; font-family: var(--display); font-style: normal; font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--magenta-deep); }
+.clue-btn { margin-top: 10px; }
+.env.ready { cursor: pointer; }
+.env.ready .seal { animation: seal-pulse 1.8s ease-in-out infinite; }
+@keyframes seal-pulse { 50% { transform: scale(1.08); box-shadow: 0 3px 0 var(--magenta-deep), 0 0 0 12px color-mix(in srgb, var(--magenta) 22%, transparent), 0 8px 18px rgba(0,0,0,.3); } }
+.env.counting .seal { animation: none; }
+.after { scroll-margin-top: 84px; }
+.wl-err { flex-basis: 100%; margin: 0 !important; font-size: 15.5px !important; font-weight: 700; color: var(--on-accent) !important; }
+@media (max-width: 900px) { .running { display: block; } }
+/* On phones the picker would cover the Back and Next buttons, so it sits above the footer instead. */
+@media (max-width: 600px) { .schemes { position: static; width: max-content; margin: 18px auto; } footer { padding-bottom: 36px; } }
+@media (prefers-reduced-motion: reduce) { .home .ping, .env.ready .seal, .clues p, .stub .where .clue { animation: none !important; } .home .ping { display: none; } }
+
 @media (max-width: 900px) {
   .net .cols { grid-template-columns: minmax(0, 1fr); }
   .net .cols div { padding: 22px 0; }
@@ -461,7 +493,6 @@ footer b { color: var(--on-deep); }
   .steps li + li { border-top: 1px solid var(--line); }
   .panel { padding: 22px 18px; }
   .itin { padding: 22px 18px; }
-  .hint { grid-template-columns: 84px 1fr; }
   .sealed ol li { grid-template-columns: 100px 1fr; }
   .ticket .code { font-size: 36px; }
   .ticket .redact { width: 80px; height: 28px; }
@@ -473,6 +504,7 @@ footer b { color: var(--on-deep); }
 </style>
 </head>
 <body>
+<a class="skip" href="#build">Skip to the trip builder</a>
 
 <header class="nav">
   <div class="wrap">
@@ -488,6 +520,7 @@ footer b { color: var(--on-deep); }
     </nav>
     <a class="btn small" href="#build">Build my trip</a>
   </div>
+  <div class="sprog" id="sprog" aria-hidden="true"></div>
 </header>
 
 <main id="top">
@@ -669,7 +702,9 @@ footer b { color: var(--on-deep); }
         <div class="acts">
           <button type="button" class="btn" id="open-env">Open the envelope</button>
           <a class="btn ghost onDeep" id="locked" href="#build">Seal a trip to unlock this</a>
+          <a class="btn" id="see-itin" href="#after" hidden>See the itinerary</a>
           <button type="button" class="btn ghost onDeep" id="reseal" hidden>Seal it again</button>
+          <button type="button" class="btn ghost onDeep" id="new-trip" hidden>Plan another trip</button>
         </div>
       </div>
     </div>
@@ -697,7 +732,7 @@ footer b { color: var(--on-deep); }
 <div class="closer">
   <div class="wrap">
     <div><h2>Be one of our first travelers.</h2><p>We are opening with a small pilot group from Maryland, DC, and Virginia. Join the list and you get first pick of dates.</p></div>
-    <form class="wl" id="wl"><label for="wl-email" style="position:absolute;left:-9999px">Email address</label><input type="text" id="wl-email" placeholder="you@email.com" autocomplete="off"><button class="btn" type="submit">Join the waitlist</button></form>
+    <form class="wl" id="wl" novalidate><label for="wl-email" style="position:absolute;left:-9999px">Email address</label><input type="email" inputmode="email" id="wl-email" placeholder="you@email.com" autocomplete="off" aria-describedby="wl-err"><button class="btn" type="submit">Join the waitlist</button><p class="wl-err" id="wl-err" role="alert" hidden>Enter a full email address, like you@email.com.</p></form>
   </div>
 </div>
 </main>
@@ -755,7 +790,7 @@ const MONTHS = ['March', 'April', 'May', 'June', 'July', 'August'];
 const BLOCK_SUGGEST = ['New York', 'Las Vegas', 'Orlando', 'Chicago', 'Miami'];
 
 const DEST = [
-  { id: 'pit', clue: 'This city has more bridges than you can count in a weekend.', code: 'PIT', name: 'Pittsburgh', state: 'Pennsylvania', dot: 'Pittsburgh', ring: 'near', mi: 189, dir: 'northwest', flight: false,
+  { id: 'pit', c1: 'Three rivers meet where you are headed.', c3: 'An artist famous for painting soup cans was born here.', clue: 'This city has more bridges than you can count in a weekend.', code: 'PIT', name: 'Pittsburgh', state: 'Pennsylvania', dot: 'Pittsburgh', ring: 'near', mi: 189, dir: 'northwest', flight: false,
     tags: ['Food', 'Art', 'Live music', 'Nightlife', 'History'],
     wx: 'High 57, low 41. Showers Saturday morning.', pack: 'A rain layer, comfortable shoes, something for a night out.', meet: 'Your front door, 7:30 AM', meetNote: 'A rental car is delivered to you. About 4 hours on the road.',
     days: [
@@ -763,7 +798,7 @@ const DEST = [
       ['Saturday', [['10:00 AM', 'Duquesne Incline and Mount Washington', 'The view the city is known for.', 0], ['1:00 PM', 'Kayak the three rivers', 'Boats and guide booked.', 0], ['8:00 PM', 'Live music night', 'Two venues picked for you.', 0]]],
       ['Sunday', [['9:30 AM', 'Phipps Conservatory', 'Tickets booked.', 0], ['12:00 PM', 'Private tour of Fallingwater', 'On the drive home. Just your group.', 2], ['3:00 PM', 'Drive home', 'Late checkout on Gold and Platinum.', 0]]]
     ] },
-  { id: 'shen', clue: 'You will go underground before you go uphill.', code: 'SHD', name: 'Shenandoah Valley', state: 'Virginia', dot: 'Luray', ring: 'near', mi: 78, dir: 'west', flight: false,
+  { id: 'shen', c1: 'You will lose phone signal at least once.', c3: 'The road you will drive follows the top of a ridge for 105 miles.', clue: 'You will go underground before you go uphill.', code: 'SHD', name: 'Shenandoah Valley', state: 'Virginia', dot: 'Luray', ring: 'near', mi: 78, dir: 'west', flight: false,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 58, low 39. Clear, cold after sunset.', pack: 'Hiking shoes, a warm layer, a headlamp.', meet: 'Your front door, 8:00 AM', meetNote: 'A rental car is delivered to you. The route unlocks when you start it.',
     days: [
@@ -771,7 +806,7 @@ const DEST = [
       ['Saturday', [['8:30 AM', 'Guided hike to Dark Hollow Falls', 'Small group, about 2 hours.', 0], ['1:30 PM', 'Paddle the Shenandoah River', 'Kayaks and shuttle booked.', 0], ['9:00 PM', 'Private stargazing with a guide', 'Telescopes and hot cider provided.', 2]]],
       ['Sunday', [['6:40 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['12:30 PM', 'Lunch stop in Sperryville', 'Three picks on the way out.', 0], ['2:00 PM', 'Drive home', 'Back by late afternoon.', 0]]]
     ] },
-  { id: 'avl', clue: 'The mountains here look blue from a distance.', code: 'AVL', name: 'Asheville', state: 'North Carolina', dot: 'Asheville', ring: 'mid', mi: 380, dir: 'southwest', flight: true,
+  { id: 'avl', c1: 'Bring an appetite and a pair of trail shoes.', c3: 'The largest private home in the country is a short drive from your hotel.', clue: 'The mountains here look blue from a distance.', code: 'AVL', name: 'Asheville', state: 'North Carolina', dot: 'Asheville', ring: 'mid', mi: 380, dir: 'southwest', flight: true,
     tags: ['Outdoors', 'Quiet', 'Art', 'Food'],
     wx: 'High 66, low 45. Sunny, cool mornings.', pack: 'Trail shoes, layers, a swimsuit just in case.', meet: 'Reagan National, Terminal 2, 6:15 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -780,7 +815,7 @@ const DEST = [
       ['Saturday', [['9:30 AM', 'Rafting on the French Broad', 'Half day, gear and guide included.', 0], ['6:30 PM', 'Private fly-fishing evening', 'Gear and guide included.', 2], ['9:00 PM', 'Live music in West Asheville', 'Two venues picked for you.', 0]]],
       ['Sunday', [['6:45 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['3:10 PM', 'Flight home', 'Back in DC before dinner.', 0]]]
     ] },
-  { id: 'acad', clue: 'You could be among the first people in the country to see the sunrise.', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
+  { id: 'acad', c1: 'Salt air, granite, and very fresh seafood.', c3: 'Your national park sits mostly on an island.', clue: 'You could be among the first people in the country to see the sunrise.', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 63, low 47. Fog early, clear by noon.', pack: 'Layers, a windproof shell, shoes that can get wet.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -789,7 +824,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Guided sea kayak', 'Half day, gear included.', 0], ['2:00 PM', 'E-bikes on the carriage roads', 'Bikes delivered to your stay.', 0], ['6:30 PM', 'Private sunset sail', 'Just your group and a captain.', 2]]],
       ['Sunday', [['9:00 AM', 'Schoodic Peninsula drive', 'The quiet side of the park.', 0], ['3:40 PM', 'Flight home', 'Back in DC by evening.', 0]]]
     ] },
-  { id: 'nola', clue: 'The music starts after dark and does not stop.', code: 'MSY', name: 'New Orleans', state: 'Louisiana', dot: 'New Orleans', ring: 'far', mi: 965, dir: 'southwest', flight: true,
+  { id: 'nola', c1: 'Come hungry. You may leave with powdered sugar on your shirt.', c3: 'The streetcars here have been running since 1835.', clue: 'The music starts after dark and does not stop.', code: 'MSY', name: 'New Orleans', state: 'Louisiana', dot: 'New Orleans', ring: 'far', mi: 965, dir: 'southwest', flight: true,
     tags: ['Food', 'Live music', 'Nightlife', 'History', 'Art'],
     wx: 'High 78, low 64. Warm and humid.', pack: 'Light clothes, comfortable shoes, room in your bag.', meet: 'Reagan National, Terminal 2, 5:45 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -799,7 +834,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Swamp kayak tour', 'Transport, boats, and guide booked.', 0], ['3:00 PM', 'Private Creole cooking class', 'Just your group, then you eat it.', 2], ['8:00 PM', 'Preservation Hall', 'Seats reserved.', 0]]],
       ['Sunday', [['10:00 AM', 'City Park and the sculpture garden', 'Easy last morning.', 0], ['4:20 PM', 'Flight home', 'Back in DC by 8:00 PM.', 0]]]
     ] },
-  { id: 'keys', clue: 'You will drive over more water than land.', code: 'EYW', name: 'Florida Keys', state: 'Florida', dot: 'Key West', ring: 'far', mi: 1029, dir: 'south', flight: true,
+  { id: 'keys', c1: 'You will not need a jacket.', c3: 'The road ends at the southernmost point in the continental United States.', clue: 'You will drive over more water than land.', code: 'EYW', name: 'Florida Keys', state: 'Florida', dot: 'Key West', ring: 'far', mi: 1029, dir: 'south', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 82, low 73. Sunny, light breeze.', pack: 'Swimsuit, reef-safe sunscreen, sandals, a hat.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
@@ -812,7 +847,7 @@ const DEST = [
 ];
 
 const S = { ring: 'near', tier: 'silver', travelers: 2, home: 'Washington, DC', mode: 'surprise', city: 'pit',
-  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172', reveal: 'app', gift: false };
+  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172', reveal: 'app', gift: false, clues: 0 };
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -844,7 +879,7 @@ function buildMap() {
   s += `<g class="rose" transform="translate(668,74)"><circle r="22"/><line x1="-28" x2="28"/><line y1="-28" y2="28"/><path d="M0,-30L5,-6L0,-10L-5,-6Z"/><text y="-36" text-anchor="middle">N</text></g>`;
   MAP.dots.forEach(d => { s += `<circle class="dot" data-ring="${d.ring}" data-name="${esc(d.name)}" cx="${d.x}" cy="${d.y}" r="3.2"/>`; });
   s += `<g class="picked" id="picked"></g>`;
-  s += `<g class="home"><circle class="h2" cx="${MAP.CX}" cy="${MAP.CY}" r="9"/><circle class="h1" cx="${MAP.CX}" cy="${MAP.CY}" r="4.5"/><text x="${MAP.CX + 16}" y="${MAP.CY - 12}">Washington, DC</text></g>`;
+  s += `<g class="home"><circle class="ping" cx="${MAP.CX}" cy="${MAP.CY}" r="9"/><circle class="h2" cx="${MAP.CX}" cy="${MAP.CY}" r="9"/><circle class="h1" cx="${MAP.CX}" cy="${MAP.CY}" r="4.5"/><text x="${MAP.CX + 16}" y="${MAP.CY - 12}">Washington, DC</text></g>`;
   s += `</svg>`;
   $('#map').innerHTML = s;
   $$('#map .band').forEach(b => b.addEventListener('click', () => setRing(b.dataset.ring)));
@@ -861,7 +896,9 @@ function paintRing() {
   const widths = [64, 42, 78, 50];
   $('#rc-bars').innerHTML = widths.map(w => `<i class="bar" style="width:${w}px"></i>`).join('') + `<span class="n">${n} destinations in play</span>`;
 }
+function unseal() { S.sealed = false; S.opened = false; S.clues = 0; routeKey = ''; }
 function setRing(k) {
+  if (S.sealed && k !== S.ring) unseal();
   S.ring = k;
   if (S.mode === 'city' && DEST.find(d => d.id === S.city).ring !== k) S.city = DEST.find(d => d.ring === k).id;
   renderAll();
@@ -875,13 +912,19 @@ function renderPricing() {
       Object.keys(RINGS).map(k => `<td><button type="button" class="pcell" data-ring="${k}" data-tier="${t}" aria-pressed="${S.ring === k && S.tier === t}" aria-label="${T.name}, ${RINGS[k].title}, ${money(PRICE[k][t])} per person"><b>${money(PRICE[k][t])}</b><span>per person</span></button></td>`).join('') + `</tr>`;
   }).join('');
   $$('#ptbody .pcell').forEach(b => b.addEventListener('click', () => {
-    S.ring = b.dataset.ring; S.tier = b.dataset.tier; S.sealed = false; S.step = Math.max(S.step, 0);
+    S.ring = b.dataset.ring; S.tier = b.dataset.tier; unseal();
     renderAll(); $('#build').scrollIntoView();
   }));
 }
 
 /* ---------- Destination logic ---------- */
-function blocked(d) { return S.block.some(b => d.name.toLowerCase().includes(b.toLowerCase()) || b.toLowerCase().includes(d.name.toLowerCase())); }
+function blocked(d) {
+  const hay = [d.name, d.dot, d.state].map(x => x.toLowerCase());
+  return S.block.some(b => { b = b.toLowerCase(); return b.length > 2 && hay.some(h => h.includes(b) || b.includes(h)); });
+}
+function allBlocked() { return S.mode === 'surprise' && DEST.filter(d => d.ring === S.ring).every(blocked); }
+function cantSeal() { return flightConflict() || allBlocked(); }
+const BLOCK_MSG = 'Every sample trip in this ring is on your blocklist. This demo holds two per ring. Unblock one or choose another ring.';
 function pickDest() {
   if (S.mode === 'city') return DEST.find(d => d.id === S.city);
   let c = DEST.filter(d => d.ring === S.ring);
@@ -894,8 +937,19 @@ function flightConflict() { return S.limits.includes('No flights') && S.ring !==
 
 /* ---------- Builder ---------- */
 const STEPS = ['Who is going', 'How far', 'How well', 'What you like', 'When'];
+function focusKey(el) {
+  if (el.id) return '#' + el.id;
+  const k = Object.keys(el.dataset)[0];
+  return k ? `[data-${k}="${el.dataset[k].replace(/["\\]/g, '\\$&')}"]` : '';
+}
+function clueBlock(d) {
+  if (S.mode === 'city') return '';
+  const all = [d.c1, d.clue, d.c3];
+  return `<div class="clues" aria-live="polite">${all.slice(0, S.clues).map((c, i) => `<p><b>Clue ${i + 1} of 3</b>${c}</p>`).join('')}</div>` +
+    (S.clues < 3 ? `<button type="button" class="btn small ghost clue-btn" id="clue-next">${S.clues ? 'Send the next clue' : 'Send me the first clue'}</button>` : '');
+}
 function renderPanel() {
-  const p = $('#panel');
+  const p = $('#panel'), ae = document.activeElement, fk = ae && p.contains(ae) ? focusKey(ae) : '';
   if (S.sealed) {
     const d = pickDest();
     p.className = 'panel sealed';
@@ -904,14 +958,15 @@ function renderPanel() {
       <ol>
         <li><span>Today</span><span>You get a receipt for ${money(PRICE[S.ring][S.tier] * S.travelers)}. That is the last number you will see from us.</span></li>
         <li><span>Within 24 hours</span><span>You get a sealed proposal: exact dates in ${S.month}, departure times, and the style of the trip. Approve it or ask for one redo.</span></li>
-        <li><span>While you wait</span><span>Three clues, one at a time.${S.gift ? ' They go to the person you are gifting.' : ''}</span></li>
+        <li><span>While you wait</span><div>Three clues, one at a time.${S.gift ? ' They go to the person you are gifting.' : ''}${clueBlock(d)}</div></li>
         <li><span>7 days out</span><span>The hint card arrives: forecast, packing list, and meeting point.${S.reveal === 'mail' ? ' The paper envelope follows by mail. No peeking.' : ''}</span></li>
         <li><span>Departure day</span><span>${S.mode === 'city' ? 'Your ' + esc(d.name) + ' itinerary unlocks.' : 'The envelope unlocks.'}</span></li>
       </ol>
       <div class="navrow"><button type="button" class="btn" id="jump">Skip ahead to departure day</button><button type="button" class="btn ghost" id="edit">Change this trip</button></div>
       <span class="demo-tag">The skip button is here for the demo. Real travelers wait.</span>`;
     $('#jump').onclick = () => { $('#reveal').scrollIntoView(); };
-    $('#edit').onclick = () => { S.sealed = false; S.opened = false; routeKey = ''; S.step = 0; renderAll(); };
+    $('#edit').onclick = () => { unseal(); S.step = 0; renderAll(); };
+    if ($('#clue-next')) $('#clue-next').onclick = () => { S.clues++; renderPanel(); renderReveal(); const b = $('#clue-next'); if (b) b.focus({ preventScroll: true }); };
     return;
   }
   p.className = 'panel';
@@ -920,7 +975,7 @@ function renderPanel() {
     body = `<div class="field"><label for="f-home">Home base</label>
       <select id="f-home">${['Washington, DC', 'Arlington, VA', 'Alexandria, VA', 'Silver Spring, MD', 'Bethesda, MD', 'Baltimore, MD'].map(h => `<option${h === S.home ? ' selected' : ''}>${h}</option>`).join('')}</select></div>
       <div class="field"><span class="lab" id="lab-trav">Travelers</span>
-      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div></div>
+      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div><p class="stepper-note">Prices assume two people sharing a room.</p></div>
       <div class="field"><span class="lab">Who is it for?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <button type="button" class="opt" data-gift="0" aria-pressed="${!S.gift}"><b>Me or us</b><span>You travel. You get the clues and the envelope.</span></button>
         <button type="button" class="opt" data-gift="1" aria-pressed="${S.gift}"><b>A gift</b><span>Birthday, anniversary, graduation. They get the envelope.</span></button></div></div>
@@ -946,6 +1001,7 @@ function renderPanel() {
       S.block.map(b => `<button type="button" class="chip block" data-unblock="${esc(b)}" aria-label="Unblock ${esc(b)}">${esc(b)}</button>`).join('') +
       BLOCK_SUGGEST.filter(b => !S.block.includes(b)).map(b => `<button type="button" class="chip" data-block="${b}">${b}</button>`).join('') + `</div></div>`;
     if (flightConflict()) body += `<p class="err" role="alert">Trips past 250 miles need a flight. Remove "No flights" or go back and choose the closest ring.</p>`;
+    if (allBlocked()) body += `<p class="err" role="alert">${BLOCK_MSG}</p>`;
   } else {
     body = `<div class="field"><span class="lab">Which month in 2027?</span><div class="chips">` +
       MONTHS.map(m => `<button type="button" class="chip" data-month="${m}" aria-pressed="${S.month === m}">${m}</button>`).join('') + `</div></div>
@@ -954,18 +1010,21 @@ function renderPanel() {
         <button type="button" class="opt" data-reveal="mail" aria-pressed="${S.reveal === 'mail'}"><b>Paper envelope</b><span>Mailed to your door a few days before. Open it at the gate.</span></button></div></div>
       <p class="help" style="margin-top:18px">We confirm exact dates within 3 days. ${RINGS[S.ring].days} days, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}, around a weekend.</p>`;
     if (flightConflict()) body += `<p class="err" role="alert">Trips past 250 miles need a flight. Go back and remove "No flights" or choose the closest ring.</p>`;
+    if (allBlocked()) body += `<p class="err" role="alert">${BLOCK_MSG}</p>`;
   }
   const last = S.step === STEPS.length - 1, total = PRICE[S.ring][S.tier] * S.travelers;
   p.innerHTML = `<div class="progress" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i < S.step ? 'done' : i === S.step ? 'now' : ''}"></i>`).join('')}</div>
-    <span class="stepcount">Step ${S.step + 1} of ${STEPS.length}</span><h3>${STEPS[S.step]}</h3>${body}
+    <span class="stepcount">Step ${S.step + 1} of ${STEPS.length}</span><h3 tabindex="-1">${STEPS[S.step]}</h3>${body}
     <div class="navrow"><button type="button" class="btn ghost" id="back"${S.step === 0 ? ' disabled' : ''}>Back</button>
-    <button type="button" class="btn" id="next"${last && flightConflict() ? ' disabled' : ''}>${last ? 'Seal this trip for ' + money(total) : 'Next'}</button></div>`;
+    <button type="button" class="btn" id="next"${last && cantSeal() ? ' disabled' : ''}>${last ? 'Seal this trip for ' + money(total) : 'Next'}</button></div>
+    <p class="running">Total so far <b>${money(total)}</b> for ${S.travelers} ${S.travelers === 1 ? 'traveler' : 'travelers'}</p>`;
 
-  $('#back').onclick = () => { if (S.step > 0) { S.step--; renderPanel(); } };
+  const headFocus = () => { const h = $('h3', p); if (h) h.focus({ preventScroll: true }); };
+  $('#back').onclick = () => { if (S.step > 0) { S.step--; renderPanel(); headFocus(); } };
   $('#next').onclick = () => {
-    if (!last) { S.step++; renderPanel(); return; }
-    if (flightConflict()) return;
-    S.sealed = true; S.opened = false; S.code = 'UC-' + (1000 + Math.floor(Math.random() * 9000));
+    if (!last) { S.step++; renderPanel(); headFocus(); return; }
+    if (cantSeal()) return;
+    S.sealed = true; S.opened = false; S.clues = 0; S.code = 'UC-' + (1000 + Math.floor(Math.random() * 9000));
     renderAll(); $('#build').scrollIntoView();
   };
   const on = (sel, fn) => $$(sel, p).forEach(el => el.addEventListener('click', () => fn(el)));
@@ -979,13 +1038,26 @@ function renderPanel() {
   on('[data-limit]', el => { const v = el.dataset.limit; S.limits = S.limits.includes(v) ? S.limits.filter(x => x !== v) : S.limits.concat(v); renderAll(); });
   on('[data-block]', el => { S.block.push(el.dataset.block); renderAll(); });
   on('[data-unblock]', el => { S.block = S.block.filter(x => x !== el.dataset.unblock); renderAll(); });
-  const add = () => { const v = $('#f-block').value.trim(); if (v && !S.block.includes(v)) { S.block.push(v); renderAll(); } };
+  const add = () => { const v = $('#f-block').value.trim().slice(0, 30); if (v.length > 1 && !S.block.some(b => b.toLowerCase() === v.toLowerCase())) { S.block.push(v); renderAll(); } };
   if ($('#b-add')) { $('#b-add').onclick = add; $('#f-block').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); add(); } }; }
   on('[data-gift]', el => { S.gift = el.dataset.gift === '1'; renderPanel(); renderTicket(); });
   on('[data-reveal]', el => { S.reveal = el.dataset.reveal; renderPanel(); renderTicket(); });
   on('[data-month]', el => { S.month = el.dataset.month; renderPanel(); renderTicket(); });
+  if (fk) { let el = null; try { el = p.querySelector(fk); } catch (e) {} if (el && !el.disabled) el.focus({ preventScroll: true }); }
 }
 
+let lastTotal = 0;
+function tween(el, a, b) {
+  if (!el || !a || a === b || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now();
+  setTimeout(() => { if (el.isConnected) el.textContent = money(b); }, 600);
+  (function f(now) {
+    if (!el.isConnected) return;
+    const t = Math.min(1, Math.max(0, (now - t0) / 450)), e = 1 - Math.pow(1 - t, 3);
+    el.textContent = money(Math.round(a + (b - a) * e));
+    if (t < 1) requestAnimationFrame(f);
+  })(t0);
+}
 function renderTicket() {
   const d = pickDest(), total = PRICE[S.ring][S.tier] * S.travelers;
   const toCell = S.mode === 'city'
@@ -1006,34 +1078,41 @@ function renderTicket() {
         <div style="grid-column:1/-1"><dt>Stay</dt><dd>${TIERS[S.tier].stay}, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}</dd></div>
       </dl></div>
     <div class="tear"></div>
-    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}</span><b>${money(total)}</b></div>
+    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}</span><b id="t-total">${money(total)}</b></div>
     <p class="pay4">or <b>4 payments of ${money(Math.ceil(total / 4))}</b>, all before you travel</p>
     <p class="incl">Travel, hotel, daily allowance, and activities included.</p>
     <details class="split"${S.splitOpen ? ' open' : ''}><summary>See where your ${money(PRICE[S.ring][S.tier])} goes</summary><div class="rows">` +
       (b => b.rows.map((r, i) => `<div class="row${i === b.rows.length - 1 ? ' us' : ''}"><span>${r[0]}</span><span>${money(r[1])}</span><i><b style="width:${(r[1] / b.price * 100).toFixed(1)}%"></b></i></div>`).join(''))(breakdown(S.ring, S.tier)) +
       `</div><p>Per person, two sharing a room. We show this because a price is easier to trust when you can see inside it.</p></details></div>`;
   const sp = $('#ticket .split'); if (sp) sp.addEventListener('toggle', () => { S.splitOpen = sp.open; });
+  tween($('#t-total'), lastTotal, total); lastTotal = total;
 }
 
 /* ---------- Reveal ---------- */
 function renderReveal() {
   const d = pickDest(), rank = TIERS[S.tier].rank;
-  $('#reveal-sub').textContent = S.sealed
+  $('#reveal-sub').textContent = S.opened
+    ? `Trip ${S.code}. The envelope is open. Your full itinerary is below.`
+    : S.sealed
     ? `Trip ${S.code}. You have had the hint card for a week. Now the envelope unlocks.`
     : 'This is what a traveler sees on the morning they leave. The envelope stays locked until a trip is sealed, because nobody finds out early.';
   const note = (when, h, p, cls) => `<div class="note${cls || ''}"><div class="top"><b>Uncharted</b><span>${when}</span></div><h4>${h}</h4><p>${p}</p></div>`;
   $('#hints').innerHTML =
     note('now', S.opened ? 'Envelope opened' : S.sealed ? 'Your envelope is ready' : 'Envelope locked', S.opened ? 'Have a great trip. The trip line is open all day and night.' : S.sealed ? 'Open it when you are ready to find out.' : 'Seal a trip and it unlocks on departure day.', ' now') +
     note('yesterday', 'Be at: ' + d.meet, d.meetNote) +
-    note('3 days ago', 'Clue 2 of 3', d.clue) +
+    (S.sealed ? note('2 days ago', 'Clue 3 of 3', d.c3) : note('3 days ago', 'Clue 2 of 3', d.clue)) +
     note('7 days ago', 'What to pack', d.pack) +
     note('7 days ago', 'Forecast where you are going', d.wx + ' (Sample forecast.)');
-  $('#l-pre').textContent = S.mode === 'city' ? 'Your weekend in' : 'You are going to';
-  $('#l-name').textContent = d.name;
-  $('#l-st').textContent = d.state;
-  $('#l-dist').textContent = `${d.mi.toLocaleString("en-US")} miles ${d.dir} of DC`;
+  /* The letter stays empty until a trip is sealed, so the name is never in the page early. */
+  $('#l-pre').textContent = !S.sealed ? '' : S.mode === 'city' ? 'Your trip to' : 'You are going to';
+  $('#l-name').textContent = S.sealed ? d.name : '';
+  $('#l-st').textContent = S.sealed ? d.state : '';
+  $('#l-dist').textContent = S.sealed ? `${d.mi.toLocaleString("en-US")} miles ${d.dir} of DC` : '';
+  $('#env .letter').setAttribute('aria-hidden', String(!S.opened));
   $('#env').classList.toggle('open', S.opened);
+  $('#env').classList.toggle('ready', S.sealed && !S.opened);
   $('#open-env').hidden = S.opened || !S.sealed; $('#reseal').hidden = !S.opened; $('#locked').hidden = S.sealed;
+  $('#see-itin').hidden = !S.opened; $('#new-trip').hidden = !S.opened;
   const it = $('#itin');
   $('#after').hidden = !S.opened;
   if (S.opened) {
@@ -1096,30 +1175,37 @@ function confetti() {
     requestAnimationFrame(f);
   })(t0);
 }
+let opening = false;
 function openEnvelope() {
-  const seal = $('#seal'), btn = $('#open-env'), svg = seal.innerHTML;
-  const finish = () => { seal.innerHTML = svg; btn.disabled = false; S.opened = true; renderAll(); setTimeout(confetti, 500); };
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return finish();
-  btn.disabled = true; let n = 3;
-  (function tick() { if (n === 0) return finish(); seal.innerHTML = `<b>${n}</b>`; n--; setTimeout(tick, 650); })();
+  if (opening || !S.sealed || S.opened) return;
+  const seal = $('#seal'), btn = $('#open-env'), env = $('#env'), svg = seal.innerHTML, code = S.code;
+  const live = () => S.sealed && !S.opened && S.code === code;
+  const done = ok => {
+    opening = false; seal.innerHTML = svg; btn.disabled = false; env.classList.remove('counting');
+    if (!ok) return;
+    S.opened = true; renderAll(); setTimeout(() => { if (S.opened) confetti(); }, 500);
+  };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return done(true);
+  opening = true; btn.disabled = true; env.classList.add('counting'); let n = 3;
+  /* If the trip is changed mid-countdown, stop. Nothing opens for an unsealed trip. */
+  (function tick() { if (!live()) return done(false); if (n === 0) return done(true); seal.innerHTML = `<b>${n}</b>`; n--; setTimeout(tick, 650); })();
 }
 
 /* ---------- Sample envelopes ---------- */
-const unsealed = {};
 function renderStubs() {
-  $('#stubs').innerHTML = DEST.map(d => `<button type="button" class="stub" data-stub="${d.id}" aria-pressed="${!!unsealed[d.id]}">
-    <span class="band">${RINGS[d.ring].title}</span>
-    <span class="where"><i class="bar"></i>${unsealed[d.id] ? `<span class="clue">${d.clue}</span>` : `<span class="hint">Tap for a clue</span>`}</span>
+  $('#stubs').innerHTML = DEST.map(d => `<button type="button" class="stub" data-stub="${d.id}" aria-pressed="false">
+    <span class="sring">${RINGS[d.ring].title}</span>
+    <span class="where"><i class="bar"></i><span class="tap">Tap for a clue</span><span class="clue">${d.clue}</span></span>
     <span class="tags">${d.tags.slice(0, 3).map(t => `<span>${t}</span>`).join('')}</span>
     <span class="foot"><span>${RINGS[d.ring].days} days</span><span>from <b>${money(PRICE[d.ring].silver)}</b></span></span></button>`).join('');
-  $$('#stubs .stub').forEach(b => b.addEventListener('click', () => { unsealed[b.dataset.stub] = !unsealed[b.dataset.stub]; const x = $('#stubs').scrollLeft; renderStubs(); $('#stubs').scrollLeft = x; }));
+  $$('#stubs .stub').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
 }
 
 function surpriseMe() {
   const pick = a => a[Math.floor(Math.random() * a.length)];
   S.mode = 'surprise'; S.ring = pick(['near', 'near', 'mid', 'mid', 'far']); S.tier = pick(['silver', 'silver', 'gold']);
   S.vibes = VIBES.slice().sort(() => Math.random() - .5).slice(0, 2); S.limits = []; S.block = []; S.month = pick(MONTHS); S.travelers = 2;
-  S.sealed = true; S.opened = false; S.code = 'UC-' + (1000 + Math.floor(Math.random() * 9000));
+  S.gift = false; S.sealed = true; S.opened = false; S.clues = 0; routeKey = ''; S.code = 'UC-' + (1000 + Math.floor(Math.random() * 9000));
   renderAll(); $('#build').scrollIntoView();
 }
 
@@ -1128,10 +1214,16 @@ function renderAll() { paintRing(); renderPricing(); renderPanel(); renderTicket
 buildMap();
 $$('.seg button').forEach(b => b.addEventListener('click', () => setRing(b.dataset.ring)));
 $('#open-env').onclick = openEnvelope;
+$('#env').onclick = openEnvelope;
+$('#new-trip').onclick = () => {
+  unseal();
+  Object.assign(S, { ring: 'near', tier: 'silver', travelers: 2, mode: 'surprise', city: 'pit', vibes: [], limits: [], block: [], month: 'April', step: 0, reveal: 'app', gift: false });
+  renderAll(); $('#build').scrollIntoView();
+};
 $('#reseal').onclick = () => { S.opened = false; routeKey = ''; renderAll(); };
 $('#surprise').onclick = surpriseMe;
 $('#wl').addEventListener('submit', e => { e.preventDefault(); const v = $('#wl-email').value.trim();
-  if (!/^\S+@\S+\.\S+$/.test(v)) { $('#wl-email').focus(); $('#wl-email').placeholder = 'Enter a full email address'; return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $('#wl-err').hidden = false; $('#wl-email').setAttribute('aria-invalid', 'true'); $('#wl-email').focus(); return; }
   $('#wl').outerHTML = '<div class="wl-done">You are on the list. This is a prototype, so nothing was sent.</div>'; });
 renderStubs();
 function setScheme(k) {
@@ -1143,8 +1235,22 @@ $$('.schemes button').forEach(b => b.addEventListener('click', () => setScheme(b
 let saved = 'chart'; try { saved = localStorage.getItem('uncharted-scheme') || 'chart'; } catch (e) {}
 const hs = (location.hash || '').replace('#', ''); if (['chart', 'sunset', 'evergreen', 'electric', 'midnight'].includes(hs)) saved = hs;
 setScheme(saved);
-$('#go-citypick').onclick = () => { S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.sealed = false; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
+$('#go-citypick').onclick = () => { unseal(); S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
 renderAll();
+
+/* ---------- Page polish: scroll progress and sections that ease in ---------- */
+(function () {
+  const bar = $('#sprog'); let queued = false;
+  const upd = () => { queued = false; const max = document.documentElement.scrollHeight - innerHeight; bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`; };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(upd); } }, { passive: true });
+  addEventListener('resize', upd); upd();
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -6% 0px' });
+  $$('.sec-head, .steps li, .stat, .promises > div, .net .cols > div, .ptable-wrap, .citypick .wrap > *, .faq details, .closer .wrap > *').forEach(el => {
+    el.style.transitionDelay = Math.min(Array.from(el.parentNode.children).indexOf(el), 4) * 70 + 'ms';
+    el.classList.add('rv'); io.observe(el);
+  });
+})();
 </script>
 </body>
 </html>
