@@ -17,6 +17,8 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - Prices per person, two sharing a room. Silver / Gold / Platinum: 589 / 1269 / 2549, 1019 / 1889 / 3619, 1439 / 2489 / 4699.
 - Price = cost / (1 - 3% card fee - 25% margin), rounded up to end in 9. Cost inputs are in the `COST` object in the template.
 - In the JS these live in `RINGS`, `TIERS`, `PRICE`, `COST`, `DEST`.
+- Solo room charge (team chose this on Dec 1, 2026, numbers still to confirm): a traveler without a roommate pays the other half of the room, `soloFee()` = room cost x nights / 2, divided by 0.72, rounded up to end in 9. It applies once when the traveler count is odd.
+- Home base: Baltimore flies from BWI, every other home from Reagan National (`HOMES`, `AIRPORTS`). Rings are still measured from DC.
 
 ## Rules
 - Never show a destination name before a trip is sealed. Sample envelopes give clues only. The reveal happens only after "Seal this trip". City Pick (traveler chooses the city) is the one exception.
@@ -28,4 +30,4 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - Changing the ring, or any price cell, after sealing unseals the trip (`unseal()`). A sealed trip never changes destination silently.
 
 ## Invented features the team still needs to confirm
-Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the six sample destinations and itineraries, the three clues per destination (`c1`, `clue`, `c3` in `DEST`), "4 minutes" to build a trip.
+Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the solo room charge amounts, the twelve sample destinations and itineraries, the three clues per destination (`c1`, `clue`, `c3` in `DEST`), "4 minutes" to build a trip.

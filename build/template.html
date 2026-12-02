@@ -422,6 +422,12 @@ footer b { color: var(--on-deep); }
 .wl-done { font-size: 19px; font-weight: 700; color: var(--on-deep); background: var(--deep); padding: 14px 22px; border-radius: 14px; }
 
 /* ===== v3 ===== */
+.menu-btn { display: none; flex: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; }
+.menu-btn svg { width: 20px; height: 20px; }
+.menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
+.solo-line { margin-top: 6px; font-size: 14.5px; color: var(--deep-mute); }
+.solo-line b { color: var(--on-deep); }
+@media (max-width: 360px) { .nav .btn.small { padding: 9px 12px; font-size: 14px; } .mark { font-size: 20px; gap: 7px; } }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
 .skip:focus { left: 8px; }
 .sprog { position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--magenta); transform: scaleX(0); transform-origin: left; pointer-events: none; }
@@ -466,8 +472,13 @@ footer b { color: var(--on-deep); }
 
 @media (max-width: 900px) {
   section { padding: 64px 0; }
-  .nav nav { display: none; }
+  .nav .wrap { gap: 8px; }
   .nav .btn { margin-left: auto; }
+  .menu-btn { display: inline-flex; }
+  .nav nav { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 0; flex-direction: column; gap: 0; background: var(--paper); border-bottom: 1px solid var(--ink); padding: 4px 24px 12px; font-size: 18px; font-weight: 600; box-shadow: 0 14px 24px rgba(0,0,0,.18); }
+  .nav nav.open { display: flex; }
+  .nav nav a { padding: 15px 0; border-bottom: 1px solid var(--line); }
+  .nav nav a:last-child { border-bottom: 0; }
   .hero .wrap, .sec-head, .why .grid, .citypick .wrap, .builder .grid, .reveal .grid, .faq .grid { grid-template-columns: minmax(0, 1fr); }
   .hero .wrap { padding-top: 36px; padding-bottom: 28px; }
   .mapbox { margin: 0 -24px; }
@@ -514,13 +525,14 @@ footer b { color: var(--on-deep); }
       <svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11.5" fill="none" stroke="#D1246E" stroke-width="1.6" stroke-dasharray="1.5 3.2" stroke-linecap="round"/><circle cx="13" cy="13" r="6.5" fill="none" stroke="#D1246E" stroke-width="1.6"/><circle cx="13" cy="13" r="2.4" fill="#10303A"/></svg>
       Uncharted
     </a>
-    <nav aria-label="Sections">
+    <nav aria-label="Sections" id="site-nav">
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
       <a href="#reveal">The reveal</a>
       <a href="#faq">Questions</a>
     </nav>
     <a class="btn small" href="#build">Build my trip</a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-label="Menu" aria-controls="site-nav" aria-expanded="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 6h14M3 10h14M3 14h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   </div>
   <div class="sprog" id="sprog" aria-hidden="true"></div>
 </header>
@@ -652,14 +664,14 @@ footer b { color: var(--on-deep); }
         <tbody id="ptbody"></tbody>
       </table>
     </div>
-    <p class="pnote">Choose any price to start a trip with it. Prices are per person for two travelers sharing a room, and include travel, hotel, a daily food allowance, local transport, activities, and the reveal.</p>
+    <p class="pnote">Choose any price to start a trip with it. Prices are per person for two travelers sharing a room, and include travel, hotel, a daily food allowance, local transport, activities, and the reveal. A traveler without a roommate pays a solo room charge, shown before you pay.</p>
   </div>
 </section>
 
 <section class="drawer">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Six envelopes from our drawer.</h2>
+      <h2>Twelve envelopes from our drawer.</h2>
       <p>Sample trips, still sealed. Tap one for a clue. The destination stays hidden until departure day.</p>
     </div>
     <div class="stubs" id="stubs"></div>
@@ -723,7 +735,7 @@ footer b { color: var(--on-deep); }
     <div>
       <details open><summary>What if you send me somewhere I have already been?</summary><p>Add it to your blocklist when you build the trip. We never book a blocked city, and you can block as many as you like.</p></details>
       <details><summary>When do I find out where I am going?</summary><p>On departure day, at the time printed on your hint card. A week earlier you get the forecast, a packing list, and your meeting point, so you can prepare without knowing.</p></details>
-      <details><summary>Is the price really final?</summary><p>Yes. It covers travel, your hotel, a daily food allowance, local transport, and every activity in your itinerary. Prices assume two travelers sharing a room. Anything you spend past your allowance is the only extra.</p></details>
+      <details><summary>Is the price really final?</summary><p>Yes. It covers travel, your hotel, a daily food allowance, local transport, and every activity in your itinerary. Prices assume two travelers sharing a room. A traveler without a roommate pays a solo room charge, and you see it in the total before you pay. Anything you spend past your allowance is the only extra.</p></details>
       <details><summary>What if I need to cancel?</summary><p>Cancel up to 14 days before departure for a full refund. After that you get trip credit, because by then we have paid for your seats and rooms.</p></details>
       <details><summary>Do I need a passport?</summary><p>No. Every trip is inside the United States for now, starting with departures from Maryland, DC, and Virginia.</p></details>
       <details><summary>What if something goes wrong while I am away?</summary><p>Call or text the 24/7 trip line on your itinerary. A person picks up, and we handle the rebooking.</p></details>
@@ -784,6 +796,18 @@ function breakdown(ring, tier) {
   rows.push(['Card fees and what Uncharted keeps', price - cost]);
   return { rows, price };
 }
+/* Solo room charge: the other half of the room, priced with the same formula as everything else. */
+function up9(x) { let n = Math.ceil(x); while (n % 10 !== 9) n++; return n; }
+function soloFee(ring, tier) { return up9(COST.room[tier] * RINGS[ring].nights / 2 / (1 - 0.03 - 0.25)); }
+function tripTotal() { return PRICE[S.ring][S.tier] * S.travelers + (S.travelers % 2 ? soloFee(S.ring, S.tier) : 0); }
+/* Home base decides the airport. Distance rings are always measured from DC, like the financial model. */
+const HOMES = { 'Washington, DC': 'dca', 'Arlington, VA': 'dca', 'Alexandria, VA': 'dca', 'Silver Spring, MD': 'dca', 'Bethesda, MD': 'dca', 'Baltimore, MD': 'bwi' };
+const AIRPORTS = {
+  dca: { code: 'WAS', name: 'Reagan National, Terminal 2', short: 'Reagan National' },
+  bwi: { code: 'BWI', name: 'BWI Marshall, main terminal', short: 'BWI Marshall' }
+};
+const airport = () => AIRPORTS[HOMES[S.home] || 'dca'];
+const meetAt = d => d.meet.replace('Reagan National, Terminal 2', airport().name);
 const VIBES = ['Food', 'Outdoors', 'Art', 'History', 'Live music', 'Nightlife', 'Quiet', 'Thrills'];
 const LIMITS = ['No flights', 'No heights', 'Vegetarian', 'Halal', 'Step-free access'];
 const MONTHS = ['March', 'April', 'May', 'June', 'July', 'August'];
@@ -813,7 +837,7 @@ const DEST = [
       ['Thursday', [['7:20 AM', 'Morning flight', 'Seats assigned together.', 0], ['1:00 PM', 'River Arts District studio walk', 'Self-guided, with our map.', 0], ['7:00 PM', 'Dinner downtown', 'Table reserved and prepaid.', 1]]],
       ['Friday', [['8:30 AM', 'Guided hike off the Blue Ridge Parkway', 'Craggy Gardens. Transport included.', 0], ['2:00 PM', 'Biltmore Estate', 'Entry tickets booked.', 0]]],
       ['Saturday', [['9:30 AM', 'Rafting on the French Broad', 'Half day, gear and guide included.', 0], ['6:30 PM', 'Private fly-fishing evening', 'Gear and guide included.', 2], ['9:00 PM', 'Live music in West Asheville', 'Two venues picked for you.', 0]]],
-      ['Sunday', [['6:45 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['3:10 PM', 'Flight home', 'Back in DC before dinner.', 0]]]
+      ['Sunday', [['6:45 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['3:10 PM', 'Flight home', 'Back home before dinner.', 0]]]
     ] },
   { id: 'acad', c1: 'Salt air, granite, and very fresh seafood.', c3: 'Your national park sits mostly on an island.', clue: 'You could be among the first people in the country to see the sunrise.', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
@@ -822,7 +846,7 @@ const DEST = [
       ['Thursday', [['7:30 AM', 'Morning flight, then a rental car', 'About an hour of driving at the other end.', 0], ['2:00 PM', 'Bar Harbor shore path', 'Easy first walk, with lobster roll picks.', 0]]],
       ['Friday', [['4:45 AM', 'Sunrise on Cadillac Mountain', 'Summit road reservation booked.', 0], ['11:00 AM', 'Jordan Pond loop', 'Flat 3.3 miles around the water.', 0], ['7:00 PM', 'Dinner on the harbor', 'Table reserved and prepaid.', 1]]],
       ['Saturday', [['9:00 AM', 'Guided sea kayak', 'Half day, gear included.', 0], ['2:00 PM', 'E-bikes on the carriage roads', 'Bikes delivered to your stay.', 0], ['6:30 PM', 'Private sunset sail', 'Just your group and a captain.', 2]]],
-      ['Sunday', [['9:00 AM', 'Schoodic Peninsula drive', 'The quiet side of the park.', 0], ['3:40 PM', 'Flight home', 'Back in DC by evening.', 0]]]
+      ['Sunday', [['9:00 AM', 'Schoodic Peninsula drive', 'The quiet side of the park.', 0], ['3:40 PM', 'Flight home', 'Back home by evening.', 0]]]
     ] },
   { id: 'nola', c1: 'Come hungry. You may leave with powdered sugar on your shirt.', c3: 'The streetcars here have been running since 1835.', clue: 'The music starts after dark and does not stop.', code: 'MSY', name: 'New Orleans', state: 'Louisiana', dot: 'New Orleans', ring: 'far', mi: 965, dir: 'southwest', flight: true,
     tags: ['Food', 'Live music', 'Nightlife', 'History', 'Art'],
@@ -832,7 +856,7 @@ const DEST = [
       ['Thursday', [['10:00 AM', 'Garden District walk', 'Guided. Streetcar fare included.', 0], ['7:30 PM', 'Dinner Uptown', 'Table reserved and prepaid.', 1]]],
       ['Friday', [['9:00 AM', 'Whitney Plantation museum', 'Transport and entry booked.', 0], ['7:00 PM', 'Jazz cruise on the Mississippi', 'Steamboat seats reserved.', 0]]],
       ['Saturday', [['9:00 AM', 'Swamp kayak tour', 'Transport, boats, and guide booked.', 0], ['3:00 PM', 'Private Creole cooking class', 'Just your group, then you eat it.', 2], ['8:00 PM', 'Preservation Hall', 'Seats reserved.', 0]]],
-      ['Sunday', [['10:00 AM', 'City Park and the sculpture garden', 'Easy last morning.', 0], ['4:20 PM', 'Flight home', 'Back in DC by 8:00 PM.', 0]]]
+      ['Sunday', [['10:00 AM', 'City Park and the sculpture garden', 'Easy last morning.', 0], ['4:20 PM', 'Flight home', 'Back home by 8:00 PM.', 0]]]
     ] },
   { id: 'keys', c1: 'You will not need a jacket.', c3: 'The road ends at the southernmost point in the continental United States.', clue: 'You will drive over more water than land.', code: 'EYW', name: 'Florida Keys', state: 'Florida', dot: 'Key West', ring: 'far', mi: 1029, dir: 'south', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
@@ -842,12 +866,66 @@ const DEST = [
       ['Thursday', [['9:00 AM', 'Snorkel at John Pennekamp Coral Reef', 'Boat trip and gear booked.', 0], ['3:00 PM', 'Mangrove kayak', 'Guided, about 2 hours.', 0]]],
       ['Friday', [['10:00 AM', 'Drive south over the Seven Mile Bridge', 'Stops marked on your route.', 0], ['1:00 PM', 'Bahia Honda State Park', 'Beach afternoon. Entry paid.', 0], ['7:30 PM', 'Sunset at Mallory Square', 'Then dinner, reserved and prepaid.', 1]]],
       ['Saturday', [['8:00 AM', 'Seaplane to Dry Tortugas National Park', 'Private charter. Snorkel gear on board.', 2], ['11:00 AM', 'Hemingway Home', 'Tickets booked.', 0], ['6:00 PM', 'Sunset sail', 'Seats reserved.', 0]]],
-      ['Sunday', [['9:00 AM', 'Breakfast picks', 'Three places near your stay.', 0], ['11:00 AM', 'Drive north and fly home', 'Back in DC by evening.', 0]]]
+      ['Sunday', [['9:00 AM', 'Breakfast picks', 'Three places near your stay.', 0], ['11:00 AM', 'Drive north and fly home', 'Back home by evening.', 0]]]
+    ] },
+  { id: 'phl', c1: 'You can leave the car keys at home.', c3: 'A famous bell here has a crack in it.', clue: 'You will eat a sandwich that people argue about.', code: 'PHL', name: 'Philadelphia', state: 'Pennsylvania', dot: 'Philadelphia', ring: 'near', mi: 123, dir: 'northeast', flight: false,
+    tags: ['Food', 'History', 'Art', 'Live music', 'Nightlife'],
+    wx: 'High 61, low 44. Partly cloudy.', pack: 'Walking shoes, a light jacket, an appetite.', meet: 'Your nearest Amtrak station, 8:00 AM', meetNote: 'Train tickets land in the app the night before. About 2 hours on the rails.',
+    days: [
+      ['Friday', [['8:10 AM', 'Train north', 'Reserved seats. About 2 hours.', 0], ['11:30 AM', 'Reading Terminal Market food walk', 'Guided, five tastings.', 0], ['2:30 PM', 'Independence Hall and the Liberty Bell', 'Timed entry booked.', 0], ['7:30 PM', 'Dinner in Old City', 'Table reserved and prepaid.', 1]]],
+      ['Saturday', [['10:00 AM', 'Philadelphia Museum of Art', 'Tickets booked. Run the steps first.', 0], ['2:00 PM', 'Eastern State Penitentiary', 'Audio tour included.', 0], ['5:30 PM', 'Private guided evening at the Barnes Foundation', 'Just your group and a guide.', 2], ['8:30 PM', 'Live jazz in Center City', 'Seats reserved.', 0]]],
+      ['Sunday', [['10:00 AM', 'Italian Market brunch picks', 'Three places, in walking order.', 0], ['12:30 PM', 'Philadelphia Magic Gardens', 'Tickets booked.', 0], ['3:15 PM', 'Train home', 'Back home before dinner.', 0]]]
+    ] },
+  { id: 'obx', c1: 'Pack sandals and a windbreaker.', c3: 'The tallest brick lighthouse in the country wears black and white stripes.', clue: 'Two brothers made history on the sand here.', code: 'OBX', name: 'Outer Banks', state: 'North Carolina', dot: 'Outer Banks', ring: 'near', mi: 222, dir: 'south', flight: false,
+    tags: ['Outdoors', 'Quiet', 'History'],
+    wx: 'High 67, low 55. Breezy, mostly sunny.', pack: 'Sandals, a windbreaker, a swimsuit, sunscreen.', meet: 'Your front door, 7:00 AM', meetNote: 'A rental car is delivered to you. About 5 hours on the road.',
+    days: [
+      ['Friday', [['7:00 AM', 'Drive to the coast', 'Rental car and gas included.', 0], ['1:30 PM', 'Wright Brothers National Memorial', 'Entry paid.', 0], ['4:30 PM', 'Jockey\'s Ridge dunes at golden hour', 'The tallest sand dunes on the East Coast.', 0], ['7:00 PM', 'Seafood dinner on the sound', 'Table reserved and prepaid.', 1]]],
+      ['Saturday', [['9:00 AM', 'Kayak the salt marsh', 'Guided, about 2 hours.', 0], ['1:00 PM', 'Cape Hatteras Lighthouse', 'A drive down the seashore. Stops marked on your route.', 0], ['6:00 PM', 'Private sunset dolphin cruise', 'Just your group and a captain.', 2]]],
+      ['Sunday', [['8:00 AM', 'Beach morning', 'Chairs and an umbrella set up for you.', 0], ['11:30 AM', 'Lunch picks in Duck', 'Three places on the way out.', 0], ['1:00 PM', 'Drive home', 'Back by early evening.', 0]]]
+    ] },
+  { id: 'chs', c1: 'Bring something nice for dinner.', c3: 'The first shots of the Civil War were fired in this harbor.', clue: 'One street here is a row of pastel houses.', code: 'CHS', name: 'Charleston', state: 'South Carolina', dot: 'Charleston', ring: 'mid', mi: 453, dir: 'south', flight: true,
+    tags: ['Food', 'History', 'Quiet', 'Art'],
+    wx: 'High 74, low 58. Sunny and mild.', pack: 'Light layers, walking shoes, one dinner outfit.', meet: 'Reagan National, Terminal 2, 6:30 AM', meetNote: 'Boarding passes land in the app once you are through security.',
+    days: [
+      ['Thursday', [['7:40 AM', 'Morning flight', 'Seats assigned together.', 0], ['12:30 PM', 'Historic district walk', 'Guided. Rainbow Row and the Battery.', 0], ['7:30 PM', 'Lowcountry dinner', 'Table reserved and prepaid.', 1]]],
+      ['Friday', [['9:30 AM', 'Ferry to Fort Sumter', 'Tickets booked.', 0], ['2:00 PM', 'Charleston City Market', 'Sweetgrass baskets and our snack list.', 0], ['5:30 PM', 'Private harbor sail at sunset', 'Just your group and a captain.', 2]]],
+      ['Saturday', [['9:00 AM', 'Beach morning on Folly Beach', 'Chairs and an umbrella set up for you.', 0], ['3:00 PM', 'Shrimp and grits cooking class', 'Small group. Then you eat it.', 0], ['8:30 PM', 'Live music on King Street', 'Two venues picked for you.', 0]]],
+      ['Sunday', [['9:30 AM', 'Brunch picks', 'Three places near your stay.', 0], ['11:30 AM', 'Angel Oak', 'A live oak that is centuries old.', 0], ['3:30 PM', 'Flight home', 'Back home before dinner.', 0]]]
+    ] },
+  { id: 'chi', c1: 'Bring a layer. The wind here has a reputation.', c3: 'You will see your reflection in a giant silver bean.', clue: 'The pizza here needs a fork.', code: 'CHI', name: 'Chicago', state: 'Illinois', dot: 'Chicago', ring: 'mid', mi: 593, dir: 'northwest', flight: true,
+    tags: ['Food', 'Art', 'Live music', 'Nightlife', 'History'],
+    wx: 'High 59, low 45. Breezy off the lake.', pack: 'A warm layer, walking shoes, something for a night out.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
+    days: [
+      ['Thursday', [['7:10 AM', 'Morning flight', 'Seats assigned together.', 0], ['12:30 PM', 'Deep dish lunch', 'Reserved. Order one size smaller than you think.', 0], ['3:00 PM', 'Architecture river cruise', 'Seats reserved.', 0], ['6:30 PM', 'Private sunset boat on Lake Michigan', 'Just your group and a captain.', 2]]],
+      ['Friday', [['10:00 AM', 'Art Institute of Chicago', 'Tickets booked.', 0], ['2:00 PM', 'Millennium Park and the lakefront', 'Self-guided, with our map.', 0], ['7:30 PM', 'Dinner in the West Loop', 'Table reserved and prepaid.', 1]]],
+      ['Saturday', [['10:00 AM', 'Food tour in Pilsen', 'Guided, five tastings.', 0], ['2:30 PM', 'Field Museum', 'Tickets booked.', 0], ['8:00 PM', 'Blues club night', 'Seats reserved.', 0]]],
+      ['Sunday', [['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['12:00 PM', 'Lincoln Park Zoo and conservatory', 'Free entry. An easy last walk.', 0], ['4:00 PM', 'Flight home', 'Back home by evening.', 0]]]
+    ] },
+  { id: 'mia', c1: 'Leave the sweaters at home.', c3: 'Order a cafecito at a walk-up window.', clue: 'The buildings by the beach look like pastel ice cream.', code: 'MIA', name: 'Miami', state: 'Florida', dot: 'Miami', ring: 'far', mi: 927, dir: 'south', flight: true,
+    tags: ['Nightlife', 'Food', 'Art', 'Outdoors'],
+    wx: 'High 81, low 71. Sunny, with a short afternoon shower.', pack: 'Swimsuit, sunscreen, sandals, one dressy outfit.', meet: 'Reagan National, Terminal 2, 5:45 AM', meetNote: 'Boarding passes land in the app once you are through security.',
+    days: [
+      ['Wednesday', [['7:00 AM', 'Morning flight', 'Seats assigned together.', 0], ['1:00 PM', 'Art Deco walk on Ocean Drive', 'Guided, about 90 minutes.', 0], ['4:00 PM', 'Beach afternoon', 'Chairs and an umbrella set up for you.', 0]]],
+      ['Thursday', [['10:00 AM', 'Little Havana food tour', 'Guided, six tastings.', 0], ['3:00 PM', 'Wynwood Walls', 'Tickets booked.', 0], ['8:00 PM', 'Dinner in Wynwood', 'Table reserved and prepaid.', 1]]],
+      ['Friday', [['9:00 AM', 'Everglades airboat tour', 'Transport and guide booked.', 0], ['4:00 PM', 'Vizcaya Museum and Gardens', 'Tickets booked.', 0]]],
+      ['Saturday', [['10:00 AM', 'Kayak at Oleta River State Park', 'Boats and guide booked.', 0], ['5:30 PM', 'Private sunset cruise on Biscayne Bay', 'Just your group and a captain.', 2], ['9:30 PM', 'Salsa night in Little Havana', 'A lesson first, then the band.', 0]]],
+      ['Sunday', [['9:30 AM', 'Brunch picks', 'Three places near your stay.', 0], ['11:30 AM', 'Perez Art Museum Miami', 'Tickets booked.', 0], ['4:30 PM', 'Flight home', 'Back home by evening.', 0]]]
+    ] },
+  { id: 'aus', c1: 'Pack boots if you own a pair.', c3: 'This city calls itself the live music capital of the world.', clue: 'At sunset, more than a million bats fly out from under a bridge.', code: 'AUS', name: 'Austin', state: 'Texas', dot: 'Austin', ring: 'far', mi: 1316, dir: 'southwest', flight: true,
+    tags: ['Live music', 'Food', 'Outdoors', 'Nightlife'],
+    wx: 'High 79, low 60. Sunny and dry.', pack: 'Light clothes, boots or sneakers, a swimsuit.', meet: 'Reagan National, Terminal 2, 5:45 AM', meetNote: 'Boarding passes land in the app once you are through security.',
+    days: [
+      ['Wednesday', [['7:00 AM', 'Morning flight', 'Seats assigned together.', 0], ['1:30 PM', 'Barbecue lunch', 'Reserved. No waiting in line.', 0], ['7:30 PM', 'Bats at the Congress Avenue Bridge', 'The best viewing spot is marked on your map.', 0]]],
+      ['Thursday', [['9:30 AM', 'Paddle Lady Bird Lake', 'Kayaks or boards booked.', 0], ['1:00 PM', 'Barton Springs Pool', 'Entry paid. Spring fed and cool all year.', 0], ['8:00 PM', 'Dinner on South Congress', 'Table reserved and prepaid.', 1]]],
+      ['Friday', [['10:00 AM', 'Texas State Capitol tour', 'Guided.', 0], ['2:00 PM', 'East Side taco crawl', 'Guided, five stops.', 0], ['9:00 PM', 'Live music on Red River', 'Two venues picked for you.', 0]]],
+      ['Saturday', [['9:00 AM', 'Hill Country day trip', 'Transport included. A swimming hole and a small town lunch.', 0], ['6:00 PM', 'Private songwriter session', 'A local musician plays just for your group.', 2]]],
+      ['Sunday', [['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['12:00 PM', 'South Congress shops and murals', 'Self-guided, with our map.', 0], ['4:15 PM', 'Flight home', 'Back home by late evening.', 0]]]
     ] }
 ];
 
 const S = { ring: 'near', tier: 'silver', travelers: 2, home: 'Washington, DC', mode: 'surprise', city: 'pit',
-  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172', reveal: 'app', gift: false, clues: 0 };
+  vibes: [], limits: [], block: [], month: 'April', step: 0, sealed: false, opened: false, code: 'UC-4172', reveal: 'app', gift: false, clues: 0, salt: Math.floor(Math.random() * 1000) };
 
 const $ = (s, r) => (r || document).querySelector(s);
 const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -896,7 +974,7 @@ function paintRing() {
   const widths = [64, 42, 78, 50];
   $('#rc-bars').innerHTML = widths.map(w => `<i class="bar" style="width:${w}px"></i>`).join('') + `<span class="n">${n} destinations in play</span>`;
 }
-function unseal() { S.sealed = false; S.opened = false; S.clues = 0; routeKey = ''; }
+function unseal() { S.sealed = false; S.opened = false; S.clues = 0; routeKey = ''; S.salt = Math.floor(Math.random() * 1000); }
 function setRing(k) {
   if (S.sealed && k !== S.ring) unseal();
   S.ring = k;
@@ -924,14 +1002,14 @@ function blocked(d) {
 }
 function allBlocked() { return S.mode === 'surprise' && DEST.filter(d => d.ring === S.ring).every(blocked); }
 function cantSeal() { return flightConflict() || allBlocked(); }
-const BLOCK_MSG = 'Every sample trip in this ring is on your blocklist. This demo holds two per ring. Unblock one or choose another ring.';
+const BLOCK_MSG = 'Every sample trip in this ring is on your blocklist. This demo holds four per ring. Unblock one or choose another ring.';
 function pickDest() {
   if (S.mode === 'city') return DEST.find(d => d.id === S.city);
   let c = DEST.filter(d => d.ring === S.ring);
   if (S.limits.includes('No flights')) { const f = c.filter(d => !d.flight); if (f.length) c = f; }
   if (S.limits.includes('No heights')) { const f = c.filter(d => !d.tags.includes('Thrills')); if (f.length) c = f; }
   const open = c.filter(d => !blocked(d)); if (open.length) c = open;
-  return c.map((d, i) => [d.tags.filter(t => S.vibes.includes(t)).length, -i, d]).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0][2];
+  return c.map((d, i) => [d.tags.filter(t => S.vibes.includes(t)).length, -((i + S.salt) % c.length), d]).sort((a, b) => b[0] - a[0] || b[1] - a[1])[0][2];
 }
 function flightConflict() { return S.limits.includes('No flights') && S.ring !== 'near'; }
 
@@ -956,7 +1034,7 @@ function renderPanel() {
     p.innerHTML = `<span class="stepcount">Trip ${S.code}</span><h3>${S.gift ? 'Your gift is sealed.' : 'Your trip is sealed.'}</h3>
       <p class="help">${S.travelers} ${S.travelers === 1 ? 'traveler' : 'travelers'}, ${TIERS[S.tier].name}, ${RINGS[S.ring].title.toLowerCase()}, in ${S.month}. We start booking now.</p>
       <ol>
-        <li><span>Today</span><span>You get a receipt for ${money(PRICE[S.ring][S.tier] * S.travelers)}. That is the last number you will see from us.</span></li>
+        <li><span>Today</span><span>You get a receipt for ${money(tripTotal())}. That is the last number you will see from us.</span></li>
         <li><span>Within 24 hours</span><span>You get a sealed proposal: exact dates in ${S.month}, departure times, and the style of the trip. Approve it or ask for one redo.</span></li>
         <li><span>While you wait</span><div>Three clues, one at a time.${S.gift ? ' They go to the person you are gifting.' : ''}${clueBlock(d)}</div></li>
         <li><span>7 days out</span><span>The hint card arrives: forecast, packing list, and meeting point.${S.reveal === 'mail' ? ' The paper envelope follows by mail. No peeking.' : ''}</span></li>
@@ -973,9 +1051,10 @@ function renderPanel() {
   let body = '';
   if (S.step === 0) {
     body = `<div class="field"><label for="f-home">Home base</label>
-      <select id="f-home">${['Washington, DC', 'Arlington, VA', 'Alexandria, VA', 'Silver Spring, MD', 'Bethesda, MD', 'Baltimore, MD'].map(h => `<option${h === S.home ? ' selected' : ''}>${h}</option>`).join('')}</select></div>
+      <select id="f-home">${Object.keys(HOMES).map(h => `<option${h === S.home ? ' selected' : ''}>${h}</option>`).join('')}</select>
+      <p class="stepper-note">Flights leave from ${airport().short}. Distance rings are measured from DC.</p></div>
       <div class="field"><span class="lab" id="lab-trav">Travelers</span>
-      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div><p class="stepper-note">Prices assume two people sharing a room.</p></div>
+      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div><p class="stepper-note">${S.travelers % 2 ? `Prices assume two people sharing a room. ${S.travelers === 1 ? 'A solo traveler' : 'The traveler without a roommate'} pays a solo room charge of ${money(soloFee(S.ring, S.tier))}.` : 'Prices assume two people sharing a room.'}</p></div>
       <div class="field"><span class="lab">Who is it for?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <button type="button" class="opt" data-gift="0" aria-pressed="${!S.gift}"><b>Me or us</b><span>You travel. You get the clues and the envelope.</span></button>
         <button type="button" class="opt" data-gift="1" aria-pressed="${S.gift}"><b>A gift</b><span>Birthday, anniversary, graduation. They get the envelope.</span></button></div></div>
@@ -1012,7 +1091,7 @@ function renderPanel() {
     if (flightConflict()) body += `<p class="err" role="alert">Trips past 250 miles need a flight. Go back and remove "No flights" or choose the closest ring.</p>`;
     if (allBlocked()) body += `<p class="err" role="alert">${BLOCK_MSG}</p>`;
   }
-  const last = S.step === STEPS.length - 1, total = PRICE[S.ring][S.tier] * S.travelers;
+  const last = S.step === STEPS.length - 1, total = tripTotal();
   p.innerHTML = `<div class="progress" aria-hidden="true">${STEPS.map((_, i) => `<i class="${i < S.step ? 'done' : i === S.step ? 'now' : ''}"></i>`).join('')}</div>
     <span class="stepcount">Step ${S.step + 1} of ${STEPS.length}</span><h3 tabindex="-1">${STEPS[S.step]}</h3>${body}
     <div class="navrow"><button type="button" class="btn ghost" id="back"${S.step === 0 ? ' disabled' : ''}>Back</button>
@@ -1028,7 +1107,7 @@ function renderPanel() {
     renderAll(); $('#build').scrollIntoView();
   };
   const on = (sel, fn) => $$(sel, p).forEach(el => el.addEventListener('click', () => fn(el)));
-  if ($('#f-home')) $('#f-home').onchange = e => { S.home = e.target.value; renderTicket(); };
+  if ($('#f-home')) $('#f-home').onchange = e => { S.home = e.target.value; renderPanel(); renderTicket(); renderReveal(); };
   if ($('#t-minus')) { $('#t-minus').onclick = () => { S.travelers = Math.max(1, S.travelers - 1); renderPanel(); renderTicket(); }; $('#t-plus').onclick = () => { S.travelers = Math.min(6, S.travelers + 1); renderPanel(); renderTicket(); }; }
   on('[data-mode]', el => { S.mode = el.dataset.mode; if (S.mode === 'city') S.city = (DEST.find(d => d.ring === S.ring)).id; renderAll(); });
   on('.opt[data-ring]', el => setRing(el.dataset.ring));
@@ -1059,13 +1138,13 @@ function tween(el, a, b) {
   })(t0);
 }
 function renderTicket() {
-  const d = pickDest(), total = PRICE[S.ring][S.tier] * S.travelers;
+  const d = pickDest(), total = tripTotal(), solo = S.travelers % 2 ? soloFee(S.ring, S.tier) : 0;
   const toCell = S.mode === 'city'
     ? `<div class="code to">${d.code}<small>${esc(d.name)}</small></div>`
     : `<div class="code to"><span class="redact" aria-label="Destination hidden"></span><small>Sealed until departure</small></div>`;
   const lims = S.limits.concat(S.block.map(b => 'Not ' + b));
   $('#ticket').innerHTML = `<div class="top">
-      <div class="route"><div class="code">WAS<small>${esc(S.home)}</small></div><div class="dash"></div>${toCell}</div>
+      <div class="route"><div class="code">${airport().code}<small>${esc(S.home)}</small></div><div class="dash"></div>${toCell}</div>
       <dl>
         <div><dt>Distance</dt><dd>${RINGS[S.ring].title}</dd></div>
         <div><dt>Tier</dt><dd>${TIERS[S.tier].name}</dd></div>
@@ -1078,7 +1157,7 @@ function renderTicket() {
         <div style="grid-column:1/-1"><dt>Stay</dt><dd>${TIERS[S.tier].stay}, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}</dd></div>
       </dl></div>
     <div class="tear"></div>
-    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}</span><b id="t-total">${money(total)}</b></div>
+    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}${solo ? ' + ' + money(solo) : ''}</span><b id="t-total">${money(total)}</b></div>${solo ? `<p class="solo-line">Includes a <b>${money(solo)} solo room charge</b> for the traveler without a roommate.</p>` : ''}
     <p class="pay4">or <b>4 payments of ${money(Math.ceil(total / 4))}</b>, all before you travel</p>
     <p class="incl">Travel, hotel, daily allowance, and activities included.</p>
     <details class="split"${S.splitOpen ? ' open' : ''}><summary>See where your ${money(PRICE[S.ring][S.tier])} goes</summary><div class="rows">` +
@@ -1099,7 +1178,7 @@ function renderReveal() {
   const note = (when, h, p, cls) => `<div class="note${cls || ''}"><div class="top"><b>Uncharted</b><span>${when}</span></div><h4>${h}</h4><p>${p}</p></div>`;
   $('#hints').innerHTML =
     note('now', S.opened ? 'Envelope opened' : S.sealed ? 'Your envelope is ready' : 'Envelope locked', S.opened ? 'Have a great trip. The trip line is open all day and night.' : S.sealed ? 'Open it when you are ready to find out.' : 'Seal a trip and it unlocks on departure day.', ' now') +
-    note('yesterday', 'Be at: ' + d.meet, d.meetNote) +
+    note('yesterday', 'Be at: ' + meetAt(d), d.meetNote) +
     (S.sealed ? note('2 days ago', 'Clue 3 of 3', d.c3) : note('3 days ago', 'Clue 2 of 3', d.clue)) +
     note('7 days ago', 'What to pack', d.pack) +
     note('7 days ago', 'Forecast where you are going', d.wx + ' (Sample forecast.)');
@@ -1239,6 +1318,16 @@ const hs = (location.hash || '').replace('#', ''); if (SCHEMES.includes(hs)) sav
 setScheme(SCHEMES.includes(saved) ? saved : 'midnight');
 $('#go-citypick').onclick = () => { unseal(); S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
 renderAll();
+
+/* ---------- Phone menu ---------- */
+(function () {
+  const mb = $('#menu-btn'), mn = $('#site-nav');
+  const setMenu = on => { mn.classList.toggle('open', on); mb.setAttribute('aria-expanded', String(on)); };
+  mb.onclick = () => setMenu(!mn.classList.contains('open'));
+  mn.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('click', e => { if (!e.target.closest('.nav')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+})();
 
 /* ---------- Page polish: scroll progress and sections that ease in ---------- */
 (function () {
