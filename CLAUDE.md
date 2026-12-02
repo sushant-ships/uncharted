@@ -1,0 +1,29 @@
+# Uncharted demo site
+
+Class prototype for ENTR 200 (UMBC), Team D: Stuthi, Frankie, Sushant, Ini. Final pitch is Dec 9, 2026.
+Uncharted is a surprise-trip company: you pick distance, tier, and limits; the destination stays sealed until departure day.
+
+- Live: https://sushant-ships.github.io/uncharted/ (GitHub Pages, `main` branch, root). Pushing to `main` redeploys in about a minute.
+- Restore point: `/v1/index.html` is the first pitch-ready version. Do not edit it.
+
+## How it is built
+- `index.html` is the whole site: one self-contained file (inline CSS and JS, Google Fonts only). It is generated.
+- Edit `build/template.html`, then run `node build/build.js` to regenerate `index.html`. Commit both.
+- `build/map.js` generates `build/map.json` (US map projected around Washington, DC so the distance rings are true circles). Only rerun it if the home city or ring distances change (`cd build && npm install && node map.js`).
+
+## Source of truth for numbers
+The team's financial model (Uncharted_Financial_Model.xlsx). The site must match it:
+- Home: DC area. Bands: up to 250 mi (3 days, 2 nights), 250 to 750 mi (4 days, 3 nights), 750 to 1,500 mi (5 days, 4 nights).
+- Prices per person, two sharing a room. Silver / Gold / Platinum: 589 / 1269 / 2549, 1019 / 1889 / 3619, 1439 / 2489 / 4699.
+- Price = cost / (1 - 3% card fee - 25% margin), rounded up to end in 9. Cost inputs are in the `COST` object in the template.
+- In the JS these live in `RINGS`, `TIERS`, `PRICE`, `COST`, `DEST`.
+
+## Rules
+- Never show a destination name before a trip is sealed. Sample envelopes give clues only. The reveal happens only after "Seal this trip". City Pick (traveler chooses the city) is the one exception.
+- No fake reviews, press logos, or traveler counts. Keep the footer line saying it is a class prototype with no real bookings.
+- No em dashes in copy. Plain, short sentences.
+- Colors come from CSS tokens in `:root`. Five schemes exist (`chart` default, `sunset`, `evergreen`, `electric`, `midnight`) via `data-scheme` on `<html>`. The "Colors" picker in the corner is temporary: once a scheme is chosen, make it the default and remove the picker.
+- Avoid generic class names that can collide (a `.route` clash once broke the ticket).
+
+## Invented features the team still needs to confirm
+Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the six sample destinations and itineraries, "4 minutes" to build a trip.
