@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-scheme="midnight">
+<html lang="en" data-scheme="deck">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
 <style>
 /* Layout idea: a nautical chart centered on Washington, DC. The three distance rings are the product,
    so the map is the hero and everything else stays quiet around it.
-   Midnight is the default (data-scheme on <html>). The Colors picker offers three to compare: chart, midnight, evergreen. */
+   Deck is the default (data-scheme on <html>). It matches the team's Canva deck. The Colors picker offers four: deck, chart, midnight, evergreen. */
 :root {
   color-scheme: light;
   --water: #DCE8EA;
@@ -48,6 +48,7 @@
 :root[data-scheme="sunset"] { --water: #FBE9DD; --water-2: #F5D9C8; --paper: #FFF8F1; --ink: #2B1B3D; --ink-2: #6B5A78; --line: #E2C4B2; --magenta: #E8431F; --magenta-deep: #B8320F; --deep: #24122F; --deep-2: #3A2148; --sun: #F6B21B; --land: #F7EEE4; --on-deep: #FFF8F1; --phone: #150A1C; }
 :root[data-scheme="evergreen"] { --water: #DFE9DB; --water-2: #CFDDCB; --paper: #F8F6EA; --ink: #14342B; --ink-2: #4C6A5E; --line: #B5C9B4; --magenta: #D4501B; --magenta-deep: #A63C10; --deep: #0C2A21; --deep-2: #17402F; --sun: #E9B949; --land: #ECEFDF; --on-deep: #F8F6EA; --phone: #061710; }
 :root[data-scheme="electric"] { --water: #E8E6FB; --water-2: #D9D6F7; --paper: #FBFAFF; --ink: #17123F; --ink-2: #57528A; --line: #C3BEEB; --magenta: #5A3BF2; --magenta-deep: #3F24C4; --deep: #100B33; --deep-2: #1E1752; --sun: #FFB703; --land: #F1F0FC; --on-deep: #FBFAFF; --phone: #07051C; }
+:root[data-scheme="deck"] { --water: #FEF6E9; --water-2: #EBBE8A; --paper: #FFFBF3; --card: #FFFFFF; --ink: #0F4F59; --ink-2: #2F5A60; --line: #D9B283; --magenta: #C9503D; --magenta-deep: #A63F2E; --deep: #0F4F59; --deep-2: #176873; --sun: #EBBE8A; --land: #F3D6AE; --on-accent: #FFFFFF; --on-deep: #FEF6E9; --phone: #0A2E35; }
 :root[data-scheme="midnight"] { color-scheme: dark; --water: #0F1730; --water-2: #263362; --paper: #222F5E; --card: #303F7C; --ink: #F1ECDD; --ink-2: #AAB4D0; --line: #4C5CA0; --magenta: #FF6B4A; --magenta-deep: #FF917A; --deep: #070B1C; --deep-2: #121A38; --sun: #FFC857; --land: #131B36; --on-accent: #220A04; --on-deep: #F1ECDD; --phone: #02040C; }
 [fill="#D1246E"] { fill: var(--magenta); } [stroke="#D1246E"] { stroke: var(--magenta); }
 [fill="#10303A"] { fill: var(--ink); } [stroke="#10303A"] { stroke: var(--ink); }
@@ -303,11 +304,9 @@ details[open] summary::after { content: "\2212"; }
 details p { padding: 0 40px 22px 0; color: var(--ink-2); max-width: 40em; }
 
 .closer { background: var(--magenta); color: var(--on-accent); padding: 72px 0; }
-.wl input { background: #FFFFFF; color: #10303A; }
-.closer .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.closer .wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); align-items: center; gap: 48px; }
+@media (max-width: 860px) { .closer .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
 .closer h2 { font-size: clamp(34px, 5vw, 64px); font-weight: 800; letter-spacing: -0.045em; }
-.closer .btn { background: var(--deep); color: var(--on-deep); }
-.closer .btn:hover { background: var(--deep); }
 footer { background: var(--deep); color: var(--deep-mute); padding: 36px 0; font-size: 15px; }
 footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 32px; }
 footer b { color: var(--on-deep); }
@@ -420,9 +419,21 @@ footer b { color: var(--on-deep); }
 .pay4 b { color: var(--on-deep); }
 /* Waitlist */
 .closer p { margin-top: 12px; font-size: 19px; max-width: 28em; color: var(--on-accent-mute); }
-.wl { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.wl input { width: 280px; max-width: 100%; border-color: var(--on-accent); }
-.wl-done { font-size: 19px; font-weight: 700; color: var(--on-deep); background: var(--deep); padding: 14px 22px; border-radius: 14px; }
+.wl-card { position: relative; background: var(--deep); color: var(--on-deep); border-radius: 22px; padding: 30px 30px 26px; box-shadow: 10px 10px 0 color-mix(in srgb, var(--deep) 35%, var(--magenta)); }
+.wl-tag { display: inline-block; font-family: var(--chart); font-style: italic; font-size: 16px; color: var(--sun); margin-bottom: 14px; }
+.wl label { display: block; font-weight: 700; font-size: 15px; margin-bottom: 8px; }
+.wl-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.wl-row input { flex: 1 1 200px; width: auto; min-width: 0; background: #FFFFFF; color: #10303A; border-color: transparent; }
+.wl-row input:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.wl-row .btn { flex: 0 0 auto; }
+.wl-row .btn[disabled] { opacity: .6; cursor: wait; }
+.closer .wl-next { list-style: none; margin: 22px 0 0; padding: 18px 0 0; border-top: 1px solid var(--deep-line); display: grid; gap: 10px; }
+.closer .wl-next li { display: flex; align-items: center; gap: 12px; font-size: 15.5px; color: var(--deep-mute); }
+.closer .wl-next b { flex: 0 0 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; background: var(--deep-2); color: var(--on-deep); }
+.wl-done { display: flex; gap: 14px; align-items: flex-start; }
+.wl-done svg { flex: 0 0 40px; }
+.wl-done strong { display: block; font-size: 22px; font-family: var(--display); letter-spacing: -0.02em; }
+.wl-done span { display: block; margin-top: 4px; font-size: 15.5px; color: var(--deep-mute); overflow-wrap: anywhere; }
 
 /* ===== v4: what is inside a trip, where to eat ===== */
 .inside { border-bottom: 1px solid var(--line); }
@@ -469,7 +480,7 @@ footer b { color: var(--on-deep); }
 @keyframes seal-pulse { 50% { transform: scale(1.08); box-shadow: 0 3px 0 var(--magenta-deep), 0 0 0 12px color-mix(in srgb, var(--magenta) 22%, transparent), 0 8px 18px rgba(0,0,0,.3); } }
 .env.counting .seal { animation: none; }
 .after { scroll-margin-top: 84px; }
-.wl-err { flex-basis: 100%; margin: 0 !important; font-size: 15.5px !important; font-weight: 700; color: var(--on-accent) !important; }
+.closer .wl-err { margin: 10px 0 0 !important; font-size: 15px !important; font-weight: 700; color: var(--sun) !important; max-width: none; }
 @media (max-width: 900px) { .running { display: block; } }
 /* On phones the picker would cover the Back and Next buttons, so it sits above the footer instead. */
 @media (max-width: 600px) { .schemes { position: static; width: max-content; margin: 18px auto; } }
@@ -783,14 +794,25 @@ footer b { color: var(--on-deep); }
 
 <div class="closer">
   <div class="wrap">
-    <div><h2>Be one of our first travelers.</h2><p>We are opening with a small pilot group from Maryland, DC, and Virginia. Join the list and you get first pick of dates.</p></div>
-    <form class="wl" id="wl" novalidate><label for="wl-email" style="position:absolute;left:-9999px">Email address</label><input type="email" inputmode="email" id="wl-email" placeholder="you@email.com" autocomplete="off" aria-describedby="wl-err"><button class="btn" type="submit">Join the waitlist</button><p class="wl-err" id="wl-err" role="alert" hidden>Enter a full email address, like you@email.com.</p></form>
+    <div class="closer-copy"><h2>Be one of our first travelers.</h2><p>We are opening with a small pilot group from Maryland, DC, and Virginia. Join the list and you get first pick of dates.</p></div>
+    <div class="wl-card" id="wl-card">
+      <span class="wl-tag">Pilot waitlist</span>
+      <form class="wl" id="wl" novalidate><label for="wl-email">Your email</label>
+        <div class="wl-row"><input type="email" inputmode="email" id="wl-email" placeholder="you@email.com" autocomplete="email" aria-describedby="wl-err"><button class="btn" type="submit" id="wl-go">Join the waitlist</button></div>
+        <p class="wl-err" id="wl-err" role="alert" hidden>Enter a full email address, like you@email.com.</p></form>
+      <ol class="wl-next" id="wl-next">
+        <li><b>1</b><span>We email you when pilot dates open.</span></li>
+        <li><b>2</b><span>You get first pick of dates.</span></li>
+        <li><b>3</b><span>No payment. One email, no spam.</span></li>
+      </ol>
+    </div>
   </div>
 </div>
 </main>
 
 <div class="schemes" role="group" aria-label="Color scheme">
   <span>Colors</span>
+  <button type="button" data-scheme="deck" aria-label="Deck: cream, sand, teal and coral, matching the presentation" title="Deck" style="background:linear-gradient(135deg,#EBBE8A 50%,#0F4F59 50%)"></button>
   <button type="button" data-scheme="chart" aria-label="Light: chart, teal and magenta" title="Light" style="background:linear-gradient(135deg,#DCE8EA 50%,#D1246E 50%)"></button>
   <button type="button" data-scheme="midnight" aria-label="Dark: midnight, navy and coral" title="Dark" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
   <button type="button" data-scheme="evergreen" aria-label="Evergreen: sage and burnt orange" title="Evergreen" style="background:linear-gradient(135deg,#DFE9DB 50%,#D4501B 50%)"></button>
@@ -1427,21 +1449,34 @@ $('#new-trip').onclick = () => {
 $('#reseal').onclick = () => { S.opened = false; routeKey = ''; renderAll(); };
 $('#surprise').onclick = surpriseMe;
 $$('a.btn[href="#build"]:not(#locked)').forEach(a => a.addEventListener('click', () => { resetBuilder(); renderAll(); }));
-$('#wl').addEventListener('submit', e => { e.preventDefault(); const v = $('#wl-email').value.trim();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $('#wl-err').hidden = false; $('#wl-email').setAttribute('aria-invalid', 'true'); $('#wl-email').focus(); return; }
-  $('#wl').outerHTML = '<div class="wl-done">You are on the list. This is a prototype, so nothing was sent.</div>'; });
+/* Waitlist. WAITLIST_URL is empty while this is a prototype, so nothing is stored. Set it to a form endpoint to save emails. */
+const WAITLIST_URL = '';
+$('#wl').addEventListener('submit', async e => {
+  e.preventDefault();
+  const inp = $('#wl-email'), v = inp.value.trim(), err = $('#wl-err'), go = $('#wl-go');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { err.textContent = 'Enter a full email address, like you@email.com.'; err.hidden = false; inp.setAttribute('aria-invalid', 'true'); inp.focus(); return; }
+  err.hidden = true; inp.removeAttribute('aria-invalid');
+  if (WAITLIST_URL) {
+    go.disabled = true; go.textContent = 'Joining';
+    try { const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: v }) }); if (!r.ok && r.status !== 409) throw new Error(r.status); }
+    catch (x) { go.disabled = false; go.textContent = 'Join the waitlist'; err.textContent = 'That did not go through. Please try again.'; err.hidden = false; return; }
+  }
+  $('#wl-next').remove();
+  $('#wl').outerHTML = '<div class="wl-done" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--magenta)"/><path d="M12 20.5l5.5 5.5L28.5 14.5" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>You are on the list.</strong><span>' +
+    (WAITLIST_URL ? 'We will email ' + esc(v) + ' when pilot dates open.' : 'This is a prototype, so nothing was sent or saved.') + '</span></div></div>';
+});
 renderStubs();
-const SCHEMES = ['chart', 'midnight', 'evergreen'];
+const SCHEMES = ['deck', 'chart', 'midnight', 'evergreen'];
 function setScheme(k, keep) {
   document.documentElement.dataset.scheme = k;
   $$('.schemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === k)));
   const tc = $('meta[name="theme-color"]'); if (tc) tc.content = getComputedStyle(document.documentElement).getPropertyValue('--water').trim() || tc.content;
-  if (keep) try { localStorage.setItem('uncharted-scheme-3', k); } catch (e) {}
+  if (keep) try { localStorage.setItem('uncharted-scheme-4', k); } catch (e) {}
 }
 $$('.schemes button').forEach(b => b.addEventListener('click', () => setScheme(b.dataset.scheme, true)));
-let saved = 'midnight'; try { saved = localStorage.getItem('uncharted-scheme-3') || saved; } catch (e) {}
+let saved = 'deck'; try { saved = localStorage.getItem('uncharted-scheme-4') || saved; } catch (e) {}
 const hs = (location.hash || '').replace('#', ''); if (SCHEMES.includes(hs)) saved = hs;
-setScheme(SCHEMES.includes(saved) ? saved : 'midnight');
+setScheme(SCHEMES.includes(saved) ? saved : 'deck');
 $('#go-citypick').onclick = () => { unseal(); S.mode = 'city'; S.city = DEST.find(d => d.ring === S.ring).id; S.step = 1; renderAll(); $('#build').scrollIntoView(); };
 renderAll();
 
