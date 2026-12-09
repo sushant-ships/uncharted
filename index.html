@@ -17,7 +17,7 @@
 <style>
 /* Layout idea: a nautical chart centered on Washington, DC. The three distance rings are the product,
    so the map is the hero and everything else stays quiet around it.
-   Deck is the default (data-scheme on <html>). It matches the team's Canva deck. The Colors picker offers four: deck, chart, midnight, evergreen. */
+   Deck is the default (data-scheme on <html>). It matches the team's Canva deck. The Colors picker offers four: deck, midnight, bloom, reef. The others are still defined but not offered. */
 :root {
   color-scheme: light;
   --water: #DCE8EA;
@@ -874,12 +874,9 @@ footer b { color: var(--on-deep); }
 <div class="schemes" role="group" aria-label="Color scheme">
   <span>Colors</span>
   <button type="button" data-scheme="deck" aria-label="Deck: cream, sand, teal and coral, matching the presentation" title="Deck" style="background:linear-gradient(135deg,#EBBE8A 50%,#0F4F59 50%)"></button>
-  <button type="button" data-scheme="tuscan" aria-label="Tuscan: charcoal blue, verdigris, sun, sand and peach" title="Tuscan" style="background:linear-gradient(135deg,#E9C46A 34%,#E76F51 34% 67%,#264653 67%)"></button>
+  <button type="button" data-scheme="midnight" aria-label="Dark: midnight, navy and coral" title="Dark" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
   <button type="button" data-scheme="bloom" aria-label="Bloom: soft pastels with indigo and raspberry" title="Bloom" style="background:linear-gradient(135deg,#FFD9E4 34%,#E0407A 34% 67%,#2B2D5B 67%)"></button>
   <button type="button" data-scheme="reef" aria-label="Reef: ink black, teal, aqua and rust" title="Reef" style="background:linear-gradient(135deg,#94D2BD 34%,#BB3E03 34% 67%,#005F73 67%)"></button>
-  <button type="button" data-scheme="chart" aria-label="Light: chart, teal and magenta" title="Light" style="background:linear-gradient(135deg,#DCE8EA 50%,#D1246E 50%)"></button>
-  <button type="button" data-scheme="midnight" aria-label="Dark: midnight, navy and coral" title="Dark" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
-  <button type="button" data-scheme="evergreen" aria-label="Evergreen: sage and burnt orange" title="Evergreen" style="background:linear-gradient(135deg,#DFE9DB 50%,#D4501B 50%)"></button>
 </div>
 
 <footer>
@@ -1531,7 +1528,7 @@ $('#wl').addEventListener('submit', async e => {
     (WAITLIST_URL ? 'We saved ' + esc(v) + '. This is a class prototype, so there are no real trips yet.' : 'This is a prototype, so nothing was sent or saved.') + '</span></div></div>';
 });
 renderStubs();
-const SCHEMES = ['deck', 'tuscan', 'bloom', 'reef', 'chart', 'midnight', 'evergreen'];
+const SCHEMES = ['deck', 'midnight', 'bloom', 'reef'];
 function setScheme(k, keep) {
   document.documentElement.dataset.scheme = k;
   $$('.schemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === k)));
