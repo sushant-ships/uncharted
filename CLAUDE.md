@@ -28,7 +28,8 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - No fake reviews, press logos, or traveler counts. Keep the footer line saying it is a class prototype with no real bookings.
 - No em dashes in copy. Plain, short sentences.
 - Colors come from CSS tokens in `:root`. `deck` is the default, set with `data-scheme="deck"` on `<html>`. It matches the team's Canva deck (cream, sand, dark teal, coral). A temporary "Colors" picker in the corner switches between four: `deck`, `chart` (light), `midnight` (dark), and `evergreen`, and remembers the choice per browser. A link ending in `#deck`, `#chart`, `#midnight`, or `#evergreen` opens that scheme. Once one is chosen, remove the picker. `sunset` and `electric` are still defined as tokens but are not offered.
-- The waitlist stores nothing while `WAITLIST_URL` in the template is empty, and the success message says so. Only change that message if emails are really being saved.
+- The waitlist saves real emails to the Supabase project `uncharted` (table `public.waitlist`, insert only, no public read). `WAITLIST_URL` and `WAITLIST_KEY` in the template hold the endpoint and the publishable key. The success message says it is a class prototype with no real trips. Keep that.
+- In the `deck` scheme only, sections get pastel bands and cards get a thick outline with a hard offset shadow (the block marked "Deck scheme: pastel" at the end of the CSS).
 - Avoid generic class names that can collide (a `.route` clash once broke the ticket, and `.band` and `.hint` clashes once hid the labels on the sample envelopes).
 - The envelope letter (`#l-name` and friends) is only filled once a trip is sealed. Keep it that way so the name is never in the page early.
 - Changing the ring, or any price cell, after sealing unseals the trip (`unseal()`). A sealed trip never changes destination silently.

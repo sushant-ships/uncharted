@@ -542,6 +542,36 @@ footer b { color: var(--on-deep); }
   html { scroll-behavior: auto; }
   * { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
+
+/* Deck scheme: pastel section bands and cards that pop, like the team's Canva deck. Only applies to data-scheme="deck". */
+:root[data-scheme="deck"] { --p-sand: #F6DBB4; --p-blue: #CDE3F1; --p-pink: #FBDCD8; --p-aqua: #D8EEE8; --p-butter: #FFF1C9; --pop: 6px 6px 0 var(--ink); }
+[data-scheme="deck"] .how { background: var(--p-sand); border-bottom: 2px solid var(--ink); }
+[data-scheme="deck"] .compare { background: var(--p-blue); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+[data-scheme="deck"] .pricing { background: var(--p-pink); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+[data-scheme="deck"] .faq { background: var(--p-aqua); border-top: 2px solid var(--ink); }
+[data-scheme="deck"] .xp-card, [data-scheme="deck"] .stub, [data-scheme="deck"] .panel, [data-scheme="deck"] .ringcard { border: 2px solid var(--ink); box-shadow: var(--pop); }
+[data-scheme="deck"] .xp-card, [data-scheme="deck"] .stub { transition: transform .18s, box-shadow .18s; }
+[data-scheme="deck"] .xp-card:hover, [data-scheme="deck"] .stub:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
+[data-scheme="deck"] .xp-card:nth-child(6n+1), [data-scheme="deck"] .stub:nth-child(4n+1) { background: var(--p-pink); }
+[data-scheme="deck"] .xp-card:nth-child(6n+2), [data-scheme="deck"] .stub:nth-child(4n+2) { background: var(--p-blue); }
+[data-scheme="deck"] .xp-card:nth-child(6n+3), [data-scheme="deck"] .stub:nth-child(4n+3) { background: var(--p-butter); }
+[data-scheme="deck"] .xp-card:nth-child(6n+4), [data-scheme="deck"] .stub:nth-child(4n+4) { background: var(--p-aqua); }
+[data-scheme="deck"] .xp-card:nth-child(6n+5) { background: var(--p-sand); }
+[data-scheme="deck"] .xp-card:nth-child(6n+6) { background: var(--p-pink); }
+[data-scheme="deck"] .opt { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+[data-scheme="deck"] .opt:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+[data-scheme="deck"] .opt[aria-pressed="true"] { background: var(--p-butter); box-shadow: 5px 5px 0 var(--magenta); }
+[data-scheme="deck"] .btn { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+[data-scheme="deck"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+[data-scheme="deck"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[data-scheme="deck"] .btn.small { box-shadow: 3px 3px 0 var(--ink); }
+[data-scheme="deck"] .ticket { border: 2px solid var(--ink); box-shadow: 6px 6px 0 #EBBE8A; }
+[data-scheme="deck"] .citypick .btn, [data-scheme="deck"] .reveal .btn, [data-scheme="deck"] .wl-card .btn { border-color: var(--on-deep); box-shadow: 4px 4px 0 #EBBE8A; }
+[data-scheme="deck"] .closer { border-top: 2px solid var(--ink); }
+[data-scheme="deck"] .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
+[data-scheme="deck"] .ctable, [data-scheme="deck"] .ptable { background: var(--paper); }
+[data-scheme="deck"] .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: var(--pop); background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { [data-scheme="deck"] .btn:hover, [data-scheme="deck"] .xp-card:hover, [data-scheme="deck"] .stub:hover, [data-scheme="deck"] .opt:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -803,7 +833,7 @@ footer b { color: var(--on-deep); }
       <ol class="wl-next" id="wl-next">
         <li><b>1</b><span>We email you when pilot dates open.</span></li>
         <li><b>2</b><span>You get first pick of dates.</span></li>
-        <li><b>3</b><span>No payment. One email, no spam.</span></li>
+        <li><b>3</b><span>No payment. We only keep your email.</span></li>
       </ol>
     </div>
   </div>
@@ -1449,8 +1479,9 @@ $('#new-trip').onclick = () => {
 $('#reseal').onclick = () => { S.opened = false; routeKey = ''; renderAll(); };
 $('#surprise').onclick = surpriseMe;
 $$('a.btn[href="#build"]:not(#locked)').forEach(a => a.addEventListener('click', () => { resetBuilder(); renderAll(); }));
-/* Waitlist. WAITLIST_URL is empty while this is a prototype, so nothing is stored. Set it to a form endpoint to save emails. */
-const WAITLIST_URL = '';
+/* Waitlist. Emails are saved to the team's Supabase project (table public.waitlist). The key below is a publishable key: it can only add a row, never read the list. */
+const WAITLIST_URL = 'https://jwyatiubphdzzahqnymw.supabase.co/rest/v1/waitlist';
+const WAITLIST_KEY = 'sb_publishable_kTCgE1MPo6ePdJbW-k0GMg_ME1FpBk3';
 $('#wl').addEventListener('submit', async e => {
   e.preventDefault();
   const inp = $('#wl-email'), v = inp.value.trim(), err = $('#wl-err'), go = $('#wl-go');
@@ -1458,12 +1489,12 @@ $('#wl').addEventListener('submit', async e => {
   err.hidden = true; inp.removeAttribute('aria-invalid');
   if (WAITLIST_URL) {
     go.disabled = true; go.textContent = 'Joining';
-    try { const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: v }) }); if (!r.ok && r.status !== 409) throw new Error(r.status); }
+    try { const r = await fetch(WAITLIST_URL, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: WAITLIST_KEY, Authorization: 'Bearer ' + WAITLIST_KEY, Prefer: 'return=minimal' }, body: JSON.stringify({ email: v }) }); if (!r.ok && r.status !== 409) throw new Error(r.status); }
     catch (x) { go.disabled = false; go.textContent = 'Join the waitlist'; err.textContent = 'That did not go through. Please try again.'; err.hidden = false; return; }
   }
   $('#wl-next').remove();
   $('#wl').outerHTML = '<div class="wl-done" role="status"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--magenta)"/><path d="M12 20.5l5.5 5.5L28.5 14.5" fill="none" stroke="var(--on-accent)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div><strong>You are on the list.</strong><span>' +
-    (WAITLIST_URL ? 'We will email ' + esc(v) + ' when pilot dates open.' : 'This is a prototype, so nothing was sent or saved.') + '</span></div></div>';
+    (WAITLIST_URL ? 'We saved ' + esc(v) + '. This is a class prototype, so there are no real trips yet.' : 'This is a prototype, so nothing was sent or saved.') + '</span></div></div>';
 });
 renderStubs();
 const SCHEMES = ['deck', 'chart', 'midnight', 'evergreen'];
