@@ -112,6 +112,9 @@ a { color: inherit; }
 .ringlabel { font-family: var(--chart); font-style: italic; font-size: 15px; fill: var(--magenta-deep); }
 .dot { fill: var(--ink); opacity: .28; transition: opacity .25s, r .25s; }
 .dot.on { fill: var(--magenta); opacity: 1; }
+.dot { stroke: transparent; stroke-width: 12; pointer-events: all; cursor: default; }
+.maptip { position: absolute; z-index: 4; transform: translate(-50%, -100%); margin-top: -10px; background: var(--ink); color: var(--paper); font-size: 13px; font-weight: 600; line-height: 1; padding: 7px 10px; border-radius: 8px; white-space: nowrap; pointer-events: none; }
+.maptip[hidden] { display: none; }
 .home circle.h1 { fill: var(--ink); }
 .home circle.h2 { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .home text { font-weight: 700; font-size: 14px; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 4px; stroke-linejoin: round; }
@@ -566,6 +569,7 @@ footer b { color: var(--on-deep); }
     </div>
     <div class="mapbox">
       <div id="map"></div>
+      <div class="maptip" id="maptip" hidden></div>
       <div class="ringcard" aria-live="polite">
         <div class="seg" role="group" aria-label="Choose a distance ring">
           <button type="button" data-ring="near">250 mi</button>
@@ -1066,6 +1070,11 @@ function buildMap() {
   s += `</svg>`;
   $('#map').innerHTML = s;
   $$('#map .band').forEach(b => b.addEventListener('click', () => setRing(b.dataset.ring)));
+  const tip = $('#maptip'), box = tip.parentNode;
+  const showTip = el => { const r = el.getBoundingClientRect(), b = box.getBoundingClientRect(); tip.textContent = el.dataset.name; tip.style.left = (r.left + r.width / 2 - b.left) + 'px'; tip.style.top = (r.top - b.top) + 'px'; tip.hidden = false; };
+  $$('#map .dot').forEach(el => { el.addEventListener('mouseenter', () => showTip(el)); el.addEventListener('mouseleave', () => { tip.hidden = true; });
+    el.addEventListener('click', e => { e.stopPropagation(); showTip(el); }); });
+  document.addEventListener('click', () => { tip.hidden = true; });
 }
 function paintRing() {
   $$('#map [data-ring]').forEach(el => el.classList.toggle('on', el.dataset.ring === S.ring));
@@ -1391,7 +1400,12 @@ function renderStubs() {
   $$('#stubs .stub').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
 }
 
+function resetBuilder() {
+  unseal();
+  Object.assign(S, { ring: 'near', tier: 'silver', travelers: 2, home: 'Washington, DC', mode: 'surprise', city: 'pit', vibes: [], place: 'any', limits: [], block: [], month: 'April', step: 0, reveal: 'app', gift: false });
+}
 function surpriseMe() {
+  resetBuilder();
   const pick = a => a[Math.floor(Math.random() * a.length)];
   S.mode = 'surprise'; S.ring = pick(['near', 'near', 'mid', 'mid', 'far']); S.tier = pick(['silver', 'silver', 'gold']);
   S.vibes = VIBES.slice().sort(() => Math.random() - .5).slice(0, 2); S.place = 'any'; S.limits = []; S.block = []; S.month = pick(MONTHS); S.travelers = 2;
@@ -1412,6 +1426,7 @@ $('#new-trip').onclick = () => {
 };
 $('#reseal').onclick = () => { S.opened = false; routeKey = ''; renderAll(); };
 $('#surprise').onclick = surpriseMe;
+$$('a.btn[href="#build"]:not(#locked)').forEach(a => a.addEventListener('click', () => { resetBuilder(); renderAll(); }));
 $('#wl').addEventListener('submit', e => { e.preventDefault(); const v = $('#wl-email').value.trim();
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { $('#wl-err').hidden = false; $('#wl-email').setAttribute('aria-invalid', 'true'); $('#wl-email').focus(); return; }
   $('#wl').outerHTML = '<div class="wl-done">You are on the list. This is a prototype, so nothing was sent.</div>'; });

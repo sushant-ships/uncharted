@@ -23,6 +23,8 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 
 ## Rules
 - Never show a destination name before a trip is sealed. Sample envelopes give clues only. The reveal happens only after "Seal this trip". City Pick (traveler chooses the city) is the one exception.
+- The hero map is the one other place names show: hovering or tapping a dot shows that city's name (`#maptip`). It shows the whole pool of places, never which one a trip got. The team asked for this.
+- "Build my trip" and "Or surprise me in one tap" both call `resetBuilder()` first, so the builder always starts clean.
 - No fake reviews, press logos, or traveler counts. Keep the footer line saying it is a class prototype with no real bookings.
 - No em dashes in copy. Plain, short sentences.
 - Colors come from CSS tokens in `:root`. `midnight` is the default, set with `data-scheme="midnight"` on `<html>`. The team is still comparing three: `chart` (light), `midnight` (dark), and `evergreen`. A temporary "Colors" picker in the corner switches between them and remembers the choice per browser. A link ending in `#chart`, `#midnight`, or `#evergreen` opens that scheme. Once one is chosen, set it on `<html>` and remove the picker. `sunset` and `electric` are still defined as tokens but are not offered.
