@@ -546,22 +546,25 @@ footer b { color: var(--on-deep); }
 }
 
 /* Deck scheme: pastel section bands and cards that pop, like the team's Canva deck. Applies to the deck and tuscan schemes. */
-:root[data-scheme="deck"] { --p-sand: #F6DBB4; --p-blue: #CDE3F1; --p-pink: #FBDCD8; --p-aqua: #D8EEE8; --p-butter: #FFF1C9; --pop: 6px 6px 0 var(--ink); }
-:root[data-scheme="bloom"] { --p-sand: #E6DCFF; --p-blue: #D6E6FF; --p-pink: #FFD9E4; --p-aqua: #CFF3E4; --p-butter: #FFF1BF; --pop: 6px 6px 0 var(--ink); }
-:root[data-scheme="tuscan"] { --p-sand: #FBDDC2; --p-blue: #CFEBE7; --p-pink: #F9D3C9; --p-aqua: #DDF1EC; --p-butter: #F8ECC6; --pop-c: #2A9D8F; --pop: 6px 6px 0 #2A9D8F; }
+:root[data-scheme="deck"] { --p-sand: #F6DBB4; --p-blue: #CDE3F1; --p-pink: #FBDCD8; --p-aqua: #D8EEE8; --p-butter: #FFF1C9; }
+:root[data-scheme="bloom"] { --p-sand: #E6DCFF; --p-blue: #D6E6FF; --p-pink: #FFD9E4; --p-aqua: #CFF3E4; --p-butter: #FFF1BF; }
+:root[data-scheme="tuscan"] { --p-sand: #FBDDC2; --p-blue: #CFEBE7; --p-pink: #F9D3C9; --p-aqua: #DDF1EC; --p-butter: #F8ECC6; }
+/* Each popping block sets --bg. Its shadow (--sh) is a darker shade of that same color, never a different hue. */
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) :where(.xp-card, .stub, .panel, .ringcard, .steps li, .net .cols > div, .stat, .promises > div, .faq details, .eats, .ptable-wrap) { --bg: var(--paper); --sh: color-mix(in srgb, var(--bg) 60%, var(--ink)); background: var(--bg); }
+@supports (color: oklch(from red l c h)) { :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) :where(.xp-card, .stub, .panel, .ringcard, .steps li, .net .cols > div, .stat, .promises > div, .faq details, .eats, .ptable-wrap) { --sh: oklch(from var(--bg) calc(l - .2) calc(c * 2.2) h); } }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .how { background: var(--p-sand); border-bottom: 2px solid var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .compare { background: var(--p-blue); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .pricing { background: var(--p-pink); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq { background: var(--p-aqua); border-top: 2px solid var(--ink); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .panel, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ringcard { border: 2px solid var(--ink); box-shadow: var(--pop); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .panel, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ringcard { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--sh); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub { transition: transform .18s, box-shadow .18s; }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--pop-c, var(--ink)); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+1), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+1) { background: var(--p-pink); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+2), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+2) { background: var(--p-blue); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+3), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+3) { background: var(--p-butter); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+4), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+4) { background: var(--p-aqua); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+5) { background: var(--p-sand); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+6) { background: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--sh); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+1), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+1) { --bg: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+2), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+2) { --bg: var(--p-blue); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+3), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+3) { --bg: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+4), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:nth-child(4n+4) { --bg: var(--p-aqua); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+5) { --bg: var(--p-sand); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:nth-child(6n+6) { --bg: var(--p-pink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .opt { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .opt:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .opt[aria-pressed="true"] { background: var(--p-butter); box-shadow: 5px 5px 0 var(--magenta); }
@@ -574,27 +577,27 @@ footer b { color: var(--on-deep); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .closer { border-top: 2px solid var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--sun); border-color: var(--on-deep); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ctable, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ptable { background: var(--paper); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: var(--pop); background: var(--paper); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: 6px 6px 0 var(--sh); }
 @media (prefers-reduced-motion: reduce) { :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .btn:hover, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stub:hover, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .opt:hover { transform: none; } }
 /* Pop, part two: every block gets the outline and hard shadow, not only the cards. */
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols { border-top: 0; gap: 18px; }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div { padding: 20px 20px 22px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--pop); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+1), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+1) { background: var(--p-butter); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+2), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+2) { background: var(--p-pink); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+3), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+3) { background: var(--p-blue); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+4) { background: var(--p-aqua); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stat { background: var(--p-butter); border: 2px solid var(--ink); border-radius: 18px; padding: 30px 28px; box-shadow: var(--pop); align-self: start; }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div { padding: 20px 20px 22px; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 6px 6px 0 var(--sh); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+1), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+1) { --bg: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+2), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+2) { --bg: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+3), :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .net .cols > div:nth-child(3n+3) { --bg: var(--p-blue); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .steps li:nth-child(4n+4) { --bg: var(--p-aqua); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stat { --bg: var(--p-butter); border: 2px solid var(--ink); border-radius: 18px; padding: 30px 28px; box-shadow: 6px 6px 0 var(--sh); align-self: start; }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .promises { gap: 16px; }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .promises > div, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .promises > div:last-child { padding: 18px 20px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details:last-child { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 0 20px; margin-bottom: 14px; box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details[open] { background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .promises > div, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .promises > div:last-child { padding: 18px 20px; border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--sh); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details:last-child { border: 2px solid var(--ink); border-radius: 14px; padding: 0 20px; margin-bottom: 14px; box-shadow: 4px 4px 0 var(--sh); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .faq details[open] { --bg: var(--p-butter); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .chip { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .chip[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--magenta); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .stepper, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .seg, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) select, :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) input[type="text"], :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .panel input[type="email"] { border-width: 2px; box-shadow: 3px 3px 0 var(--ink); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .phone { border: 2px solid var(--on-deep); box-shadow: 9px 9px 0 var(--sun); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .itin { border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--sun); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .routemap { border: 2px solid var(--on-deep); box-shadow: 9px 9px 0 var(--sun); }
-:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .eats { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .eats { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--sh); --bg: var(--p-butter); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .schemes { border-width: 2px; }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .closer h2 { text-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent); }
 :is([data-scheme="deck"], [data-scheme="tuscan"], [data-scheme="bloom"]) .hero h1 { text-shadow: 4px 4px 0 color-mix(in srgb, var(--sun) 70%, transparent); }
