@@ -49,6 +49,7 @@
 :root[data-scheme="evergreen"] { --water: #DFE9DB; --water-2: #CFDDCB; --paper: #F8F6EA; --ink: #14342B; --ink-2: #4C6A5E; --line: #B5C9B4; --magenta: #D4501B; --magenta-deep: #A63C10; --deep: #0C2A21; --deep-2: #17402F; --sun: #E9B949; --land: #ECEFDF; --on-deep: #F8F6EA; --phone: #061710; }
 :root[data-scheme="electric"] { --water: #E8E6FB; --water-2: #D9D6F7; --paper: #FBFAFF; --ink: #17123F; --ink-2: #57528A; --line: #C3BEEB; --magenta: #5A3BF2; --magenta-deep: #3F24C4; --deep: #100B33; --deep-2: #1E1752; --sun: #FFB703; --land: #F1F0FC; --on-deep: #FBFAFF; --phone: #07051C; }
 :root[data-scheme="deck"] { --water: #FEF6E9; --water-2: #EBBE8A; --paper: #FFFBF3; --card: #FFFFFF; --ink: #0F4F59; --ink-2: #2F5A60; --line: #D9B283; --magenta: #C9503D; --magenta-deep: #A63F2E; --deep: #0F4F59; --deep-2: #176873; --sun: #EBBE8A; --land: #F3D6AE; --on-accent: #FFFFFF; --on-deep: #FEF6E9; --phone: #0A2E35; }
+:root[data-scheme="tuscan"] { --water: #FBF3E3; --water-2: #F6E3B9; --paper: #FFFAF0; --card: #FFFFFF; --ink: #264653; --ink-2: #44626D; --line: #E0C79A; --magenta: #E76F51; --magenta-deep: #C9502F; --deep: #264653; --deep-2: #2F5869; --sun: #E9C46A; --land: #F8E7C4; --on-accent: #1B2F38; --on-deep: #FBF3E3; --phone: #142A33; }
 :root[data-scheme="midnight"] { color-scheme: dark; --water: #0F1730; --water-2: #263362; --paper: #222F5E; --card: #303F7C; --ink: #F1ECDD; --ink-2: #AAB4D0; --line: #4C5CA0; --magenta: #FF6B4A; --magenta-deep: #FF917A; --deep: #070B1C; --deep-2: #121A38; --sun: #FFC857; --land: #131B36; --on-accent: #220A04; --on-deep: #F1ECDD; --phone: #02040C; }
 [fill="#D1246E"] { fill: var(--magenta); } [stroke="#D1246E"] { stroke: var(--magenta); }
 [fill="#10303A"] { fill: var(--ink); } [stroke="#10303A"] { stroke: var(--ink); }
@@ -543,35 +544,36 @@ footer b { color: var(--on-deep); }
   * { transition-duration: 0s !important; transition-delay: 0s !important; }
 }
 
-/* Deck scheme: pastel section bands and cards that pop, like the team's Canva deck. Only applies to data-scheme="deck". */
+/* Deck scheme: pastel section bands and cards that pop, like the team's Canva deck. Applies to the deck and tuscan schemes. */
 :root[data-scheme="deck"] { --p-sand: #F6DBB4; --p-blue: #CDE3F1; --p-pink: #FBDCD8; --p-aqua: #D8EEE8; --p-butter: #FFF1C9; --pop: 6px 6px 0 var(--ink); }
-[data-scheme="deck"] .how { background: var(--p-sand); border-bottom: 2px solid var(--ink); }
-[data-scheme="deck"] .compare { background: var(--p-blue); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-[data-scheme="deck"] .pricing { background: var(--p-pink); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-[data-scheme="deck"] .faq { background: var(--p-aqua); border-top: 2px solid var(--ink); }
-[data-scheme="deck"] .xp-card, [data-scheme="deck"] .stub, [data-scheme="deck"] .panel, [data-scheme="deck"] .ringcard { border: 2px solid var(--ink); box-shadow: var(--pop); }
-[data-scheme="deck"] .xp-card, [data-scheme="deck"] .stub { transition: transform .18s, box-shadow .18s; }
-[data-scheme="deck"] .xp-card:hover, [data-scheme="deck"] .stub:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--ink); }
-[data-scheme="deck"] .xp-card:nth-child(6n+1), [data-scheme="deck"] .stub:nth-child(4n+1) { background: var(--p-pink); }
-[data-scheme="deck"] .xp-card:nth-child(6n+2), [data-scheme="deck"] .stub:nth-child(4n+2) { background: var(--p-blue); }
-[data-scheme="deck"] .xp-card:nth-child(6n+3), [data-scheme="deck"] .stub:nth-child(4n+3) { background: var(--p-butter); }
-[data-scheme="deck"] .xp-card:nth-child(6n+4), [data-scheme="deck"] .stub:nth-child(4n+4) { background: var(--p-aqua); }
-[data-scheme="deck"] .xp-card:nth-child(6n+5) { background: var(--p-sand); }
-[data-scheme="deck"] .xp-card:nth-child(6n+6) { background: var(--p-pink); }
-[data-scheme="deck"] .opt { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
-[data-scheme="deck"] .opt:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
-[data-scheme="deck"] .opt[aria-pressed="true"] { background: var(--p-butter); box-shadow: 5px 5px 0 var(--magenta); }
-[data-scheme="deck"] .btn { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
-[data-scheme="deck"] .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
-[data-scheme="deck"] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
-[data-scheme="deck"] .btn.small { box-shadow: 3px 3px 0 var(--ink); }
-[data-scheme="deck"] .ticket { border: 2px solid var(--ink); box-shadow: 6px 6px 0 #EBBE8A; }
-[data-scheme="deck"] .citypick .btn, [data-scheme="deck"] .reveal .btn, [data-scheme="deck"] .wl-card .btn { border-color: var(--on-deep); box-shadow: 4px 4px 0 #EBBE8A; }
-[data-scheme="deck"] .closer { border-top: 2px solid var(--ink); }
-[data-scheme="deck"] .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--ink); }
-[data-scheme="deck"] .ctable, [data-scheme="deck"] .ptable { background: var(--paper); }
-[data-scheme="deck"] .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: var(--pop); background: var(--paper); }
-@media (prefers-reduced-motion: reduce) { [data-scheme="deck"] .btn:hover, [data-scheme="deck"] .xp-card:hover, [data-scheme="deck"] .stub:hover, [data-scheme="deck"] .opt:hover { transform: none; } }
+:root[data-scheme="tuscan"] { --p-sand: #FBDDC2; --p-blue: #CFEBE7; --p-pink: #F9D3C9; --p-aqua: #DDF1EC; --p-butter: #F8ECC6; --pop-c: #2A9D8F; --pop: 6px 6px 0 #2A9D8F; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .how { background: var(--p-sand); border-bottom: 2px solid var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .compare { background: var(--p-blue); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .pricing { background: var(--p-pink); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .faq { background: var(--p-aqua); border-top: 2px solid var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card, :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub, :is([data-scheme="deck"], [data-scheme="tuscan"]) .panel, :is([data-scheme="deck"], [data-scheme="tuscan"]) .ringcard { border: 2px solid var(--ink); box-shadow: var(--pop); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card, :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub { transition: transform .18s, box-shadow .18s; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0 var(--pop-c, var(--ink)); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+1), :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:nth-child(4n+1) { background: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+2), :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:nth-child(4n+2) { background: var(--p-blue); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+3), :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:nth-child(4n+3) { background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+4), :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:nth-child(4n+4) { background: var(--p-aqua); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+5) { background: var(--p-sand); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:nth-child(6n+6) { background: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .opt { border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .opt:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .opt[aria-pressed="true"] { background: var(--p-butter); box-shadow: 5px 5px 0 var(--magenta); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .btn { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .btn.small { box-shadow: 3px 3px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .ticket { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--sun); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .citypick .btn, :is([data-scheme="deck"], [data-scheme="tuscan"]) .reveal .btn, :is([data-scheme="deck"], [data-scheme="tuscan"]) .wl-card .btn { border-color: var(--on-deep); box-shadow: 4px 4px 0 var(--sun); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .closer { border-top: 2px solid var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--pop-c, var(--ink)); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .ctable, :is([data-scheme="deck"], [data-scheme="tuscan"]) .ptable { background: var(--paper); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: var(--pop); background: var(--paper); }
+@media (prefers-reduced-motion: reduce) { :is([data-scheme="deck"], [data-scheme="tuscan"]) .btn:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .opt:hover { transform: none; } }
 </style>
 </head>
 <body>
@@ -843,6 +845,7 @@ footer b { color: var(--on-deep); }
 <div class="schemes" role="group" aria-label="Color scheme">
   <span>Colors</span>
   <button type="button" data-scheme="deck" aria-label="Deck: cream, sand, teal and coral, matching the presentation" title="Deck" style="background:linear-gradient(135deg,#EBBE8A 50%,#0F4F59 50%)"></button>
+  <button type="button" data-scheme="tuscan" aria-label="Tuscan: charcoal blue, verdigris, sun, sand and peach" title="Tuscan" style="background:linear-gradient(135deg,#E9C46A 34%,#E76F51 34% 67%,#264653 67%)"></button>
   <button type="button" data-scheme="chart" aria-label="Light: chart, teal and magenta" title="Light" style="background:linear-gradient(135deg,#DCE8EA 50%,#D1246E 50%)"></button>
   <button type="button" data-scheme="midnight" aria-label="Dark: midnight, navy and coral" title="Dark" style="background:linear-gradient(135deg,#0F1730 50%,#FF6B4A 50%)"></button>
   <button type="button" data-scheme="evergreen" aria-label="Evergreen: sage and burnt orange" title="Evergreen" style="background:linear-gradient(135deg,#DFE9DB 50%,#D4501B 50%)"></button>
@@ -1497,7 +1500,7 @@ $('#wl').addEventListener('submit', async e => {
     (WAITLIST_URL ? 'We saved ' + esc(v) + '. This is a class prototype, so there are no real trips yet.' : 'This is a prototype, so nothing was sent or saved.') + '</span></div></div>';
 });
 renderStubs();
-const SCHEMES = ['deck', 'chart', 'midnight', 'evergreen'];
+const SCHEMES = ['deck', 'tuscan', 'chart', 'midnight', 'evergreen'];
 function setScheme(k, keep) {
   document.documentElement.dataset.scheme = k;
   $$('.schemes button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.scheme === k)));
