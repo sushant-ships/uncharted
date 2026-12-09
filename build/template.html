@@ -570,10 +570,32 @@ footer b { color: var(--on-deep); }
 :is([data-scheme="deck"], [data-scheme="tuscan"]) .ticket { border: 2px solid var(--ink); box-shadow: 6px 6px 0 var(--sun); }
 :is([data-scheme="deck"], [data-scheme="tuscan"]) .citypick .btn, :is([data-scheme="deck"], [data-scheme="tuscan"]) .reveal .btn, :is([data-scheme="deck"], [data-scheme="tuscan"]) .wl-card .btn { border-color: var(--on-deep); box-shadow: 4px 4px 0 var(--sun); }
 :is([data-scheme="deck"], [data-scheme="tuscan"]) .closer { border-top: 2px solid var(--ink); }
-:is([data-scheme="deck"], [data-scheme="tuscan"]) .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--pop-c, var(--ink)); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .wl-card { border: 2px solid var(--ink); box-shadow: 10px 10px 0 var(--sun); border-color: var(--on-deep); }
 :is([data-scheme="deck"], [data-scheme="tuscan"]) .ctable, :is([data-scheme="deck"], [data-scheme="tuscan"]) .ptable { background: var(--paper); }
 :is([data-scheme="deck"], [data-scheme="tuscan"]) .ptable-wrap { border: 2px solid var(--ink); border-radius: 16px; box-shadow: var(--pop); background: var(--paper); }
 @media (prefers-reduced-motion: reduce) { :is([data-scheme="deck"], [data-scheme="tuscan"]) .btn:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .xp-card:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .stub:hover, :is([data-scheme="deck"], [data-scheme="tuscan"]) .opt:hover { transform: none; } }
+/* Pop, part two: every block gets the outline and hard shadow, not only the cards. */
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps, :is([data-scheme="deck"], [data-scheme="tuscan"]) .net .cols { border-top: 0; gap: 18px; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps li, :is([data-scheme="deck"], [data-scheme="tuscan"]) .net .cols > div { padding: 20px 20px 22px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: var(--pop); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps li:nth-child(4n+1), :is([data-scheme="deck"], [data-scheme="tuscan"]) .net .cols > div:nth-child(3n+1) { background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps li:nth-child(4n+2), :is([data-scheme="deck"], [data-scheme="tuscan"]) .net .cols > div:nth-child(3n+2) { background: var(--p-pink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps li:nth-child(4n+3), :is([data-scheme="deck"], [data-scheme="tuscan"]) .net .cols > div:nth-child(3n+3) { background: var(--p-blue); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .steps li:nth-child(4n+4) { background: var(--p-aqua); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .stat { background: var(--p-butter); border: 2px solid var(--ink); border-radius: 18px; padding: 30px 28px; box-shadow: var(--pop); align-self: start; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .promises { gap: 16px; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .promises > div, :is([data-scheme="deck"], [data-scheme="tuscan"]) .promises > div:last-child { padding: 18px 20px; background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .faq details, :is([data-scheme="deck"], [data-scheme="tuscan"]) .faq details:last-child { background: var(--paper); border: 2px solid var(--ink); border-radius: 14px; padding: 0 20px; margin-bottom: 14px; box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .faq details[open] { background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .chip { border: 2px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .chip[aria-pressed="true"] { box-shadow: 3px 3px 0 var(--magenta); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .stepper, :is([data-scheme="deck"], [data-scheme="tuscan"]) .seg, :is([data-scheme="deck"], [data-scheme="tuscan"]) select, :is([data-scheme="deck"], [data-scheme="tuscan"]) input[type="text"], :is([data-scheme="deck"], [data-scheme="tuscan"]) .panel input[type="email"] { border-width: 2px; box-shadow: 3px 3px 0 var(--ink); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .phone { border: 2px solid var(--on-deep); box-shadow: 9px 9px 0 var(--sun); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .itin { border: 2px solid var(--ink); box-shadow: 9px 9px 0 var(--sun); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .routemap { border: 2px solid var(--on-deep); box-shadow: 9px 9px 0 var(--sun); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .eats { border: 2px solid var(--ink); box-shadow: 4px 4px 0 var(--pop-c, var(--ink)); background: var(--p-butter); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .schemes { border-width: 2px; }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .closer h2 { text-shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent); }
+:is([data-scheme="deck"], [data-scheme="tuscan"]) .hero h1 { text-shadow: 4px 4px 0 color-mix(in srgb, var(--sun) 70%, transparent); }
 </style>
 </head>
 <body>
