@@ -39,7 +39,7 @@ const cities = [
   ['Acadia', -68.27, 44.34], ['Austin', -97.74, 30.27], ['Minneapolis', -93.27, 44.98],
   ['St. Louis', -90.2, 38.63], ['Atlanta', -84.39, 33.75], ['Memphis', -90.05, 35.15],
   ['Kansas City', -94.58, 39.1], ['Dallas', -96.8, 32.78], ['Orlando', -81.38, 28.54],
-  ['Burlington VT', -73.21, 44.48], ['Key West', -81.78, 24.56], ['Baltimore', -76.61, 39.29], ['Virginia Beach', -75.98, 36.85], ['Ocean City', -75.08, 38.34], ['Charlotte', -80.84, 35.23], ['Louisville', -85.76, 38.25], ['Detroit', -83.05, 42.33]
+  ['Burlington VT', -73.21, 44.48], ['Key West', -81.78, 24.56], ['Baltimore', -76.61, 39.29], ['Virginia Beach', -75.98, 36.85], ['Ocean City', -75.08, 38.34], ['Charlotte', -80.84, 35.23], ['Louisville', -85.76, 38.25], ['Detroit', -83.05, 42.33], ['Deep Creek Lake', -79.32, 39.51], ['Eureka Springs', -93.74, 36.40], ['Apostle Islands', -90.82, 46.81]
 ];
 const dots = cities.map(([name, lon, lat]) => {
   const mi = d3.geoDistance(HOME, [lon, lat]) * R_EARTH;

@@ -18,6 +18,7 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - Price = cost / (1 - 3% card fee - 25% margin), rounded up to end in 9. Cost inputs are in the `COST` object in the template.
 - In the JS these live in `RINGS`, `TIERS`, `PRICE`, `COST`, `DEST`.
 - Solo room charge (team chose this on Dec 1, 2026, numbers still to confirm): a traveler without a roommate pays the other half of the room, `soloFee()` = room cost x nights / 2, divided by 0.72, rounded up to end in 9. It applies once when the traveler count is odd.
+- Sample trips: 18 in `DEST`, six per ring. `big: true` marks cities, `big: false` marks small towns, parks, and cabins (half and half). The builder's "Kind of place" choice (`S.place`) filters on it. Each trip has `eats` (three real, long-running restaurants) and may have `stay` (a cabin or inn that replaces the tier hotel wording).
 - Home base: Baltimore flies from BWI, every other home from Reagan National (`HOMES`, `AIRPORTS`). Rings are still measured from DC.
 
 ## Rules
@@ -30,4 +31,4 @@ The team's financial model (Uncharted_Financial_Model.xlsx). The site must match
 - Changing the ring, or any price cell, after sealing unseals the trip (`unseal()`). A sealed trip never changes destination silently.
 
 ## Invented features the team still needs to confirm
-Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the solo room charge amounts, the twelve sample destinations and itineraries, the three clues per destination (`c1`, `clue`, `c3` in `DEST`), "4 minutes" to build a trip.
+Trusted contact, one free swap, pay in 4, gift flow, 24-hour sealed proposal, 14-day cancellation, the solo room charge amounts, the eighteen sample destinations, itineraries, and restaurant picks (check the restaurants are still open before a real launch), the three clues per destination (`c1`, `clue`, `c3` in `DEST`), "4 minutes" to build a trip.
