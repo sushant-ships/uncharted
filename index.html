@@ -441,8 +441,6 @@ footer b { color: var(--on-deep); }
 .menu-btn { display: none; flex: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1.5px solid var(--ink); border-radius: 50%; background: transparent; padding: 0; }
 .menu-btn svg { width: 20px; height: 20px; }
 .menu-btn[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
-.solo-line { margin-top: 6px; font-size: 14.5px; color: var(--deep-mute); }
-.solo-line b { color: var(--on-deep); }
 @media (max-width: 360px) { .nav .btn.small { padding: 9px 12px; font-size: 14px; } .mark { font-size: 20px; gap: 7px; } }
 .skip { position: absolute; left: -9999px; top: 8px; z-index: 50; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 8px; font-weight: 700; }
 .skip:focus { left: 8px; }
@@ -699,7 +697,7 @@ footer b { color: var(--on-deep); }
         <tbody id="ptbody"></tbody>
       </table>
     </div>
-    <p class="pnote">Choose any price to start a trip with it. Prices are per person for two travelers sharing a room, and include travel, hotel, a daily food allowance, local transport, activities, and the reveal. A traveler without a roommate pays a solo room charge, shown before you pay.</p>
+    <p class="pnote">Choose any price to start a trip with it. Prices are per person for two travelers sharing a room, and include travel, hotel, a daily food allowance, local transport, activities, and the reveal.</p>
   </div>
 </section>
 
@@ -771,7 +769,7 @@ footer b { color: var(--on-deep); }
       <details open><summary>What if you send me somewhere I have already been?</summary><p>Add it to your blocklist when you build the trip. We never book a blocked city, and you can block as many as you like.</p></details>
       <details><summary>Is it always a big city?</summary><p>No. Half of our sample trips are small towns, national parks, and cabin stays. When you build a trip you can ask for big cities, small places, or either.</p></details>
       <details><summary>When do I find out where I am going?</summary><p>On departure day, at the time printed on your hint card. A week earlier you get the forecast, a packing list, and your meeting point, so you can prepare without knowing.</p></details>
-      <details><summary>Is the price really final?</summary><p>Yes. It covers travel, your hotel, a daily food allowance, local transport, and every activity in your itinerary. Prices assume two travelers sharing a room. A traveler without a roommate pays a solo room charge, and you see it in the total before you pay. Anything you spend past your allowance is the only extra.</p></details>
+      <details><summary>Is the price really final?</summary><p>Yes. It covers travel, your hotel, a daily food allowance, local transport, and every activity in your itinerary. It is one price per person, set by your tier and distance. Anything you spend past your allowance is the only extra.</p></details>
       <details><summary>What if I need to cancel?</summary><p>Cancel up to 14 days before departure for a full refund. After that you get trip credit, because by then we have paid for your seats and rooms.</p></details>
       <details><summary>Do I need a passport?</summary><p>No. Every trip is inside the United States for now, starting with departures from Maryland, DC, and Virginia.</p></details>
       <details><summary>What if something goes wrong while I am away?</summary><p>Call or text the 24/7 trip line on your itinerary. A person picks up, and we handle the rebooking.</p></details>
@@ -832,10 +830,8 @@ function breakdown(ring, tier) {
   rows.push(['Card fees and what Uncharted keeps', price - cost]);
   return { rows, price };
 }
-/* Solo room charge: the other half of the room, priced with the same formula as everything else. */
 function up9(x) { let n = Math.ceil(x); while (n % 10 !== 9) n++; return n; }
-function soloFee(ring, tier) { return up9(COST.room[tier] * RINGS[ring].nights / 2 / (1 - 0.03 - 0.25)); }
-function tripTotal() { return PRICE[S.ring][S.tier] * S.travelers + (S.travelers % 2 ? soloFee(S.ring, S.tier) : 0); }
+function tripTotal() { return PRICE[S.ring][S.tier] * S.travelers; }
 /* Home base decides the airport. Distance rings are always measured from DC, like the financial model. */
 const HOMES = { 'Washington, DC': 'dca', 'Arlington, VA': 'dca', 'Alexandria, VA': 'dca', 'Silver Spring, MD': 'dca', 'Bethesda, MD': 'dca', 'Baltimore, MD': 'bwi' };
 const AIRPORTS = {
@@ -860,7 +856,7 @@ const DEST = [
       ['Saturday', [['10:00 AM', 'Duquesne Incline and Mount Washington', 'The view the city is known for.', 0], ['1:00 PM', 'Kayak the three rivers', 'Boats and guide booked.', 0], ['8:00 PM', 'Live music night', 'Two venues picked for you.', 0]]],
       ['Sunday', [['9:30 AM', 'Phipps Conservatory', 'Tickets booked.', 0], ['12:00 PM', 'Private tour of Fallingwater', 'On the drive home. Just your group.', 2], ['3:00 PM', 'Drive home', 'Late checkout on Gold and Platinum.', 0]]]
     ] },
-  { id: 'shen', big: false, eats: [['Pollock Dining Room at Skyland', 'Mountain views and blackberry ice cream pie.'], ['Spottswood Dining Room at Big Meadows', 'Lodge cooking inside the park.'], ['Headmaster\'s Pub in Sperryville', 'A relaxed stop on the way out.']],
+  { id: 'shen', big: false, eats: [['Pollock Dining Room at Skyland', 'Mountain views and blackberry ice cream pie.'], ['Spottswood Dining Room at Big Meadows', 'Lodge cooking inside the park.'], ['Big Meadows Wayside', 'A casual stop right on Skyline Drive.']],
     c1: 'You will lose phone signal at least once.', c3: 'The road you will drive follows the top of a ridge for 105 miles.', clue: 'You will go underground before you go uphill.', code: 'SHD', name: 'Shenandoah Valley', state: 'Virginia', dot: 'Luray', ring: 'near', mi: 78, dir: 'west', flight: false,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 58, low 39. Clear, cold after sunset.', pack: 'Hiking shoes, a warm layer, a headlamp.', meet: 'Your front door, 8:00 AM', meetNote: 'A rental car is delivered to you. The route unlocks when you start it.',
@@ -869,17 +865,17 @@ const DEST = [
       ['Saturday', [['8:30 AM', 'Guided hike to Dark Hollow Falls', 'Small group, about 2 hours.', 0], ['1:30 PM', 'Paddle the Shenandoah River', 'Kayaks and shuttle booked.', 0], ['9:00 PM', 'Private stargazing with a guide', 'Telescopes and hot cider provided.', 2]]],
       ['Sunday', [['6:40 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['12:30 PM', 'Lunch stop in Sperryville', 'Three picks on the way out.', 0], ['2:00 PM', 'Drive home', 'Back by late afternoon.', 0]]]
     ] },
-  { id: 'avl', big: false, eats: [['Biscuit Head', 'Biscuits with a jam bar.'], ['Curate', 'Spanish tapas downtown.'], ['12 Bones Smokehouse', 'Ribs by the river.']],
+  { id: 'avl', big: false, eats: [['Biscuit Head', 'Biscuits with a jam bar.'], ['Curate', 'Spanish tapas downtown.'], ['Chai Pani', 'Indian street food downtown.']],
     c1: 'Bring an appetite and a pair of trail shoes.', c3: 'The largest private home in the country is a short drive from your hotel.', clue: 'The mountains here look blue from a distance.', code: 'AVL', name: 'Asheville', state: 'North Carolina', dot: 'Asheville', ring: 'mid', mi: 380, dir: 'southwest', flight: true,
     tags: ['Outdoors', 'Quiet', 'Art', 'Food'],
     wx: 'High 66, low 45. Sunny, cool mornings.', pack: 'Trail shoes, layers, a swimsuit just in case.', meet: 'Reagan National, Terminal 2, 6:15 AM', meetNote: 'Boarding passes land in the app once you are through security.',
     days: [
-      ['Thursday', [['7:20 AM', 'Morning flight', 'Seats assigned together.', 0], ['1:00 PM', 'Pottery wheel class in the River Arts District', 'At a working studio. We ship your piece home.', 0], ['7:00 PM', 'Dinner downtown', 'Table reserved and prepaid.', 1]]],
+      ['Thursday', [['7:20 AM', 'Morning flight', 'Seats assigned together.', 0], ['1:00 PM', 'Pottery wheel class', 'At a working studio in town. We ship your piece home.', 0], ['7:00 PM', 'Dinner downtown', 'Table reserved and prepaid.', 1]]],
       ['Friday', [['8:30 AM', 'Guided hike off the Blue Ridge Parkway', 'Craggy Gardens. Transport included.', 0], ['2:00 PM', 'Biltmore Estate', 'Entry tickets booked.', 0]]],
       ['Saturday', [['9:30 AM', 'Rafting on the French Broad', 'Half day, gear and guide included.', 0], ['6:30 PM', 'Private fly-fishing evening', 'Gear and guide included.', 2], ['9:00 PM', 'Live music in West Asheville', 'Two venues picked for you.', 0]]],
       ['Sunday', [['6:45 AM', 'Sunrise overlook', 'Optional. Worth the alarm.', 0], ['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['3:10 PM', 'Flight home', 'Back home before dinner.', 0]]]
     ] },
-  { id: 'acad', big: false, eats: [['Jordan Pond House', 'Popovers and tea on the lawn.'], ['Thurston\'s Lobster Pound', 'Lobster on a working harbor.'], ['Side Street Cafe', 'Casual dinner in Bar Harbor.']],
+  { id: 'acad', big: false, eats: [['Jordan Pond House', 'Popovers and tea on the lawn.'], ['Beal\'s Lobster Pier', 'Lobster at a picnic table on the harbor.'], ['Side Street Cafe', 'Casual dinner in Bar Harbor.']],
     c1: 'Salt air, granite, and very fresh seafood.', c3: 'Your national park sits mostly on an island.', clue: 'You could be among the first people in the country to see the sunrise.', code: 'BHB', name: 'Acadia', state: 'Maine', dot: 'Acadia', ring: 'mid', mi: 588, dir: 'northeast', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 63, low 47. Fog early, clear by noon.', pack: 'Layers, a windproof shell, shoes that can get wet.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
@@ -971,7 +967,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Hill Country day trip', 'Transport included. A swimming hole and a small town lunch.', 0], ['6:00 PM', 'Private songwriter session', 'A local musician plays just for your group.', 2]]],
       ['Sunday', [['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['12:00 PM', 'South Congress shops and murals', 'Self-guided, with our map.', 0], ['4:15 PM', 'Flight home', 'Back home by late evening.', 0]]]
     ] },
-  { id: 'dcl', big: false, stay: 'a lakeside cabin', eats: [['Dutch\'s at Silver Tree', 'Dinner right on the lake.'], ['Canoe on the Run', 'Coffee and breakfast sandwiches.'], ['Lakeside Creamery', 'Homemade ice cream by the water.']],
+  { id: 'dcl', big: false, stay: 'a lakeside cabin', eats: [['Dutch\'s at Silver Tree', 'Dinner right on the lake.'], ['Canoe on the Run', 'Coffee and breakfast sandwiches.'], ['Lakeside Creamery', 'Homemade ice cream by the water, open in season.']],
     c1: 'You will light a fire at least once.', c3: 'You will still be in Maryland when you arrive.', clue: 'Your front door opens onto a lake in the mountains.', code: 'DCL', name: 'Deep Creek Lake', state: 'Maryland', dot: 'Deep Creek Lake', ring: 'near', mi: 129, dir: 'west', flight: false,
     tags: ['Outdoors', 'Quiet', 'Art'],
     wx: 'High 54, low 36. Crisp and clear.', pack: 'Warm layers, hiking shoes, a swimsuit for the hot tub.', meet: 'Your front door, 8:00 AM', meetNote: 'A rental car is delivered to you. About 3 hours on the road.',
@@ -980,7 +976,7 @@ const DEST = [
       ['Saturday', [['9:30 AM', 'Pontoon morning on the lake', 'Boat and captain booked.', 0], ['2:00 PM', 'Pottery wheel class', 'At a local studio. We ship your piece home.', 0], ['7:30 PM', 'Private chef dinner at the cabin', 'Cooked in your kitchen and cleaned up after.', 2]]],
       ['Sunday', [['9:00 AM', 'Slow morning', 'Coffee on the dock.', 0], ['11:00 AM', 'Farm stand and bakery stops', 'Marked on your route home.', 0], ['1:00 PM', 'Drive home', 'Back by late afternoon.', 0]]]
     ] },
-  { id: 'lanc', big: false, stay: 'a farmhouse inn', eats: [['Lancaster Central Market', 'Stalls for breakfast and lunch.'], ['Shady Maple Smorgasbord', 'A very large Pennsylvania Dutch buffet.'], ['Bube\'s Brewery', 'Dinner in a 19th century brewery.']],
+  { id: 'lanc', big: false, stay: 'a farmhouse inn', eats: [['Lancaster Central Market', 'Stalls for breakfast and lunch.'], ['Shady Maple Smorgasbord', 'A very large Pennsylvania Dutch buffet.'], ['Bube\'s Brewery', 'Dinner in a 19th century brewery in Mount Joy.']],
     c1: 'Bring an empty stomach and an empty trunk.', c3: 'You will twist a pretzel at the first pretzel bakery in the country.', clue: 'You will share the road with horses.', code: 'LNS', name: 'Lancaster County', state: 'Pennsylvania', dot: 'Lancaster', ring: 'near', mi: 87, dir: 'northeast', flight: false,
     tags: ['Food', 'Quiet', 'History', 'Art'],
     wx: 'High 60, low 42. Sunny with a light breeze.', pack: 'Comfortable shoes, a light jacket, a tote bag for the market.', meet: 'Your front door, 9:00 AM', meetNote: 'A rental car is delivered to you. About 2 hours on the road.',
@@ -1009,7 +1005,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Stowe day trip', 'Transport included. A short hike to a waterfall.', 0], ['3:00 PM', 'Maple sugarhouse visit', 'Tasting included.', 0], ['6:30 PM', 'Private sunset sail on Lake Champlain', 'Just your group and a captain.', 2]]],
       ['Sunday', [['10:00 AM', 'Brunch picks', 'Three places near your stay.', 0], ['12:00 PM', 'Chocolate factory tasting', 'Booked. Samples included.', 0], ['3:45 PM', 'Flight home', 'Back home by evening.', 0]]]
     ] },
-  { id: 'eur', big: false, stay: 'a treehouse cabin', eats: [['Local Flavor Cafe', 'A porch table over downtown.'], ['Mud Street Cafe', 'Breakfast below street level.'], ['Ermilio\'s', 'Italian in an old house on the hill.']],
+  { id: 'eur', big: false, stay: 'a treehouse cabin', eats: [['Local Flavor Cafe', 'Lunch and dinner on Main Street.'], ['Mud Street Cafe', 'Coffee and breakfast downtown.'], ['Ermilio\'s', 'Italian in an old house on the hill.']],
     c1: 'Pack for hills. The streets here do not run straight.', c3: 'You will sleep in the trees in the Ozarks.', clue: 'The whole downtown is on the National Register of Historic Places.', code: 'XNA', name: 'Eureka Springs', state: 'Arkansas', dot: 'Eureka Springs', ring: 'far', mi: 928, dir: 'west', flight: true,
     tags: ['Art', 'Quiet', 'Outdoors', 'History'],
     wx: 'High 70, low 50. Sunny.', pack: 'Walking shoes, a light jacket, a swimsuit.', meet: 'Reagan National, Terminal 2, 5:45 AM', meetNote: 'Boarding passes land in the app once you are through security.',
@@ -1020,7 +1016,7 @@ const DEST = [
       ['Saturday', [['9:00 AM', 'Paddle Beaver Lake', 'Kayaks and guide booked.', 0], ['2:00 PM', 'Turpentine Creek Wildlife Refuge', 'Guided tour of the big cat sanctuary.', 0], ['7:00 PM', 'Private chef dinner on your deck', 'Cooked at your cabin, under the trees.', 2]]],
       ['Sunday', [['9:30 AM', 'Breakfast picks', 'Three places downtown.', 0], ['11:00 AM', 'Drive back and fly home', 'Back home by evening.', 0]]]
     ] },
-  { id: 'apis', big: false, stay: 'a cabin near the shore', eats: [['Maggie\'s', 'Whitefish and a lot of flamingos.'], ['The Fat Radish', 'Local and seasonal plates.'], ['Tom\'s Burned Down Cafe', 'An open-air bar on Madeline Island.']],
+  { id: 'apis', big: false, stay: 'a cabin near the shore', eats: [['Manypenny Bistro', 'Breakfast, lunch, and dinner in Bayfield.'], ['The Fat Radish', 'Farm-to-table plates in Washburn.'], ['Tom\'s Burned Down Cafe', 'An open-air bar on Madeline Island, open in season.']],
     c1: 'The lake here is so big it has its own weather.', c3: 'There are 22 islands. You will take a ferry to one.', clue: 'You will paddle into caves carved out of red sandstone.', code: 'DLH', name: 'Apostle Islands', state: 'Wisconsin', dot: 'Apostle Islands', ring: 'far', mi: 884, dir: 'northwest', flight: true,
     tags: ['Outdoors', 'Quiet', 'Thrills'],
     wx: 'High 64, low 48. Sunny, breezy on the water.', pack: 'Layers, a windproof shell, shoes that can get wet.', meet: 'Reagan National, Terminal 2, 6:00 AM', meetNote: 'Boarding passes land in the app once you are through security.',
@@ -1164,7 +1160,7 @@ function renderPanel() {
       <select id="f-home">${Object.keys(HOMES).map(h => `<option${h === S.home ? ' selected' : ''}>${h}</option>`).join('')}</select>
       <p class="stepper-note">Flights leave from ${airport().short}. Distance rings are measured from DC.</p></div>
       <div class="field"><span class="lab" id="lab-trav">Travelers</span>
-      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div><p class="stepper-note">${S.travelers % 2 ? `Prices assume two people sharing a room. ${S.travelers === 1 ? 'A solo traveler' : 'The traveler without a roommate'} pays a solo room charge of ${money(soloFee(S.ring, S.tier))}.` : 'Prices assume two people sharing a room.'}</p></div>
+      <div class="stepper" role="group" aria-labelledby="lab-trav"><button type="button" id="t-minus" aria-label="One fewer traveler">&minus;</button><output id="t-out">${S.travelers}</output><button type="button" id="t-plus" aria-label="One more traveler">+</button></div><p class="stepper-note">One price per person. It covers everything.</p></div>
       <div class="field"><span class="lab">Who is it for?</span><div class="opts" style="grid-template-columns:repeat(2,minmax(0,1fr))">
         <button type="button" class="opt" data-gift="0" aria-pressed="${!S.gift}"><b>Me or us</b><span>You travel. You get the clues and the envelope.</span></button>
         <button type="button" class="opt" data-gift="1" aria-pressed="${S.gift}"><b>A gift</b><span>Birthday, anniversary, graduation. They get the envelope.</span></button></div></div>
@@ -1251,7 +1247,7 @@ function tween(el, a, b) {
   })(t0);
 }
 function renderTicket() {
-  const d = pickDest(), total = tripTotal(), solo = S.travelers % 2 ? soloFee(S.ring, S.tier) : 0;
+  const d = pickDest(), total = tripTotal();
   const toCell = S.mode === 'city'
     ? `<div class="code to">${d.code}<small>${esc(d.name)}</small></div>`
     : `<div class="code to"><span class="redact" aria-label="Destination hidden"></span><small>Sealed until departure</small></div>`;
@@ -1271,7 +1267,7 @@ function renderTicket() {
         <div><dt>Stay</dt><dd>${TIERS[S.tier].stay}, ${RINGS[S.ring].nights} ${RINGS[S.ring].nights === 1 ? 'night' : 'nights'}</dd></div>
       </dl></div>
     <div class="tear"></div>
-    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}${solo ? ' + ' + money(solo) : ''}</span><b id="t-total">${money(total)}</b></div>${solo ? `<p class="solo-line">Includes a <b>${money(solo)} solo room charge</b> for the traveler without a roommate.</p>` : ''}
+    <div class="bottom"><div class="total"><span>${money(PRICE[S.ring][S.tier])} x ${S.travelers}</span><b id="t-total">${money(total)}</b></div>
     <p class="pay4">or <b>4 payments of ${money(Math.ceil(total / 4))}</b>, all before you travel</p>
     <p class="incl">Travel, hotel, daily allowance, and activities included.</p>
     <details class="split"${S.splitOpen ? ' open' : ''}><summary>See where your ${money(PRICE[S.ring][S.tier])} goes</summary><div class="rows">` +
@@ -1312,7 +1308,7 @@ function renderReveal() {
     it.innerHTML = `<div class="ihead"><div><h3>${esc(d.name)}, ${TIERS[S.tier].name}</h3><p>${RINGS[S.ring].days} days for ${S.travelers}. ${d.stay ? 'Staying in ' + d.stay + ', ' + TIERS[S.tier].name + ' level' : 'Staying at ' + (/^[aeiou]/i.test(TIERS[S.tier].stay) ? 'an ' : 'a ') + TIERS[S.tier].stay.toLowerCase()}.</p></div>
       <p class="chartnote">Everything listed is booked and paid.</p></div>
       <div class="allow"><span>Daily allowance per person</span><span><b>${money(COST.food[S.tier])}</b> food</span><span><b>${money(COST.local[S.tier])}</b> local transport</span><span><b>${money(COST.act[S.tier])}</b> activities</span></div>
-      <div class="eats"><h4>Where to eat</h4><p>Three picks near you for the meals we do not book. Your food allowance covers them.</p><ul>${d.eats.map(e => `<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join('')}</ul></div><div class="days">` +
+      <div class="eats"><h4>Where to eat</h4><p>Three sample picks for the meals we do not book. Your food allowance covers them. Hours change, so we confirm each one before you travel.</p><ul>${d.eats.map(e => `<li><b>${esc(e[0])}</b><span>${esc(e[1])}</span></li>`).join('')}</ul></div><div class="days">` +
       d.days.map(([day, items], i) => `<div class="day"><h4>Day ${i + 1}, ${day}</h4><ul>` +
         items.filter(x => x[3] <= rank).map(x => `<li><time>${x[0]}</time><div><b>${x[1]}</b>${x[3] === 1 ? '<span class="tag gold">Gold</span>' : x[3] === 2 ? '<span class="tag plat">Platinum</span>' : ''}<small>${x[2]}</small></div></li>`).join('') +
         `</ul></div>`).join('') + `</div>`;
